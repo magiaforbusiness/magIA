@@ -6,7 +6,7 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 | Archivo | Qué es |
 | --- | --- |
-| [`web/index.html`](web/index.html) | La web de MagIA: estrella 3D interactiva, servicios, prospecto de 5 hojas, ejemplos y contacto. Sin precios |
+| [`web/index.html`](web/index.html) | La web de MagIA: modo oscuro, red de partículas con la estrella del logo, manifiesto que se ilumina al hacer scroll, servicios, proyectos y contacto. Sin precios |
 | [`docs/kit-lanzamiento.md`](docs/kit-lanzamiento.md) | Modelo de negocio, precios y plan de 30 días |
 | [`docs/prompt-maestro.md`](docs/prompt-maestro.md) | Los prompts para fabricar las webs con IA |
 | [`docs/guion-comercial.md`](docs/guion-comercial.md) | Cómo vender: proceso, argumentos y objeciones |

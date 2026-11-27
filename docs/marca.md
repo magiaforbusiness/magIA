@@ -4,26 +4,25 @@
 **Lema:** Tu negocio online, como por MagIA.
 **Logotipo:** estrella de cuatro puntas en degradado azul + «Mag**IA**».
 
-## Colores
+## Logotipo
+
+Estrella de cuatro puntas (la magia) formada por cinco nodos conectados (la IA y el CRM), dentro de dos esquinas de ventana de navegador (las webs). Animado: los nodos laten, la estrella se dibuja al cargar y las conexiones giran al pasar el ratón.
+
+## Colores (web en modo oscuro)
 
 | Uso | Color | Hex |
 | --- | --- | --- |
-| Fondo de las bandas y subrayados | Azul cielo | `#38C3EE` |
-| Azul claro (detalles) | Celeste | `#7FD6F3` |
-| Fondo suave | Azul hielo | `#E3F5FC` |
-| Papel (hojas y tarjetas) | Blanco papel | `#FBFBF8` |
-| Fondo general | Gris claro | `#F2F4F6` |
-| Enlaces y estrella | Azul fuerte | `#0A6CD6` |
-| Texto y botones | Azul noche | `#0E1726` |
+| Fondo | Negro | `#000000` / `#050608` |
+| Texto | Blanco | `#FFFFFF` |
+| Texto secundario | Grises | `#E3DADA` / `#C2C2C2` |
+| Brillos y acentos | Azul cielo | `#38C3EE` |
+| Brillos profundos | Azul fuerte | `#0A6CD6` |
+| Botón principal | Gris claro | `#E5E5E5` |
 
 ## Tipografía
 
-- **Títulos:** Newsreader (con serifa), 400-500.
-- **Texto:** Inter, 400-800.
-
-**Estilo:** hojas de papel pegadas con cinta sobre fondo azul cielo, palabras clave subrayadas en bloque, numeración «1 de 4» y un prospecto de 5 hojas.
-
-Las dos son gratuitas en Google Fonts.
+- **Todo:** Inter. Titulares en MAYÚSCULAS (500) y portada en 900.
+- **Etiquetas de soluciones:** Bungee Inline.
 
 ## Correo
 
