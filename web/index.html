@@ -226,9 +226,11 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 @keyframes drawl{from{stroke-dashoffset:600}}
 .dnote{position:absolute;right:8px;bottom:6px;font-size:10px;color:var(--g3)}
 /* robot */
-.bot{position:absolute;right:2%;top:8px;width:150px;cursor:pointer;transition:transform .5s var(--ease)}
+.botw{position:absolute;left:0;top:0;width:150px;z-index:4;will-change:transform}
+.bot{position:relative;width:100%;cursor:pointer;transition:transform .3s var(--ease)}
 .bot svg{width:100%;overflow:visible}
-.climb:hover .bot{transform:translateY(-8px)}
+.bot.walk svg{animation:hop .5s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-6px)}}
 .bot .arm{transform-origin:118px 128px;transition:transform .4s}
 .climb:hover .bot .arm,.bot.wave .arm{animation:wave .9s ease-in-out 2}
 @keyframes wave{50%{transform:rotate(-40deg)}}
@@ -238,10 +240,11 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 @keyframes spin{to{transform:rotate(360deg)}}
 .bot .blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.say{position:absolute;right:calc(2% + 150px);top:26px;max-width:220px;background:#fff;color:#0e1726;font-weight:600;font-size:14px;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:pop .4s var(--ease)}
+.say{position:absolute;right:calc(100% + 8px);top:18px;width:max-content;max-width:220px;background:#fff;color:#0e1726;font-weight:600;font-size:14px;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:pop .4s var(--ease)}
 .sky{position:absolute;right:2%;top:208px;color:var(--sky);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;width:150px;text-align:center}
-@media(max-width:900px){.cdet{width:min(460px,60%)}.bot{width:120px}.say{right:calc(2% + 120px)}}
-@media(max-width:700px){.climb{height:auto;padding:24px 0;display:flex;flex-direction:column;gap:16px}.cpath,.sky,.say{display:none}.cdet{position:static;width:100%}.bot{position:static;width:110px;align-self:center;order:-1}.cnodes{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;pointer-events:auto}.cn{position:static;transform:none;justify-items:start;grid-auto-flow:column;align-items:center;min-height:44px}}
+.botw.flip .say{right:auto;left:calc(100% + 8px);border-radius:14px 14px 14px 4px}
+@media(max-width:900px){.cdet{width:min(460px,60%)}.botw{width:120px}}
+@media(max-width:700px){.climb{height:auto;padding:24px 0;display:flex;flex-direction:column;gap:16px}.cpath,.sky,.say{display:none}.cdet{position:static;width:100%}.botw{position:static;width:110px;align-self:center;order:-1;transform:none!important}.cnodes{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;pointer-events:auto}.cn{position:static;transform:none;justify-items:start;grid-auto-flow:column;align-items:center;min-height:44px}}
 @media(prefers-reduced-motion:reduce){#cdash,.bot .ant,.bot .blink,.kc.mv,.head{animation:none}}
 </style>
 </head>
@@ -277,6 +280,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <svg class="cpath" id="cpath" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path id="cline" fill="none" stroke="url(#cg)" stroke-width="2"/><path id="cdash" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle r="6" fill="#38c3ee" id="cdot"/></svg>
 <div class="cnodes" id="cnodes" role="tablist" aria-label="Qué hacemos, paso a paso"></div>
 <div class="cdet" id="cdet" role="tabpanel" aria-live="polite"></div>
+<div class="botw" id="botw">
 <div class="bot" id="bot" role="img" aria-label="Mago, el asistente de inteligencia artificial de MagIA">
 <svg viewBox="0 0 150 200" aria-hidden="true">
 <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f6fd"/><stop offset="1" stop-color="#b9dff2"/></linearGradient></defs>
@@ -297,6 +301,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 </svg>
 </div>
 <div class="say" id="say">¡Hola! Soy Mago. Toca un punto y te enseño cómo trabajamos.</div>
+</div>
 <span class="sky" aria-hidden="true">Sin techo ↑</span>
 </div>
 </div>
@@ -416,6 +421,13 @@ bot.addEventListener('click',()=>{auto=false;pick((act+1)%steps.length)});
 pick(0);if(!reduce)setInterval(()=>{if(auto)pick((act+1)%steps.length)},5200);
 const eyes=[document.getElementById('eyeL'),document.getElementById('eyeR')];
 addEventListener('pointermove',e=>{const r=bot.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height*.43,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1,m=Math.min(d/40,4);eyes.forEach(g=>g.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`)},{passive:true});
+const botw=document.getElementById('botw');let bx=0,by=0,btx=0,bty=0,bvx=0,inZone=false,bInit=false;
+const home=()=>{btx=climb.clientWidth-botw.offsetWidth-climb.clientWidth*.02;bty=8};
+climb.addEventListener('pointermove',e=>{if(innerWidth<=700||e.pointerType==='touch')return;const r=climb.getBoundingClientRect(),W=climb.clientWidth,H=climb.clientHeight,bw=botw.offsetWidth,bh=botw.offsetHeight;inZone=true;btx=Math.min(Math.max(e.clientX-r.left+70,0),W-bw);bty=Math.min(Math.max(e.clientY-r.top-bh*.75,0),H-bh)});
+climb.addEventListener('pointerleave',()=>{inZone=false;home()});
+const botLoop=()=>{if(innerWidth>700){if(!bInit){home();bx=btx;by=bty;bInit=true}if(!inZone)home();const nx=bx+(btx-bx)*(reduce?1:.07);bvx=nx-bx;bx=nx;by+=(bty-by)*(reduce?1:.07);const tilt=Math.max(Math.min(bvx*1.2,14),-14);botw.style.transform=`translate(${bx}px,${by}px)`;bot.style.transform=`rotate(${tilt}deg)`;bot.classList.toggle('walk',Math.abs(bvx)+Math.abs(bty-by)*.07>1.2);botw.classList.toggle('flip',bx<260)}requestAnimationFrame(botLoop)};
+requestAnimationFrame(botLoop);
+
 const cline=document.getElementById('cline'),cdash=document.getElementById('cdash'),cdot=document.getElementById('cdot');let cpts=[];
 const layout=()=>{const W=climb.clientWidth,H=climb.clientHeight;if(innerWidth<=700){nb.forEach(b=>{b.style.left=b.style.top=''});return}cpts=steps.map((_,i)=>[W*(.06+i*.168),H*(.9-i*.085)-(i%2?18:0)]);nb.forEach((b,i)=>{b.style.left=cpts[i][0]+'px';b.style.top=cpts[i][1]+'px'});
 let d=`M${cpts[0][0]} ${cpts[0][1]}`;for(let i=1;i<cpts.length;i++){const [x0,y0]=cpts[i-1],[x1,y1]=cpts[i],mx=(x0+x1)/2;d+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}d+=` L${W*.985} ${H*.36}`;cline.setAttribute('d',d);cdash.setAttribute('d',d)};
