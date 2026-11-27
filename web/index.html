@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MagIA · Webs e IA</title>
-<meta name="description" content="MagIA: páginas web, automatizaciones con IA, CRM a medida y edición de vídeos para negocios de España y Latinoamérica.">
+<meta name="description" content="MagIA: páginas web, automatizaciones con IA, CRM a medida y edición de vídeos para negocios de todo tipo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, friendly and clear, a printed leaflet brought to life
    IDEA the site behaves like a taped paper prospectus on a sky-blue wall: numbered sheets, highlighted words, a leaflet you page through
@@ -18,9 +18,9 @@
 :root{color-scheme:light;--sky:#38c3ee;--sky2:#7fd6f3;--ice:#e3f5fc;--paper:#fbfbf8;--bg:#f2f4f6;--ink:#0e1726;--mute:#4b5565;--deep:#0a6cd6;--line:#d9dde3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1,h2,h3,.serif{font-family:Newsreader,"Shippori Mincho",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0;text-wrap:balance}
 p{margin:0 0 10px}
 mark{background:var(--sky);color:var(--ink);border-radius:8px;padding:0 .14em .04em}
 .wrap{max-width:1240px;margin:0 auto}
@@ -33,9 +33,20 @@ mark{background:var(--sky);color:var(--ink);border-radius:8px;padding:0 .14em .0
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 nav{position:sticky;top:0;z-index:30;background:rgba(242,244,246,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em}
-.logo b{color:var(--deep)}
-.logo svg{width:26px;height:26px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm b{background:linear-gradient(90deg,#0a6cd6,#38c3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm small{font:500 10px "Noto Sans JP",Inter,sans-serif;letter-spacing:.18em;color:var(--mute);margin-top:4px}
+.mark{width:40px;height:40px;overflow:visible}
+.mark .br{fill:none;stroke:#0e1726;stroke-width:2.6;stroke-linecap:round}
+.mark .st{fill-opacity:.16;stroke-width:2;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:0;animation:draw 1.6s ease-out}
+.mark .ln{stroke:#38c3ee;stroke-width:1.6;transform-origin:24px 24px;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.mark .nd{fill:#0a6cd6;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.mark .nd:nth-of-type(2){animation-delay:.6s}.mark .nd:nth-of-type(3){animation-delay:1.2s}.mark .nd:nth-of-type(4){animation-delay:1.8s}
+.mark .core{fill:#38c3ee;transform-box:fill-box;transform-origin:center;transition:transform .4s}
+.logo:hover .ln{transform:rotate(45deg)}.logo:hover .core{transform:scale(1.25)}.logo:hover .st{animation:draw 1s ease-out}
+@keyframes draw{from{stroke-dashoffset:140;fill-opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45);fill:#38c3ee}}
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 nav ul a{text-decoration:none;font-weight:500;font-size:15px}
 nav ul a:hover{color:var(--deep)}
@@ -66,7 +77,7 @@ nav ul a:hover{color:var(--deep)}
 .stage canvas:active{cursor:grabbing}
 .stage .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:600;pointer-events:none}
 .fallback{position:absolute;inset:0;display:grid;place-items:center}
-.fallback svg{width:60%;max-width:320px;filter:drop-shadow(0 30px 40px rgba(8,60,90,.3))}
+.fallback .mark{width:60%;height:auto;max-width:320px}
 .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .intro h2{font-size:clamp(40px,5.4vw,68px)}
 .intro p{max-width:46ch;color:var(--mute);font-size:17px;margin:0}
@@ -83,9 +94,9 @@ nav ul a:hover{color:var(--deep)}
 .card ul{list-style:none;padding:0;margin:0}
 .card li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px}
 .tick{flex:none;width:16px;height:16px;margin-top:3px}
-.cfoot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-block-start:22px}
-.cfoot b{font-size:14px}
-.cfoot span{font-family:Newsreader,serif;font-size:18px}
+.cfoot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);margin-block-start:22px;text-decoration:none;font-weight:800;font-size:15px}
+.cfoot:hover{color:var(--deep)}
+.cfoot span{font-family:"Shippori Mincho",serif;font-weight:500;color:var(--mute);font-size:13px}
 .leaflet{background:var(--sky)}
 .leaf-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 .leaf-grid h2{font-size:clamp(40px,5vw,64px);color:var(--ink)}
@@ -155,17 +166,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media(max-width:820px){.hero .wrap,.leaf-grid,.cta-grid{grid-template-columns:minmax(0,1fr)}nav ul{display:none}.ex,.insp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cards,.row2{grid-template-columns:minmax(0,1fr)}.paper{min-height:0}.sheet::before,.sheet::after{width:80px;left:-20px}.sheet::after{left:auto;right:-20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel{animation:none}.card,.sheet{transition:none}}
+.jp{display:block;font:500 13px "Noto Sans JP",sans-serif;letter-spacing:.3em;color:var(--deep);margin-bottom:12px}
+.cta .jp{color:var(--sky2)}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0}
+.ticker div{display:inline-block;font:400 clamp(26px,3vw,40px) Newsreader,"Shippori Mincho",serif;animation:tk 36s linear infinite}
+.ticker em{font-style:normal;color:var(--sky);margin:0 .5em}
+@keyframes tk{to{transform:translateX(-50%)}}
+.wafloat{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--deep);box-shadow:0 14px 30px rgba(10,108,214,.35)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.btn{position:relative}
+@media(prefers-reduced-motion:reduce){.ticker div,.mark .nd,.mark .st{animation:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-<a class="logo" href="#inicio" aria-label="MagIA, inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" fill="url(#lg)"/></svg><span>Mag<b>IA</b></span></a>
+<a class="logo" href="#inicio" aria-label="MagIA, inicio"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path class="br" d="M4 15V9a5 5 0 0 1 5-5h6M44 33v6a5 5 0 0 1-5 5h-6"/><path class="st" d="M24 6.5L28.2 19.8 41.5 24 28.2 28.2 24 41.5 19.8 28.2 6.5 24 19.8 19.8Z" fill="url(#mg1)" stroke="url(#mg1)"/><g class="ln"><line x1="24" y1="24" x2="24" y2="9"/><line x1="24" y1="24" x2="39" y2="24"/><line x1="24" y1="24" x2="24" y2="39"/><line x1="24" y1="24" x2="9" y2="24"/></g><circle class="nd" cx="24" cy="9" r="2.6"/><circle class="nd" cx="39" cy="24" r="2.6"/><circle class="nd" cx="24" cy="39" r="2.6"/><circle class="nd" cx="9" cy="24" r="2.6"/><circle class="core" cx="24" cy="24" r="4.2"/></svg><span class="wm"><span>Mag<b>IA</b></span><small>魔法 · digital</small></span></a>
 <ul><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#prospecto">Cómo trabajamos</a></li><li><a href="#ejemplos">Ejemplos</a></li><li><a href="#contacto">Contacto</a></li></ul>
 <a class="btn" href="https://wa.me/34614234064">WhatsApp</a>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="wrap">
-<div class="meta"><span><b>MagIA</b> · webs e inteligencia artificial</span><span>servicios</span></div>
+<div class="meta"><span><b>MagIA</b> · webs e inteligencia artificial</span><span lang="ja">サービス · servicios</span></div>
 <div class="sheet" id="sheet">
 <div class="shead"><strong>MAGIA</strong><span>Estudio de webs e inteligencia artificial</span></div>
 <h1>¿Qué<br><mark>hacemos?</mark></h1>
@@ -175,27 +196,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <li><a href="#s3"><i>3</i><b>CRM a medida</b></a></li>
 <li><a href="#s4"><i>4</i><b>Edición de vídeos</b><span class="new">NUEVO</span></a></li>
 </ol>
-<div class="sfoot"><span>España y Latinoamérica</span><a href="#que-hacemos">Desliza ↓</a></div>
+<div class="sfoot"><span lang="ja">デジタルソリューション</span><a href="#que-hacemos">Desliza ↓</a></div>
 </div>
 <div class="stage" id="stage" aria-label="Estrella de MagIA en 3D: arrástrala para girarla" role="img">
-<div class="fallback" id="fallback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" fill="#fbfbf8"/></svg></div>
+<div class="fallback" id="fallback"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path class="br" d="M4 15V9a5 5 0 0 1 5-5h6M44 33v6a5 5 0 0 1-5 5h-6"/><path class="st" d="M24 6.5L28.2 19.8 41.5 24 28.2 28.2 24 41.5 19.8 28.2 6.5 24 19.8 19.8Z" fill="url(#mg3)" stroke="url(#mg3)"/><g class="ln"><line x1="24" y1="24" x2="24" y2="9"/><line x1="24" y1="24" x2="39" y2="24"/><line x1="24" y1="24" x2="24" y2="39"/><line x1="24" y1="24" x2="9" y2="24"/></g><circle class="nd" cx="24" cy="9" r="2.6"/><circle class="nd" cx="39" cy="24" r="2.6"/><circle class="nd" cx="24" cy="39" r="2.6"/><circle class="nd" cx="9" cy="24" r="2.6"/><circle class="core" cx="24" cy="24" r="4.2"/></svg></div>
 <p class="hint">Arrastra para girar la estrella</p>
 </div>
 </div></header>
 
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
 <section class="band" id="que-hacemos"><div class="wrap">
-<div class="intro"><h2>Cuatro servicios,<br>una sola <mark>MagIA</mark></h2><p>Te explicamos cada uno en una frase. Tú nos cuentas qué necesitas y nosotros lo hacemos realidad, con inteligencia artificial y trato directo.</p></div>
+<div class="intro"><h2><span class="jp" lang="ja">サービス</span>Cuatro servicios,<br>una sola <mark>MagIA</mark></h2><p>Te explicamos cada uno en una frase. Tú nos cuentas qué necesitas y nosotros lo hacemos realidad, con inteligencia artificial y trato directo.</p></div>
 <div class="cards" id="cards">
-<article class="card" id="s1"><div class="num"><span>1</span><small>DE 4</small></div><h3>Páginas <mark>web</mark></h3><p>Para mostrar lo que haces y vender lo que tienes: portfolio, tienda online o landing, la que tu negocio necesite.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Diseño hecho a tu medida</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Animaciones que sorprenden</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tu propia dirección web</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Pensada para el móvil</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Mantenimiento todos los meses</li></ul><div class="cfoot"><b>Presupuesto</b><span>según cada pedido</span></div></article>
-<article class="card" id="s2"><div class="num"><span>2</span><small>DE 4</small></div><h3>Automatizaciones con <mark>IA</mark></h3><p>Las tareas que se repiten, resueltas solas.</p><div class="lab">CÓMO ES</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Vemos qué tarea te roba el día</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>La montamos para que funcione sola</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Respuestas por WhatsApp y correo</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tú revisas el resultado</li></ul><div class="cfoot"><b>Presupuesto</b><span>según cada pedido</span></div></article>
-<article class="card" id="s3"><div class="num"><span>3</span><small>DE 4</small></div><h3><mark>CRM</mark> a medida</h3><p>Tus clientes, tus ventas y tus números, en un solo lugar.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Clientes y consultas, ordenados</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>El seguimiento de cada venta</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Avisos para no perder contactos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Fácil de usar, sin hojas de cálculo</li></ul><div class="cfoot"><b>Presupuesto</b><span>según cada pedido</span></div></article>
-<article class="card" id="s4"><div class="num"><span>4</span><small>DE 4</small><span class="new">NUEVO</span></div><h3>Edición de <mark>vídeos</mark></h3><p>Reels e historias para tus redes, con lo que grabas tú.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Cortes y ritmo, sin tiempos muertos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Subtítulos grandes y legibles</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Transiciones y sonidos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Listo para reels e historias</li></ul><div class="cfoot"><b>Presupuesto</b><span>según cada pedido</span></div></article>
+<article class="card" id="s1"><div class="num"><span>1</span><small>DE 4</small></div><h3>Páginas <mark>web</mark></h3><p>Para mostrar lo que haces y vender lo que tienes: portfolio, tienda online o landing, la que tu negocio necesite.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Diseño hecho a tu medida</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Animaciones que sorprenden</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tu propia dirección web</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Pensada para el móvil</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Mantenimiento todos los meses</li></ul><a class="cfoot" href="#contacto">Pide tu propuesta →<span lang="ja">相談</span></a></article>
+<article class="card" id="s2"><div class="num"><span>2</span><small>DE 4</small></div><h3>Automatizaciones con <mark>IA</mark></h3><p>Las tareas que se repiten, resueltas solas.</p><div class="lab">CÓMO ES</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Vemos qué tarea te roba el día</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>La montamos para que funcione sola</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Respuestas por WhatsApp y correo</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tú revisas el resultado</li></ul><a class="cfoot" href="#contacto">Pide tu propuesta →<span lang="ja">相談</span></a></article>
+<article class="card" id="s3"><div class="num"><span>3</span><small>DE 4</small></div><h3><mark>CRM</mark> a medida</h3><p>Tus clientes, tus ventas y tus números, en un solo lugar.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Clientes y consultas, ordenados</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>El seguimiento de cada venta</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Avisos para no perder contactos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Fácil de usar, sin hojas de cálculo</li></ul><a class="cfoot" href="#contacto">Pide tu propuesta →<span lang="ja">相談</span></a></article>
+<article class="card" id="s4"><div class="num"><span>4</span><small>DE 4</small><span class="new">NUEVO</span></div><h3>Edición de <mark>vídeos</mark></h3><p>Reels e historias para tus redes, con lo que grabas tú.</p><div class="lab">INCLUYE</div><ul><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Cortes y ritmo, sin tiempos muertos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Subtítulos grandes y legibles</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Transiciones y sonidos</li><li><svg class="tick" viewBox="0 0 16 16"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Listo para reels e historias</li></ul><a class="cfoot" href="#contacto">Pide tu propuesta →<span lang="ja">相談</span></a></article>
 </div>
 </div></section>
 
 <section class="band leaflet" id="prospecto"><div class="wrap leaf-grid">
 <div class="side">
-<h2>El prospecto de MagIA</h2>
+<h2><span class="jp" lang="ja">説明書</span>El prospecto de MagIA</h2>
 <p>Todo lo que necesitas saber antes de empezar, en cinco hojas. Pasa de una a otra con los botones o con las flechas del teclado.</p>
 <div class="tabs" role="tablist" aria-label="Hojas del prospecto" id="tabs"></div>
 </div>
@@ -207,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 <section class="band" id="ejemplos"><div class="wrap">
-<div class="intro"><h2>Webs creadas por <mark>MagIA</mark></h2><p>Muy pronto verás aquí nuestros proyectos. Mientras tanto, este es el nivel de diseño en el que nos inspiramos.</p></div>
+<div class="intro"><h2><span class="jp" lang="ja">作品</span>Webs creadas por <mark>MagIA</mark></h2><p>Muy pronto verás aquí nuestros proyectos. Mientras tanto, este es el nivel de diseño en el que nos inspiramos.</p></div>
 <div class="ex">
 <div class="slot"><div><b>Próximo proyecto</b>Inmobiliaria · web con fichas de vivienda</div></div>
 <div class="slot"><div><b>Próximo proyecto</b>Clínica · web con citas online</div></div>
@@ -224,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <section class="band cta" id="contacto"><div class="wrap cta-grid">
 <div>
-<h2>Escríbenos.</h2>
+<h2><span class="jp" lang="ja">お問い合わせ</span>Escríbenos.</h2>
 <p class="lead">Por WhatsApp, sin formularios largos. Te responde quien hace el trabajo. No hace falta tener nada preparado.</p>
 <div class="contact-rows">
 <div><span>WHATSAPP</span><a class="u" href="https://wa.me/34614234064">+34 614 234 064</a></div>
@@ -246,9 +268,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </form>
 </div></section>
 
+<a class="wafloat btn" href="https://wa.me/34614234064" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a>
+<canvas id="fx" aria-hidden="true"></canvas>
 <footer><div class="wrap">
-<a class="logo" href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.8 9.2L24 12l-9.2 2.8L12 24l-2.8-9.2L0 12l9.2-2.8z" fill="#38c3ee"/></svg><span>Mag<b>IA</b></span></a>
-<span>Webs, IA, CRM y vídeo para negocios de España y Latinoamérica · Aviso legal · Privacidad · Cookies</span>
+<a class="logo" href="#inicio" aria-label="MagIA"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path class="br" d="M4 15V9a5 5 0 0 1 5-5h6M44 33v6a5 5 0 0 1-5 5h-6"/><path class="st" d="M24 6.5L28.2 19.8 41.5 24 28.2 28.2 24 41.5 19.8 28.2 6.5 24 19.8 19.8Z" fill="url(#mg2)" stroke="url(#mg2)"/><g class="ln"><line x1="24" y1="24" x2="24" y2="9"/><line x1="24" y1="24" x2="39" y2="24"/><line x1="24" y1="24" x2="24" y2="39"/><line x1="24" y1="24" x2="9" y2="24"/></g><circle class="nd" cx="24" cy="9" r="2.6"/><circle class="nd" cx="39" cy="24" r="2.6"/><circle class="nd" cx="24" cy="39" r="2.6"/><circle class="nd" cx="9" cy="24" r="2.6"/><circle class="core" cx="24" cy="24" r="4.2"/></svg><span class="wm"><span>Mag<b>IA</b></span><small>魔法 · digital</small></span></a>
+<span>Webs, IA, CRM y vídeo · Aviso legal · Privacidad · Cookies</span>
 <span>© 2026 MagIA</span>
 </div></footer>
 
@@ -258,7 +282,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tick='<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15l4-12h7" stroke="#38c3ee" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
 const pages=[
-{t:'Qué es',l:'QUÉ ES MAGIA Y PARA QUÉ SIRVE',h:'<h3>¿Qué es MagIA?</h3><p class="big">Un estudio de páginas web e inteligencia artificial para negocios de España y Latinoamérica.</p><p class="quote">Diseñamos, automatizamos y mantenemos tu negocio online.</p><ul class="rows sm"><li>'+tick+'Hablas siempre con quien hace el trabajo.</li><li>'+tick+'Trabajamos 100 % online.</li></ul>'},
+{t:'Qué es',l:'QUÉ ES MAGIA Y PARA QUÉ SIRVE',h:'<h3>¿Qué es MagIA?</h3><p class="big">Un estudio de páginas web, inteligencia artificial y soluciones digitales para tu negocio.</p><p class="quote">Diseñamos, automatizamos y mantenemos tu negocio online.</p><ul class="rows sm"><li>'+tick+'Hablas siempre con quien hace el trabajo.</li><li>'+tick+'Trabajamos 100 % online.</li></ul>'},
 {t:'Para quién',l:'INDICACIONES',h:'<h3>¿Para quién es?</h3><ul class="rows"><li>'+tick+'Pymes y autónomos</li><li>'+tick+'Inmobiliarias</li><li>'+tick+'Clínicas y centros de estética</li><li>'+tick+'Restaurantes y comercios</li><li>'+tick+'Artistas y creadores</li></ul><p class="big">Creamos el lugar donde muestras tu trabajo y donde te encuentran.</p>'},
 {t:'Qué incluye',l:'COMPOSICIÓN',h:'<h3>¿Qué incluye?</h3><div class="grp"><span class="chip">UNA VEZ</span>tu página</div><ul class="rows sm"><li>– Diseño hecho a tu medida</li><li>– En el idioma que necesites</li><li>– Tu propia dirección web</li><li>– Pensada para el móvil</li></ul><div class="grp"><span class="chip">TODOS LOS MESES</span>el mantenimiento</div><ul class="rows sm"><li>– Tu página siempre en línea</li><li>– Todo actualizado y seguro</li><li>– Si algo falla, lo arreglamos</li><li>– Los cambios que necesites</li></ul>'},
 {t:'Cómo se empieza',l:'MODO DE USO',h:'<h3>¿Cómo se empieza?</h3><ol class="steps"><li><b class="n">1</b>Nos escribes por WhatsApp y nos cuentas qué necesitas.</li><li><b class="n">2</b>Vemos juntos la mejor opción.</li><li><b class="n">3</b>Te enviamos el presupuesto por escrito, sin compromiso, con el plazo.</li><li><b class="n">4</b>Cuando aceptas, diseñamos y creamos tu página.</li></ol><p class="big"><b>No hace falta tener nada preparado.</b></p>'},
@@ -288,36 +312,64 @@ if(!window.THREE)throw 0;
 const T=THREE,ren=new T.WebGLRenderer({antialias:true,alpha:true});
 ren.setPixelRatio(Math.min(devicePixelRatio,2));
 stage.prepend(ren.domElement);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9);
-scene.add(new T.AmbientLight(0xffffff,.55));
-const d1=new T.DirectionalLight(0xffffff,1.1);d1.position.set(3,4,5);scene.add(d1);
-const d2=new T.PointLight(0x7fd6f3,1.4,30);d2.position.set(-4,-2,4);scene.add(d2);
-const s=new T.Shape(),R=1.9,r=.55;
-for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?r:R;const x=Math.cos(a)*rad,y=Math.sin(a)*rad;i?s.lineTo(x,y):s.moveTo(x,y)}
-s.closePath();
-const geo=new T.ExtrudeGeometry(s,{depth:.5,bevelEnabled:true,bevelThickness:.22,bevelSize:.16,bevelSegments:6});geo.center();
-const star=new T.Mesh(geo,new T.MeshStandardMaterial({color:0xfbfbf8,metalness:.15,roughness:.25,emissive:0x0a6cd6,emissiveIntensity:.05}));
-const group=new T.Group();group.add(star);scene.add(group);
-const orbs=[];const cols=[0x0a6cd6,0xffffff,0x7fd6f3,0x0e1726];
-for(let i=0;i<9;i++){const m=new T.Mesh(i%3===0?new T.TorusGeometry(.22,.07,16,40):new T.SphereGeometry(.12+((i*37)%10)/60,24,24),new T.MeshStandardMaterial({color:cols[i%4],roughness:.3,metalness:.2}));m.userData={a:i/9*Math.PI*2,rad:2.6+(i%3)*.45,sp:.25+(i%4)*.08,y:((i*53)%10)/10*2-1};scene.add(m);orbs.push(m)}
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<500?11:9;cam.updateProjectionMatrix()};
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,10);
+const dot=(c)=>{const k=document.createElement('canvas');k.width=k.height=64;const g=k.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,c);r.addColorStop(.35,c);r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(k)};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const R=2.4,ri=.62,tips=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rad=i%2?ri:R;tips.push([Math.cos(a)*rad,Math.sin(a)*rad])}
+const pts=[];
+for(let i=0;i<8;i++){const p=tips[i],q=tips[(i+1)%8];for(let k=0;k<16;k++){const t=k/16;pts.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,(rnd()-.5)*.25])}}
+const inside=(x,y)=>{let c=false;for(let i=0,j=7;i<8;j=i++){const [xi,yi]=tips[i],[xj,yj]=tips[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+while(pts.length<230){const x=(rnd()-.5)*2*R,y=(rnd()-.5)*2*R;if(inside(x,y))pts.push([x,y,(rnd()-.5)*.9])}
+const N=pts.length,pos=new Float32Array(N*3),base=pts.map(p=>p.slice());
+pts.forEach((p,i)=>pos.set(p,i*3));
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pos,3));
+const cloud=new T.Points(pg,new T.PointsMaterial({size:.16,map:dot('#ffffff'),transparent:true,depthWrite:false}));
+const pairs=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],dz=pts[i][2]-pts[j][2];if(dx*dx+dy*dy+dz*dz<.24&&pairs.length<1400)pairs.push(i,j)}
+const lpos=new Float32Array(pairs.length*3),lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(lpos,3));
+const lines=new T.LineSegments(lg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));
+const core=new T.Sprite(new T.SpriteMaterial({map:dot('#0a6cd6'),transparent:true,depthWrite:false}));core.scale.set(2.2,2.2,1);
+const halo=new T.Sprite(new T.SpriteMaterial({map:dot('rgba(255,255,255,.9)'),transparent:true,depthWrite:false}));halo.scale.set(1,1,1);
+const group=new T.Group();group.add(lines,cloud,core,halo);scene.add(group);
+const pill=(txt,bg)=>{const k=document.createElement('canvas');k.width=256;k.height=96;const g=k.getContext('2d');g.fillStyle=bg;g.beginPath();g.moveTo(48,8);g.arcTo(248,8,248,88,40);g.arcTo(248,88,8,88,40);g.arcTo(8,88,8,8,40);g.arcTo(8,8,248,8,40);g.fill();g.fillStyle=bg==='#fbfbf8'?'#0e1726':'#ffffff';g.font='800 40px Inter, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,50);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(k),transparent:true}));s.scale.set(1.15,.43,1);return s};
+const tags=[['WEB','#0e1726'],['IA','#0a6cd6'],['CRM','#fbfbf8'],['VÍDEO','#0e1726']].map((t,i)=>{const s=pill(t[0],t[1]);s.userData={a:i*Math.PI/2+.4,rad:2.85};scene.add(s);return s});
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<500?13:10;cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(size);ro.observe(stage);size();
-let tx=0,ty=0,rx=.2,ry=-.4,drag=false,lx=0,ly=0,vy=0;
+let tx=0,ty=0,rx=.15,ry=-.3,drag=false,lx=0,ly=0,vy=0,mx=99,my=99;
 const cv=ren.domElement;
 cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointerup',()=>{drag=false});
-cv.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5);ty=((e.clientY-b.top)/b.height-.5);if(drag){vy=(e.clientX-lx)*.01;ry+=vy;rx+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY}});
+cv.addEventListener('pointerleave',()=>{mx=my=99});
+cv.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5;mx=tx*7;my=-ty*7*(b.height/b.width);if(drag){vy=(e.clientX-lx)*.01;ry+=vy;rx+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY}});
 document.getElementById('fallback').remove();
 const clock=new T.Clock();
 const frame=()=>{const t=clock.getElapsedTime();
-if(!drag){ry+=reduce?0:.004+vy*.02;vy*=.95}
-group.rotation.y+=(ry+tx*.6-group.rotation.y)*.08;group.rotation.x+=(rx+ty*.4-group.rotation.x)*.08;
-group.position.y=reduce?0:Math.sin(t*1.2)*.12;
-orbs.forEach(o=>{const u=o.userData,a=u.a+(reduce?0:t*u.sp);o.position.set(Math.cos(a)*u.rad,u.y+Math.sin(a*2)*.3,Math.sin(a)*u.rad*.6);o.rotation.x=t;o.rotation.y=t*.7});
+if(!drag){ry+=reduce?0:.0035+vy*.02;vy*=.95}
+group.rotation.y+=(ry+tx*.5-group.rotation.y)*.08;group.rotation.x+=(rx+ty*.35-group.rotation.x)*.08;
+for(let i=0;i<N;i++){const b=base[i];let x=b[0]+(reduce?0:Math.sin(t*1.3+i)*.04),y=b[1]+(reduce?0:Math.cos(t*1.1+i*1.7)*.04),z=b[2];const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;if(d2<1.2){const f=(1.2-d2)*.5;x+=dx*f;y+=dy*f;z+=f*.8}pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z}
+pg.attributes.position.needsUpdate=true;
+for(let k=0;k<pairs.length;k++){const i=pairs[k];lpos[k*3]=pos[i*3];lpos[k*3+1]=pos[i*3+1];lpos[k*3+2]=pos[i*3+2]}
+lg.attributes.position.needsUpdate=true;
+const pu=1+Math.sin(t*2)*.08;core.scale.set(2.2*pu,2.2*pu,1);
+tags.forEach(s=>{const u=s.userData,a=u.a+(reduce?0:t*.25);s.position.set(Math.cos(a)*u.rad,Math.sin(a*1.3)*.9,Math.sin(a)*u.rad*.5)});
 ren.render(scene,cam);if(!reduce)requestAnimationFrame(frame)};
 frame();
 if(reduce)cv.addEventListener('pointermove',()=>requestAnimationFrame(frame));
 }catch(e){stage.querySelector('.hint').textContent=''}
+
+const tk=document.getElementById('tk');
+const words=['Diseña','デザイン','Automatiza','自動化','Conecta','つなぐ','Lanza','ローンチ'];
+const one=words.map((w,i)=>i%2?`<em lang="ja">${w}</em>`:`${w}.`).join(' ');
+tk.innerHTML=one+' '+one+' '+one+' '+one;
+
+const fx=document.getElementById('fx'),cx=fx.getContext('2d');let parts=[],run=false;
+const fit=()=>{const d=Math.min(devicePixelRatio,2);fx.width=innerWidth*d;fx.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const colors=['#38c3ee','#7fd6f3','#0a6cd6','#ffffff'];
+const burst=(x,y,n,pow)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(.6+Math.random())*pow;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.3,l:1,s:2+Math.random()*3,c:colors[i%4],star:i%5===0})}if(!run){run=true;requestAnimationFrame(loop)}};
+const loop=()=>{cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.97;p.l-=.022;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;if(p.star){cx.beginPath();const r=p.s*1.8;cx.moveTo(p.x,p.y-r);cx.lineTo(p.x+r*.3,p.y-r*.3);cx.lineTo(p.x+r,p.y);cx.lineTo(p.x+r*.3,p.y+r*.3);cx.lineTo(p.x,p.y+r);cx.lineTo(p.x-r*.3,p.y+r*.3);cx.lineTo(p.x-r,p.y);cx.lineTo(p.x-r*.3,p.y-r*.3);cx.fill()}else{cx.beginPath();cx.arc(p.x,p.y,p.s,0,7);cx.fill()}});cx.globalAlpha=1;if(parts.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}};
+if(!reduce){
+document.addEventListener('pointerover',e=>{const b=e.target.closest('.btn,.tabs button,.pnav button');if(b&&!b.contains(e.relatedTarget)){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,14,2.2)}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.tabs button,.pnav button,.cfoot'))burst(e.clientX,e.clientY,34,4)});
+}
 
 const f=document.getElementById('f'),err=document.getElementById('err'),ok=document.getElementById('ok');
 f.addEventListener('submit',ev=>{ev.preventDefault();err.textContent='';
