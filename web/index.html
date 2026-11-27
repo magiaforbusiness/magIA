@@ -252,6 +252,11 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .pdis{transition:opacity .15s,transform .4s var(--ease),background .3s,color .3s}
 .pdis.gone{opacity:0}
 .small.pdis{display:inline-block;padding:10px 6px}
+.pc{text-decoration:none;color:inherit}
+.pc:hover .pcard{transform:translateY(-6px)}
+.pcard{transition:transform .5s var(--ease)}
+.pcard .bar .url{margin-left:10px;font-size:11px;color:#8a8a8f;background:#121318;border-radius:5px;padding:1px 10px}
+.pc:hover p .soon{background:#fff}
 </style>
 </head>
 <body>
@@ -348,7 +353,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 
 <section class="proj" id="proyectos">
 <div class="pin">
-<div class="head2"><h2>Proyectos</h2><p>Webs pensadas para impactar, enganchar y dar resultados. Muy pronto, nuestros primeros trabajos.</p></div>
+<div class="head2"><h2>Proyectos</h2><p>Webs, herramientas y landings creadas por nuestro equipo. Haz clic en cualquiera para verla en directo.</p></div>
 <div class="track" id="track"></div>
 </div>
 </section>
@@ -469,14 +474,17 @@ const runDot=t=>{if(innerWidth>700&&cline.getTotalLength){const L=cline.getTotal
 requestAnimationFrame(runDot);
 
 const projects=[
-{n:'Casa Mar',t:'web inmobiliaria',bg:'#38c3ee',a:'#0b3a5b',b:'#f4b37a',h:'Vive frente al mar'},
-{n:'Lumière',t:'web de clínica estética',bg:'#e9d9e3',a:'#2b1b2e',b:'#e7b7c8',h:'Tu mejor versión'},
-{n:'Brasa',t:'web de restaurante',bg:'#f0a37b',a:'#2a0f08',b:'#e2492a',h:'Fuego lento'},
-{n:'Vértice',t:'web de despacho',bg:'#c2c9d4',a:'#14161c',b:'#c9d3dd',h:'Defensa firme'},
-{n:'Alma Hotel',t:'web de hotel',bg:'#0a6cd6',a:'#123a3c',b:'#fff3d6',h:'Despierta frente al mar'}];
-const art=(a,b,i)=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="${a}"/><circle cx="${280-i*20}" cy="${90+i*6}" r="${70-i*4}" fill="${b}" opacity=".9"/><rect y="170" width="400" height="90" fill="#000" opacity=".25"/>${[0,1,2,3].map(k=>`<rect x="${40+k*18}" y="${190+k*14}" width="${300-k*60}" height="3" fill="${b}" opacity="${.6-k*.12}"/>`).join('')}</svg>`;
-document.getElementById('track').innerHTML=projects.map((p,i)=>`<div class="pc"><div class="pcard" style="background:${p.bg}"><div class="bw"><div class="bar"><b></b><b></b><b></b></div><div class="pv">${art(p.a,p.b,i)}<strong>${p.h}</strong><span>${p.n.toLowerCase().replace(/ /g,'')}.com</span></div></div></div><p>${p.n} <span>— ${p.t}</span><span class="soon">Concepto</span></p></div>`).join('');
-
+{n:'Náyade Inmobiliaria',t:'web de inmobiliaria boutique',u:'https://nayadesinmobiliaria.netlify.app/',bg:'#d8c7a6',a:'#151515',b:'#c9a86a',h:'Tu próxima casa, con calma'},
+{n:'Maffia Revolution',t:'web de barbería con reservas',u:'https://maffiarevolutionbarber.netlify.app/',bg:'#b23a2e',a:'#141414',b:'#e8e2d6',h:'Barbería, estilo y formación'},
+{n:'Calculadora de rentabilidad',t:'herramienta web de pago',u:'https://calculadorarentabilidadinmobiliaria.netlify.app/',bg:'#38c3ee',a:'#0b2a40',b:'#9fe3fa',h:'¿Cuánto rinde tu inversión?'},
+{n:'Broker Hipotecario',t:'explicador interactivo',u:'https://claude.ai/artifact/FqEZ8HXLzd8unTe1cWAsfz',bg:'#0a6cd6',a:'#061a33',b:'#38c3ee',h:'Cómo funciona tu hipoteca'},
+{n:'El Enfoque Studio',t:'web de agencia de marketing',u:'https://elenfoquestudio.netlify.app/',bg:'#e9e3d8',a:'#111111',b:'#f2a33a',h:'Marketing que se nota'},
+{n:'María Sánchez Inmobiliaria',t:'web de asesoría inmobiliaria',u:'https://mariasanchezinmobiliaria.netlify.app/',bg:'#ff3131',a:'#1a0b0b',b:'#ffffff',h:'Vende o compra con confianza'},
+{n:'Escuela Inmobiliaria',t:'web de formación online',u:'https://escuelainmobiliaria.netlify.app/',bg:'#c2c9d4',a:'#14161c',b:'#38c3ee',h:'Fórmate como asesor'},
+{n:'CVENFOQUE',t:'landing de curso y servicios',u:'https://cvenfoque.netlify.app/',bg:'#7fd6f3',a:'#0e1726',b:'#ffffff',h:'Tu currículum, tu enfoque'}];
+const art=(a,b,i)=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="${a}"/><circle cx="${300-i*14}" cy="${80+i*8}" r="${64-i*3}" fill="${b}" opacity=".85"/><rect y="170" width="400" height="90" fill="#000" opacity=".25"/>${[0,1,2,3].map(k=>`<rect x="${40+k*18}" y="${190+k*14}" width="${300-k*60}" height="3" fill="${b}" opacity="${.6-k*.12}"/>`).join('')}</svg>`;
+const host=u=>u.replace(/^https:\/\//,'').replace(/\/.*$/,'').replace('.netlify.app','');
+document.getElementById('track').innerHTML=projects.map((p,i)=>`<a class="pc" href="${p.u}" target="_blank" rel="noopener"><div class="pcard" style="background:${p.bg}"><div class="bw"><div class="bar"><b></b><b></b><b></b><span class="url">${host(p.u)}</span></div><div class="pv">${art(p.a,p.b,i)}<strong>${p.h}</strong><span>${p.n}</span></div></div></div><p>${p.n} <span>— ${p.t}</span><span class="soon">Ver web ↗</span></p></a>`).join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*.08+'s';io.observe(el)});
 
@@ -520,14 +528,14 @@ requestAnimationFrame(drawNet);
 if(reduce)hero.addEventListener('pointermove',()=>requestAnimationFrame(drawNet));
 
 const shots=[
-['#0b3a5b','#f4b37a','#f6f1ea','#0b2a40','Casa Mar','Tu casa frente al mar'],
-['#2b1b2e','#e7b7c8','#fbf1f4','#3a1f33','Lumière','Tu piel, en su mejor versión'],
-['#2a0f08','#e2492a','#1a0c08','#fbe9dc','Brasa','Cocina de fuego lento'],
-['#14161c','#c9d3dd','#f3f4f7','#14161c','Vértice','Abogados que defienden lo tuyo'],
-['#123a3c','#f6c9a0','#fff7ee','#3b1d10','Alma Hotel','Despierta frente al mar'],
-['#0a6cd6','#38c3ee','#0e1015','#ffffff','Nova','Tu marca, en otro nivel'],
-['#1d1d1d','#c8f542','#111111','#f5f5f5','Studio K','Diseño que se recuerda'],
-['#0e1726','#38c3ee','#f6f8fb','#0e1726','Panel CRM','128 clientes · 34 en curso']];
+['#151515','#c9a86a','#f4efe6','#151515','Náyade Inmobiliaria','Tu próxima casa, con calma'],
+['#141414','#b23a2e','#111111','#f5f5f5','Maffia Revolution','Barbería, estilo y formación'],
+['#0b2a40','#38c3ee','#f6f8fb','#0b2a40','Calculadora','¿Cuánto rinde tu inversión?'],
+['#061a33','#38c3ee','#0e1015','#ffffff','Broker Hipotecario','Cómo funciona tu hipoteca'],
+['#111111','#f2a33a','#f4f1ea','#111111','El Enfoque Studio','Marketing que se nota'],
+['#1a0b0b','#ff3131','#ffffff','#1a0b0b','María Sánchez','Vende o compra con confianza'],
+['#14161c','#38c3ee','#f3f4f7','#14161c','Escuela Inmobiliaria','Fórmate como asesor'],
+['#0e1726','#7fd6f3','#ffffff','#0e1726','CVENFOQUE','Tu currículum, tu enfoque']];
 const svgShot=(a,b,bg,tx,n,h,i)=>{const crm=n==='Panel CRM';const body=crm?`<rect x="0" y="22" width="64" height="178" fill="#0e1726"/><rect x="12" y="40" width="40" height="6" rx="3" fill="${b}"/>${[0,1,2,3].map(k=>`<rect x="12" y="${60+k*16}" width="36" height="5" rx="2.5" fill="#ffffff" opacity=".25"/>`).join('')}<text x="80" y="48" font-family="Inter,Arial" font-weight="800" font-size="14" fill="${tx}">Panel de clientes</text>${[0,1,2].map(k=>`<rect x="${80+k*74}" y="60" width="66" height="40" rx="6" fill="#fff" stroke="#e3e7ee"/><text x="${88+k*74}" y="86" font-family="Inter,Arial" font-weight="800" font-size="15" fill="#0a6cd6">${['128','34','92%'][k]}</text>`).join('')}${[40,62,48,78,66,90,72].map((v,k)=>`<rect x="${86+k*28}" y="${190-v}" width="18" height="${v}" rx="3" fill="${b}"/>`).join('')}`:`<text x="16" y="44" font-family="Inter,Arial" font-weight="800" font-size="11" fill="${tx}">${n}</text><text x="200" y="44" font-family="Inter,Arial" font-size="8" fill="${tx}" opacity=".7">Inicio · Servicios · Contacto</text><rect x="16" y="56" width="288" height="96" rx="8" fill="${a}"/><circle cx="${230-i*6}" cy="96" r="${30+i%3*4}" fill="${b}"/><rect x="16" y="120" width="288" height="32" fill="#000" opacity=".22"/><text x="28" y="${i%2?84:140}" font-family="Inter,Arial" font-weight="900" font-size="17" fill="#fff">${h}</text>${[0,1,2].map(k=>`<rect x="${16+k*98}" y="160" width="90" height="30" rx="6" fill="${a}" opacity="${.35+k*.2}"/>`).join('')}`;
 return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${bg}"/><rect width="320" height="22" fill="#1b1d22"/><circle cx="12" cy="11" r="3.5" fill="#ff5f57"/><circle cx="24" cy="11" r="3.5" fill="#febc2e"/><circle cx="36" cy="11" r="3.5" fill="#28c840"/><rect x="60" y="6" width="120" height="10" rx="5" fill="#2c2f36"/>${body}</svg>`)};
 const imgs=shots.map((x,i)=>svgShot(...x,i));imgs.forEach(u=>{const im=new Image();im.src=u});

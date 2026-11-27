@@ -23,7 +23,8 @@ Este repositorio reúne todo el material para lanzar la agencia.
 - [ ] Crear el correo definitivo (la web pone `contactomagiaia@gmail.com` como ejemplo).
 - [x] Teléfono y WhatsApp: +34 614 234 064.
 - [x] El formulario prepara un mensaje de WhatsApp con lo que escribe el cliente.
-- [ ] Añadir las primeras webs creadas en la sección «Ejemplos».
+- [x] Proyectos: 8 webs reales enlazadas en la sección «Proyectos».
+- [ ] Sustituir las miniaturas dibujadas de los proyectos por capturas reales.
 - [ ] Comprobar en la OEPM que la marca «MagIA» está libre.
 
 ## Compartir con un compañero
