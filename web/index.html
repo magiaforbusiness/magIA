@@ -167,6 +167,24 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .trail img{position:absolute;width:clamp(150px,17vw,240px);border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);transform:translate(-50%,-50%) scale(.6) rotate(var(--r));opacity:0;animation:tr 1.3s var(--ease) forwards;will-change:transform,opacity}
 @keyframes tr{0%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(var(--r))}15%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r))}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-38%) scale(.92) rotate(var(--r))}}
 .hero .hint{transition:opacity .6s;position:absolute;bottom:96px;left:0;right:0;z-index:2;color:var(--g3);font-size:13px;pointer-events:none}
+.climb{position:relative;height:clamp(440px,48vw,560px);margin-top:clamp(48px,6vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cpath{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#cdash{stroke-dasharray:6 18;animation:dash 1.2s linear infinite;opacity:.6}
+@keyframes dash{to{stroke-dashoffset:-24}}
+#cdot{filter:drop-shadow(0 0 8px #38c3ee)}
+.cnodes{position:absolute;inset:0}
+.cn{position:absolute;transform:translate(-50%,-17px);display:grid;justify-items:center;gap:10px;background:none;border:0;color:var(--g2);font:600 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:6px}
+.cn i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--sky);transition:transform .4s var(--ease),background .3s,box-shadow .3s}
+.cn span{white-space:nowrap}
+.cn[aria-selected=true]{color:#fff}
+.cn[aria-selected=true] i,.cn:hover i{background:var(--sky);transform:scale(1.5);box-shadow:0 0 0 8px rgba(56,195,238,.15),0 0 30px #38c3ee}
+.cdet{position:absolute;left:0;top:28px;max-width:min(440px,60%)}
+.cdet b{display:block;font-size:clamp(28px,3.2vw,44px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.cdet p{color:var(--g2);font-size:17px;margin-top:12px;animation:pop .4s var(--ease)}
+.cdet small{display:block;color:var(--sky);font-weight:700;font-size:13px;letter-spacing:.12em;margin-bottom:10px}
+.sky{position:absolute;right:0;top:20px;color:var(--sky);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:700px){.climb{height:auto;padding:24px 0}.cpath,.sky{display:none}.cnodes{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:180px}.cn{position:static;transform:none;justify-items:start;grid-auto-flow:column;align-items:center;min-height:44px}.cdet{max-width:100%;top:24px}}
+@media(prefers-reduced-motion:reduce){#cdash{animation:none}}
 </style>
 </head>
 <body>
@@ -195,7 +213,15 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="band man" id="nosotros">
-<div class="wrap"><p id="manifesto">DISEÑO, DESARROLLO E IA BAJO UN MISMO TECHO. Simplificamos todo el proceso: diseño, desarrollo, automatización y contenido en un solo equipo. Sin perseguir a varias empresas. De la idea al lanzamiento, nos encargamos de todo para que tu negocio funcione solo y luzca como nunca.</p></div>
+<div class="wrap">
+<p id="manifesto">QUÉ HACEMOS. Diseño y desarrollo con IA, con código y sin techo. Optimizamos procesos y elevamos negocios: desde el marketing hasta el desarrollo más avanzado.</p>
+<div class="climb rv" id="climb">
+<svg class="cpath" id="cpath" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient></defs><path id="cline" fill="none" stroke="url(#cg)" stroke-width="2"/><path id="cdash" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle r="6" fill="#38c3ee" id="cdot"/></svg>
+<div class="cnodes" id="cnodes" role="tablist" aria-label="Lo que hacemos, paso a paso"></div>
+<div class="cdet" id="cdet" aria-live="polite"></div>
+<span class="sky" aria-hidden="true">Sin techo ↑</span>
+</div>
+</div>
 </section>
 
 <section class="band sols" id="soluciones">
@@ -281,9 +307,30 @@ const mqw=['WEBS A MEDIDA','INTELIGENCIA ARTIFICIAL','CRM PROPIO','AUTOMATIZACIO
 const mqs=mqw.join('<i>•</i>')+'<i>•</i>';document.getElementById('mq').innerHTML=mqs+mqs+mqs;
 
 const man=document.getElementById('manifesto');
-const txt=man.textContent.trim().split(/\s+/);const capsEnd=txt.findIndex(w=>/TECHO\./.test(w));
+const txt=man.textContent.trim().split(/\s+/);const capsEnd=txt.findIndex(w=>/HACEMOS\./.test(w));
 man.innerHTML=txt.map((w,i)=>`<span class="w${i<=capsEnd?' k':''}">${w}</span>`).join(' ');
 const ws=[...man.querySelectorAll('.w')];
+
+const steps=[
+['Marketing','01','Estrategia, redes y anuncios para que te conozcan y te elijan.'],
+['Diseño','02','Marcas y webs que impactan en tres segundos y se recuerdan.'],
+['Inteligencia artificial','03','Asistentes y agentes que responden, venden y ayudan por ti.'],
+['Código','04','Desarrollo a medida, sin plantillas ni límites técnicos.'],
+['Procesos','05','Automatizaciones y CRM para que tu negocio funcione solo.'],
+['Crecimiento','06','Más clientes, más tiempo y un negocio que no deja de subir.']];
+const cn=document.getElementById('cnodes'),cdet=document.getElementById('cdet'),climb=document.getElementById('climb');
+cn.innerHTML=steps.map((x,i)=>`<button type="button" class="cn" role="tab" id="cn${i}" aria-selected="${i===0}"><i></i><span>${x[0]}</span></button>`).join('');
+const nb=[...cn.children];let act=0,auto=true;
+const pick=i=>{act=i;nb.forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));const x=steps[i];cdet.innerHTML=`<small>PASO ${x[1]} DE 06</small><b>${x[0]}</b><p>${x[2]}</p>`};
+nb.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{auto=false;pick(i)});b.addEventListener('focus',()=>{auto=false;pick(i)});b.addEventListener('click',()=>{auto=false;pick(i)})});
+climb.addEventListener('mouseleave',()=>{auto=true});
+pick(0);if(!reduce)setInterval(()=>{if(auto)pick((act+1)%steps.length)},2600);
+const cline=document.getElementById('cline'),cdash=document.getElementById('cdash'),cdot=document.getElementById('cdot');let cpts=[];
+const layout=()=>{const W=climb.clientWidth,H=climb.clientHeight;if(W<=700){return}cpts=steps.map((_,i)=>[W*(.07+i*.172),H*(.86-i*.12)-(i%2?24:0)]);nb.forEach((b,i)=>{b.style.left=cpts[i][0]+'px';b.style.top=cpts[i][1]+'px'});
+let d=`M${cpts[0][0]} ${cpts[0][1]}`;for(let i=1;i<cpts.length;i++){const [x0,y0]=cpts[i-1],[x1,y1]=cpts[i],mx=(x0+x1)/2;d+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`}d+=` L${W} ${cpts[5][1]-60}`;cline.setAttribute('d',d);cdash.setAttribute('d',d)};
+const cro=new ResizeObserver(layout);cro.observe(climb);layout();
+const runDot=t=>{if(cline.getTotalLength&&climb.clientWidth>700){const L=cline.getTotalLength();if(L){const p=cline.getPointAtLength(((t/5000)%1)*L);cdot.setAttribute('cx',p.x);cdot.setAttribute('cy',p.y)}}if(!reduce)requestAnimationFrame(runDot)};
+requestAnimationFrame(runDot);
 
 const projects=[
 {n:'Casa Mar',t:'web inmobiliaria',bg:'#38c3ee',a:'#0b3a5b',b:'#f4b37a',h:'Vive frente al mar'},
