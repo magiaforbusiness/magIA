@@ -6,7 +6,7 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 | Archivo | Qué es |
 | --- | --- |
-| [`index.html`](index.html) | La web de MagIA (una sola página, lista para publicar) |
+| [`web/index.html`](web/index.html) | La web de MagIA (una sola página, lista para publicar) |
 | [`docs/kit-lanzamiento.md`](docs/kit-lanzamiento.md) | Modelo de negocio, precios y plan de 30 días |
 | [`docs/prompt-maestro.md`](docs/prompt-maestro.md) | Los prompts para fabricar las webs con IA |
 | [`docs/guion-comercial.md`](docs/guion-comercial.md) | Cómo vender: proceso, argumentos y objeciones |
@@ -15,8 +15,8 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 ## Ver la web
 
-- **En tu ordenador:** descarga el repositorio (botón verde «Code» › «Download ZIP») y abre `index.html` con el navegador.
-- **Online con GitHub Pages:** Settings › Pages › Branch `main` / carpeta `/ (root)` › Save. La web queda en `https://mariasanchez-enfoque.github.io/magia-agencia/`. En un repositorio privado, GitHub Pages necesita un plan de pago; si no lo tienes, haz el repositorio público o publica `index.html` gratis en Netlify o Vercel.
+- **En tu ordenador:** descarga el repositorio (botón verde «Code» › «Download ZIP») y abre `web/index.html` con el navegador.
+- **Online con GitHub Pages:** Settings › Pages › Branch `main` / carpeta `/ (root)` › Save. La web queda en `https://mariasanchez-enfoque.github.io/magia-agencia/`. En un repositorio privado, GitHub Pages necesita un plan de pago; si no lo tienes, haz el repositorio público o publícala gratis en Netlify (el archivo `netlify.toml` ya hace que solo se publique la carpeta `web/`).
 
 ## Pendiente antes de publicar
 

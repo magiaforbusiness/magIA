@@ -1,0 +1,3 @@
+# Netlify publica solo la carpeta web/ (los documentos internos de docs/ no se publican)
+[build]
+  publish = "web"
