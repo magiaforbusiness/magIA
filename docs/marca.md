@@ -8,24 +8,28 @@
 
 | Uso | Color | Hex |
 | --- | --- | --- |
-| Fondo principal | Blanco | `#FFFFFF` |
-| Fondo suave | Azul hielo | `#F2F9FF` / `#E6F5FF` |
-| Botones y enlaces | Azul fuerte | `#0A6CD6` |
-| Acentos y detalles | Azul cielo | `#1EA7FD` |
-| Decoración | Azul claro | `#7FD0FF` |
-| Texto | Azul noche | `#0A1B33` |
+| Fondo de las bandas y subrayados | Azul cielo | `#38C3EE` |
+| Azul claro (detalles) | Celeste | `#7FD6F3` |
+| Fondo suave | Azul hielo | `#E3F5FC` |
+| Papel (hojas y tarjetas) | Blanco papel | `#FBFBF8` |
+| Fondo general | Gris claro | `#F2F4F6` |
+| Enlaces y estrella | Azul fuerte | `#0A6CD6` |
+| Texto y botones | Azul noche | `#0E1726` |
 
 ## Tipografía
 
-- **Títulos:** Plus Jakarta Sans, 800.
-- **Texto:** Inter, 400-700.
+- **Títulos:** Newsreader (con serifa), 400-500.
+- **Texto:** Inter, 400-800.
+
+**Estilo:** hojas de papel pegadas con cinta sobre fondo azul cielo, palabras clave subrayadas en bloque, numeración «1 de 4» y un prospecto de 5 hojas.
 
 Las dos son gratuitas en Google Fonts.
 
 ## Correo
 
-- **Elegido para la web:** `magia.agencia@gmail.com` (pendiente de crear y confirmar).
-- **Alternativas por orden:** `contactomagiaia@gmail.com`, `magiaiacontacto@gmail.com`, `infomagiaia@gmail.com`, `magiaia.digital@gmail.com`, `magiaia.online@gmail.com`.
+- **En la web (ejemplo):** `contactomagiaia@gmail.com` (pendiente de crear y confirmar).
+- **Teléfono y WhatsApp:** +34 614 234 064.
+- **Alternativas por orden:** `magia.agencia@gmail.com`, `magiaiacontacto@gmail.com`, `infomagiaia@gmail.com`, `magiaia.digital@gmail.com`, `magiaia.online@gmail.com`.
 - Gmail ignora los puntos y las mayúsculas: `magia.agencia` y `magiaagencia` son la misma cuenta.
 - Remitente: «MagIA» y el logotipo como foto de perfil.
 

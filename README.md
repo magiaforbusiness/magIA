@@ -6,7 +6,7 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 | Archivo | Qué es |
 | --- | --- |
-| [`web/index.html`](web/index.html) | La web de MagIA (una sola página, lista para publicar) |
+| [`web/index.html`](web/index.html) | La web de MagIA: estrella 3D interactiva, servicios, prospecto de 5 hojas, ejemplos y contacto. Sin precios |
 | [`docs/kit-lanzamiento.md`](docs/kit-lanzamiento.md) | Modelo de negocio, precios y plan de 30 días |
 | [`docs/prompt-maestro.md`](docs/prompt-maestro.md) | Los prompts para fabricar las webs con IA |
 | [`docs/guion-comercial.md`](docs/guion-comercial.md) | Cómo vender: proceso, argumentos y objeciones |
@@ -20,11 +20,11 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 ## Pendiente antes de publicar
 
-- [ ] Crear el correo definitivo (ahora pone `magia.agencia@gmail.com`).
-- [ ] Poner el WhatsApp real (ahora pone `+34 600 000 000`, de muestra).
-- [ ] Conectar el formulario de contacto a Formspree o Resend (ahora solo muestra un mensaje).
+- [ ] Crear el correo definitivo (la web pone `contactomagiaia@gmail.com` como ejemplo).
+- [x] Teléfono y WhatsApp: +34 614 234 064.
+- [x] El formulario prepara un mensaje de WhatsApp con lo que escribe el cliente.
+- [ ] Añadir las primeras webs creadas en la sección «Ejemplos».
 - [ ] Comprobar en la OEPM que la marca «MagIA» está libre.
-- [ ] Sustituir los 6 modelos de muestra por capturas de webs reales cuando las haya.
 
 ## Compartir con un compañero
 
