@@ -1,0 +1,23 @@
+{
+ "necesidades": [
+  {"t":"cover","l":["¿Qué necesita","tu negocio?"],"sub":"Todo lo digital, hecho por el mismo equipo."},
+  {"t":"icon","k":0,"q":"¿Tu web no impresiona?","a":["Páginas web","a medida"],"p":"Diseño propio y animaciones, pensadas para el móvil y listas para Google."},
+  {"t":"icon","k":1,"q":"¿Contestas a todos, a todas horas?","a":["Automatizaciones","con IA"],"p":"Respuestas por WhatsApp y correo, y tareas que se hacen solas."},
+  {"t":"icon","k":2,"q":"¿Tus clientes viven en hojas de cálculo?","a":["CRM","a medida"],"p":"Clientes, ventas y seguimiento en un solo sitio."},
+  {"t":"icon","k":3,"q":"¿Grabas vídeos y no tienes tiempo de editar?","a":["Edición","de vídeos"],"p":"Reels e historias con lo que grabas tú."},
+  {"t":"cta","text":"Cuéntanos qué necesitas"}
+ ],
+ "facilidades": [
+  {"t":"cover","l":["Trabajar","con MagIA","es fácil"],"sub":"Así empezamos, en 3 pasos."},
+  {"t":"step","n":"01","a":["Nos","escribes"],"p":"Cuéntanos qué necesitas, con tus palabras."},
+  {"t":"step","n":"02","a":["Lo","hablamos"],"p":"Vemos juntos la mejor opción para tu negocio."},
+  {"t":"step","n":"03","a":["Te llega","el presupuesto"],"p":"Por escrito y sin compromiso."},
+  {"t":"list","title":"Sin riesgo","items":["Reunión de definición","3 rondas de revisión","30 días de garantía"],"note":"En las páginas web."},
+  {"t":"cta","text":"Escríbenos y empezamos"}
+ ],
+ "ejemplos": [
+  {"t":"cover","l":["Lo que","hacemos"],"sub":"Algunos de nuestros proyectos."},
+  {"t":"proj","i":0},{"t":"proj","i":1},{"t":"proj","i":4},{"t":"proj","i":6},{"t":"proj","i":8},{"t":"proj","i":9},
+  {"t":"cta","text":"El siguiente puede ser el tuyo"}
+ ]
+}
