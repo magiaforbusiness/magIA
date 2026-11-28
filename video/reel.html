@@ -53,7 +53,7 @@ h1,h2,h3,p{margin:0}
 /* Cierre */
 .tag{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;font-size:76px;line-height:1.08;letter-spacing:-.025em;top:1010px}
 .tag b{color:var(--sky);font-weight:800}
-.wa{position:absolute;left:140px;width:800px;top:1280px;border:2px solid rgba(56,195,238,.7);border-radius:999px;padding:30px 20px;text-align:center;background:rgba(10,108,214,.14);box-shadow:0 0 60px rgba(56,195,238,.25) inset}
+.wa{position:absolute;left:140px;width:800px;top:1090px;border:2px solid rgba(56,195,238,.7);border-radius:999px;padding:30px 20px;text-align:center;background:rgba(10,108,214,.14);box-shadow:0 0 60px rgba(56,195,238,.25) inset}
 .wa small{display:block;font-size:38px;font-weight:600;color:var(--g1);letter-spacing:.01em}
 .wa strong{display:block;font-size:68px;font-weight:900;letter-spacing:-.01em;margin-top:4px}
 
@@ -100,7 +100,6 @@ h1,h2,h3,p{margin:0}
 
   <div class="sc" id="s5">
    <div id="lg2"></div>
-   <div class="tag" id="tag">Tu negocio online,<br>como por Mag<b>IA</b>.</div>
    <div class="wa" id="wa"><small>Escríbenos por WhatsApp</small><strong>+34 614 234 064</strong></div>
   </div>
 
@@ -409,8 +408,7 @@ function render(f){
   }else{ // cierre
     show('s5');const lt=t-26;
     animLogo(LG2,t,26.0);
-    revealEl($('#tag'),ease(seg(lt,.55,1.1)));
-    revealEl($('#wa'),ease(seg(lt,1.3,1.9)));
+    revealEl($('#wa'),ease(seg(lt,.7,1.3)));
     $('#wa').style.boxShadow='0 0 '+(30+20*Math.sin(lt*3))+'px rgba(56,195,238,.3) inset, 0 0 '+(30+20*Math.sin(lt*3))+'px rgba(56,195,238,.15)';
   }
 }
