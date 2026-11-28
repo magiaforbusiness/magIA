@@ -2,10 +2,10 @@
 //@@JS@@
 /* Reel «Web»: una web que se construye en directo en el navegador, luego pasa a móvil y se prepara para Google. */
 let hook,win,bar,page,mob,srch,chip,chipTxt,cur,rip,cta,navs,words,btn,orb,cards,sec2,desk;
-const CHIPS=[[105,'Diseño hecho a tu medida'],[165,'Animaciones que sorprenden'],[225,'Pensada para el móvil'],[285,'Lista para Google']];
+const CHIPS=[[105,'Una web con tu sello'],[165,'Que se mueve y sorprende'],[225,'Que se ve genial en el móvil'],[285,'Preparada para Google']];
 const star='M0 -16L4 -4 16 0 4 4 0 16-4 4-16 0-4-4Z';
 function pre(){
-  hook=makeHook([['Tu web',200],['es lo primero',150],['que ven.',190],['¿Impresiona?',170,'sky']],[0,15,30,45],880);
+  hook=makeHook([['Tu cliente',190],['te busca',190],['desde el móvil…',150],['¿Qué encuentra?',150,'sky']],[0,15,30,45],880);
   const s2=scene('s2');
   win=mk(`<div class="bx" style="position:absolute;left:90px;top:360px;width:900px;height:980px;border-radius:30px;background:#0b0d12;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.55),0 0 90px rgba(56,195,238,.16);overflow:hidden"></div>`,s2);
   bar=mk(`<div style="position:absolute;left:0;top:0;right:0;height:76px;background:#1b1d22;display:flex;align-items:center;gap:12px;padding:0 26px"><b style="width:17px;height:17px;border-radius:50%;background:#ff5f57"></b><b style="width:17px;height:17px;border-radius:50%;background:#febc2e"></b><b style="width:17px;height:17px;border-radius:50%;background:#28c840"></b><span id="url" style="margin-left:18px;flex:1;height:40px;border-radius:20px;background:#2c2f36;color:#a3a3ab;font-size:24px;font-weight:500;line-height:40px;padding:0 22px;white-space:nowrap;overflow:hidden"></span></div>`,win);
@@ -22,7 +22,7 @@ function pre(){
   mob=mk(`<div style="position:absolute;left:0;top:76px;right:0;bottom:0;overflow:hidden;opacity:0"><div style="position:absolute;left:34px;top:30px;width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#0a6cd6,#38c3ee)"></div><div style="position:absolute;right:34px;top:36px;width:44px;height:8px;border-radius:4px;background:#8e95a3;box-shadow:0 14px 0 #8e95a3,0 28px 0 #8e95a3"></div><div style="position:absolute;left:34px;top:130px;font-weight:900;font-size:74px;letter-spacing:-.03em;line-height:1.02">Tu marca,<br>en otro<br><span style="color:#38c3ee">nivel</span></div><div style="position:absolute;left:34px;top:420px;padding:16px 38px;border-radius:999px;background:linear-gradient(135deg,#0a6cd6,#38c3ee);font-weight:800;font-size:28px">Empezar</div><div style="position:absolute;left:34px;top:530px;width:432px;height:300px;border-radius:26px;background:linear-gradient(135deg,#0a6cd6,#38c3ee)"></div></div>`,win);
   srch=mk(`<div style="position:absolute;left:0;top:76px;right:0;bottom:0;opacity:0"><svg style="position:absolute;left:150px;top:90px" width="200" height="200" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#38c3ee" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#38c3ee" stroke-width="2.6" stroke-linecap="round"/></svg>${['SEO técnico inicial','Pensada para el móvil','Formulario conectado'].map((t,i)=>`<div class="sr" style="position:absolute;left:34px;width:432px;top:${340+i*150}px;font-weight:800;font-size:36px;line-height:1.1;padding-left:76px"><svg style="position:absolute;left:0;top:-4px" width="54" height="54" viewBox="0 0 70 70"><circle cx="35" cy="35" r="31" fill="rgba(56,195,238,.16)" stroke="#38c3ee" stroke-width="3"/><path d="M20 36l11 11 20-23" fill="none" stroke="#38c3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</div>`).join('')}</div>`,win);
   chip=mk('<div style="position:absolute;left:0;width:1080px;top:1395px;text-align:center"><span id="chipt" style="display:inline-block;padding:20px 46px;border-radius:999px;border:2px solid #38c3ee;background:rgba(10,108,214,.22);font-weight:800;font-size:48px;letter-spacing:-.01em;box-shadow:0 0 50px rgba(56,195,238,.3)"></span></div>',s2);
-  cta=makeCTA('Consulta gratuita');hook.fit();
+  cta=makeCTA('Cuéntanos tu caso, sin compromiso');hook.fit();
 }
 const pop=(e,f,cf,o)=>f<cf?(e.style.opacity=0):slam(e,(f-cf)/FPS,o||{dur:.22,from:1.2,dy:30,glitch:0});
 function sceneFn(f,t){

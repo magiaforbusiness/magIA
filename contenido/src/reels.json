@@ -1,6 +1,6 @@
 {
  "r-automatizacion": {
-  "style": "noche",
+  "style": "calida-noche",
   "bf": 20,
   "total": 450,
   "cta": 340,
@@ -53,7 +53,7 @@
   ]
  },
  "r-crm": {
-  "style": "house",
+  "style": "calida-uke",
   "bf": 14,
   "total": 448,
   "cta": 336,
@@ -119,7 +119,7 @@
   ]
  },
  "r-web": {
-  "style": "trailer",
+  "style": "calida-folk",
   "bf": 15,
   "total": 450,
   "cta": 330,
@@ -178,7 +178,7 @@
   ]
  },
  "r-video": {
-  "style": "trap",
+  "style": "calida-marimba",
   "bf": 12,
   "total": 456,
   "cta": 336,
@@ -257,7 +257,7 @@
   ]
  },
  "r-ejemplos": {
-  "style": "synthwave",
+  "style": "calida-indie",
   "bf": 16,
   "total": 480,
   "cta": 352,

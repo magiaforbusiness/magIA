@@ -110,7 +110,7 @@ h1,h2,h3,p{margin:0}
 <script>
 
 /* Reel «CRM»: caos de notas y hojas sueltas → todo se ordena en un tablero (Nuevo / En curso / Cerrado). */
-const CHAOS=[['Excel_final_v3',150,520,-8],['WhatsApp sin contestar',770,470,6],['Post-it: llamar',110,860,5],['Hoja 2 (copia)',730,820,-6],['¿Quién era?',420,1180,4],['Presupuesto?',90,1330,-5],['Notas varias',780,1230,7],['Pendiente…',430,420,-4]];
+const CHAOS=[['Un Excel',150,520,-8],['Post-its',770,470,6],['WhatsApp',110,860,5],['Mi memoria',730,820,-6],['Una libreta',420,1180,4],['¿Quién era?',90,1330,-5],['Se me pasó…',780,1230,7],['Notas varias',430,420,-4]];
 const NAMES=['Laura · web','Pedro · IA','Clínica Sol','Hotel Mar','Ana · tienda'];
 const CW=300,CH=110,COLX=[70,390,710],COLY=640,SLOT=125;
 const MOVES=[[98,0,1],[126,1,1],[154,0,2]];     // [fotograma, tarjeta, columna destino]
@@ -124,12 +124,12 @@ function pre(){
   toast=mk('<div class="bx" style="position:absolute;left:150px;width:780px;top:1372px;padding:20px 28px;border-radius:22px;background:rgba(56,195,238,.16);border:2px solid #38c3ee;font-weight:700;font-size:32px;box-shadow:0 0 40px rgba(56,195,238,.35)">Aviso · Pedro espera tu respuesta</div>',s_board);
   s_chips=scene('s_chips');
   CHAOS.forEach((c,i)=>{const e=mk(`<div class="chip bx" style="position:absolute;left:0;top:0;width:${CW-24}px;height:${CH}px;border-radius:20px;overflow:hidden"><span class="a" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;padding:0 22px;font-weight:700;font-size:30px;line-height:1.1;background:#e3dada;color:#14161c">${c[0]}</span><span class="b" style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;padding:0 22px 0 30px;font-weight:800;font-size:32px;background:#1b1f27;color:#fff;border-left:8px solid #38c3ee;opacity:0">${NAMES[i]||''}</span></div>`,s_chips);chips.push(e)});
-  hook=makeHook([['¿Tus clientes',150],['están por',170],['todas partes?',150,'sky']],[0,14,28],880);
+  hook=makeHook([['¿Dónde',200],['apuntas',200],['a tus clientes?',150,'sky']],[0,14,28],880);
   const s3=scene('s3');
   mk('<div class="big2" style="top:360px;font-size:130px;color:#38c3ee">CRM a medida</div>',s3);
-  const T3=['Clientes y consultas ordenados','Seguimiento de cada venta','Avisos para no perder ningún contacto','Sin hojas de cálculo'];
+  const T3=['Sabes quién te escribió','Sabes a quién llamar hoy','No se te pasa ninguna venta','Cero hojas de cálculo'];
   items=T3.map((t,i)=>mk(`<div style="position:absolute;left:130px;width:830px;top:${590+i*200}px;font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.02em;padding-left:100px"><svg style="position:absolute;left:0;top:-4px" width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="31" fill="rgba(56,195,238,.16)" stroke="#38c3ee" stroke-width="3"/><path d="M20 36l11 11 20-23" fill="none" stroke="#38c3ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</div>`,s3));
-  cta=makeCTA('Consulta gratuita');
+  cta=makeCTA('Cuéntanos tu caso, sin compromiso');
   hook.fit();s_board.style.display='none';
 }
 function sceneFn(f,t){

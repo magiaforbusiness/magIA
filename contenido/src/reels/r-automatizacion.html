@@ -119,16 +119,16 @@ function pre(){
   const chat=$('#chat');
   b1=mk('<div class="bub in" style="top:40px;font-size:36px">Hola, ¿tenéis cita el jueves por la tarde?</div>',chat);
   typ=mk('<div class="bub out" style="top:240px"><div class="dots"><i></i><i></i><i></i></div></div>',chat);
-  b2=mk('<div class="bub out" style="top:240px;font-size:36px">¡Sí! Tenemos hueco el jueves por la tarde. ¿Te la reservo?</div>',chat);
-  b3=mk('<div class="bub in" style="top:470px;font-size:36px">Sí, resérvamela, gracias.</div>',chat);
+  b2=mk('<div class="bub out" style="top:240px;font-size:36px">¡Hola! Sí, tenemos hueco el jueves. ¿A qué hora te viene mejor?</div>',chat);
+  b3=mk('<div class="bub in" style="top:470px;font-size:36px">A las 5, gracias.</div>',chat);
   ok=mk(`<div class="abs" style="position:absolute;left:0;right:0;top:660px;text-align:center"><span class="chip-ok" style="position:static;transform:none;display:inline-block">Cita reservada${CK()}</span></div>`,chat);
   lab=mk('<div class="sticker" style="top:1402px">Respuesta automática</div>',s2);
   lab2=mk('<div class="sticker" style="top:1462px;font-size:26px;letter-spacing:.1em;color:#c2c2c2;font-weight:600;text-transform:none">Ejemplo de conversación</div>',s2);
   const s3=scene('s3');
   p1=mk('<div class="big2" style="top:520px;font-size:250px">Y tú,</div>',s3);p2=mk('<div class="big2" style="top:790px;font-size:200px;color:#38c3ee">durmiendo.</div>',s3);
-  p3=mk('<div class="sub2" style="top:1090px">Respuestas por WhatsApp y correo, y tareas que se hacen solas.</div>',s3);
+  p3=mk('<div class="sub2" style="top:1090px">Tu cliente recibe respuesta y tú descansas. Por WhatsApp y por correo.</div>',s3);
   pLab=mk('<div class="sticker" style="top:1300px">Automatizaciones con <b style="color:#fff">IA</b></div>',s3);
-  cta=makeCTA('Consulta gratuita');
+  cta=makeCTA('Cuéntanos tu caso, sin compromiso');
   s3.style.display='block';fitW(p2,200,940);s3.style.display='none';
 }
 const hid=e=>e.style.opacity=0;
