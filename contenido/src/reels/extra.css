@@ -1,0 +1,20 @@
+
+/* ---- extras de los reels ---- */
+.clock{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;font-size:420px;letter-spacing:-.05em;line-height:1;top:560px;color:#fff;text-shadow:0 0 60px rgba(56,195,238,.55)}
+.am{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;font-size:84px;letter-spacing:.4em;color:var(--sky);top:1000px;padding-left:.4em}
+.line1{position:absolute;left:0;width:1080px;text-align:center;font-weight:700;font-size:64px;letter-spacing:-.02em;top:1160px}
+.phone{position:absolute;left:230px;top:330px;width:620px;height:1040px;border-radius:64px;border:5px solid rgba(255,255,255,.28);background:#0b0d12;box-shadow:0 0 0 2px #050608,0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(56,195,238,.18);overflow:hidden}
+.ph-top{position:absolute;left:0;top:0;width:100%;height:132px;background:#14171d;border-bottom:1px solid rgba(255,255,255,.08)}
+.ph-top .st{position:absolute;left:40px;top:22px;font-weight:800;font-size:26px;color:#fff}
+.ph-top .av{position:absolute;left:34px;top:62px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0a6cd6,#38c3ee);color:#fff;font-weight:900;font-size:28px;text-align:center;line-height:56px}
+.ph-top .nm{position:absolute;left:106px;top:66px;font-weight:800;font-size:28px;color:#fff;line-height:1.1}
+.ph-top .nm small{display:block;font-weight:500;font-size:20px;color:#8e95a3}
+.chat{position:absolute;left:0;top:132px;width:100%;bottom:0;padding:26px 28px}
+.bub{position:absolute;max-width:430px;padding:20px 26px;border-radius:30px;font-weight:600;font-size:31px;line-height:1.22}
+.bub.in{left:28px;background:#232833;color:#fff;border-bottom-left-radius:8px}
+.bub.out{right:28px;background:linear-gradient(135deg,#0a6cd6,#1d8fe3);color:#fff;border-bottom-right-radius:8px}
+.dots{display:flex;gap:10px;padding:10px 4px}.dots i{width:14px;height:14px;border-radius:50%;background:#aeb6c4}
+.chip-ok{position:absolute;left:50%;transform:translateX(-50%);padding:16px 30px;border-radius:999px;border:2px solid var(--sky);background:rgba(56,195,238,.16);font-weight:800;font-size:30px;color:#fff;white-space:nowrap;box-shadow:0 0 40px rgba(56,195,238,.35)}
+.sticker{position:absolute;left:0;width:1080px;text-align:center;font-weight:800;font-size:40px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+.big2{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.sub2{position:absolute;left:100px;width:880px;text-align:center;font-weight:500;font-size:46px;line-height:1.28;color:var(--g1)}
