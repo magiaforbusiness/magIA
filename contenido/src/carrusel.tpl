@@ -92,6 +92,9 @@ function slide(name,n){
     const b=bigBlock(s.a.map(x=>x.replace(/\bIA\b/,'<b>IA</b>')),q.getBoundingClientRect().bottom?0:0,104,920,false);add(b.d);b.fit();
     const qb=q.getBoundingClientRect().bottom;b.d.style.top=(qb+22)+'px';const bb=b.d.getBoundingClientRect().bottom;
     add(h(`<div class="txt" style="top:${bb+26}px;font-size:40px">${s.p}</div>`))}
+  if(s.t==='svc'){const p=panels[s.k],ico=p.querySelector('.ico');ico.style.cssText='position:absolute;left:340px;top:130px;width:400px;height:400px;overflow:visible';add(ico);setIcon(ico,9,s.k);updateIcon(s.k,2.6,ico);
+    const b=bigBlock(s.a.map(x=>x.replace(/\bIA\b/,'<b>IA</b>')),560,100,920,false);add(b.d);b.fit();let y=b.d.getBoundingClientRect().bottom+44;
+    s.items.forEach(it=>{add(h(`<div class="abs" style="left:150px;top:${y+16}px;width:14px;height:14px;border-radius:50%;background:#38c3ee;box-shadow:0 0 14px #38c3ee"></div>`));const e=add(h(`<div class="abs" style="left:190px;width:820px;top:${y}px;font-weight:700;font-size:42px;line-height:1.1;color:#fff">${it}</div>`));y+=Math.max(66,e.getBoundingClientRect().height)+22});}
   if(s.t==='step'){add(h(`<div class="big" style="top:130px;font-size:380px;color:transparent;-webkit-text-stroke:5px #38c3ee">${s.n}</div>`));
     const b=bigBlock(s.a,570,136,900,false);add(b.d);b.fit();const bb=b.d.getBoundingClientRect().bottom;
     add(h(`<div class="txt" style="top:${bb+36}px;font-size:50px">${s.p}</div>`))}

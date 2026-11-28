@@ -1,6 +1,6 @@
 # Plan de contenido · MagIA
 
-Pack listo para subir a Instagram y TikTok: **3 carruseles** y **6 vídeos verticales**, más los 2 vídeos de presentación de la rama `video-presentacion`.
+Pack listo para subir a Instagram y TikTok: **5 carruseles** y **7 vídeos verticales**, más los 2 vídeos de presentación de la rama `video-presentacion`.
 Todo usa la marca de la web (fondo oscuro, red de partículas, logotipo y colores), sin precios y sin datos inventados.
 
 ## Qué hay
@@ -10,6 +10,9 @@ Todo usa la marca de la web (fondo oscuro, red de partículas, logotipo y colore
 | Carrusel «¿Qué necesita tu negocio?» | `carruseles/necesidades/01.png … 06.png` | 1080×1350 (4:5) | Las 4 necesidades y su solución |
 | Carrusel «Trabajar con MagIA es fácil» | `carruseles/facilidades/01.png … 06.png` | 1080×1350 | Los 3 pasos y «sin riesgo» |
 | Carrusel «Lo que hacemos» | `carruseles/ejemplos/01.png … 08.png` | 1080×1350 | 6 proyectos de la web |
+| Carrusel «Nuestros 4 servicios» | `carruseles/servicios/01.png … 06.png` | 1080×1350 | Cada servicio con sus puntos clave |
+| Carrusel «Que te encuentren» | `carruseles/seo-geo/01.png … 06.png` | 1080×1350 | SEO + GEO: Google y buscadores de IA |
+| Reel · SEO + GEO | `videos/seo-geo.mp4` | 1080×1920, 11,5 s | «¿Te encuentran en Google?» |
 | Reel · necesidad web | `videos/necesidad-web.mp4` (+ `.jpg` portada) | 1080×1920, 15 s | «¿Tu negocio tiene una web que impresione?» |
 | Reel · necesidad automatizaciones | `videos/necesidad-automatizacion.mp4` | 1080×1920, 15 s | «¿Contestas a tus clientes a todas horas?» |
 | Reel · necesidad CRM | `videos/necesidad-crm.mp4` | 1080×1920, 15 s | «¿Tus clientes viven en hojas de cálculo?» |
@@ -19,14 +22,15 @@ Todo usa la marca de la web (fondo oscuro, red de partículas, logotipo y colore
 
 Los vídeos llevan música original sintetizada (sin derechos), a unos -14 LUFS, y dejan libres los 250 px de arriba y los 350 px de abajo.
 
-## Calendario sugerido (4 semanas, 3 publicaciones por semana)
+## Calendario sugerido (5 semanas, 3 publicaciones por semana)
 
 | Semana | Lunes | Miércoles | Viernes |
 | --- | --- | --- | --- |
 | 1 | Reel de presentación (`video/magia-reel-dinamico.mp4`) | Carrusel «¿Qué necesita tu negocio?» | Reel necesidad web |
 | 2 | Reel necesidad automatizaciones | Carrusel «Trabajar con MagIA es fácil» | Reel facilidades |
 | 3 | Reel necesidad CRM | Carrusel «Lo que hacemos» | Reel ejemplos |
-| 4 | Reel necesidad vídeo | Reel de presentación largo (`video/magia-presentacion.mp4`) | Repetir el carrusel que mejor haya funcionado |
+| 4 | Reel necesidad vídeo | Carrusel «Nuestros 4 servicios» | Reel SEO + GEO |
+| 5 | Carrusel «Que te encuentren» | Reel de presentación largo (`video/magia-presentacion.mp4`) | Repetir lo que mejor haya funcionado |
 
 Es una propuesta de orden, no una norma: los días y las horas conviene ajustarlos a cuándo te ve tu público (Instagram › Estadísticas).
 
@@ -78,6 +82,21 @@ Todos terminan con la llamada a escribir por WhatsApp (+34 614 234 064).
 > Esto es lo que hacemos: webs, un CRM y apps para negocios. ¿El siguiente puede ser el tuyo? Escríbenos por WhatsApp: +34 614 234 064.
 >
 > #MagIA #DiseñoWeb #CRM #Apps #AgenciaDigital #PortfolioWeb #NegociosOnline
+
+### Carrusel · Nuestros 4 servicios
+> Webs a medida, automatizaciones con IA, CRM a medida y edición de vídeos: los 4 servicios de MagIA, con lo que incluye cada uno. Guarda el post y escríbenos por WhatsApp para contarnos tu caso: +34 614 234 064.
+>
+> #MagIA #AgenciaDigital #DiseñoWeb #AutomatizacionesIA #CRM #EdiciónDeVídeo
+
+### Carrusel · Que te encuentren (SEO + GEO)
+> ¿Te encuentran cuando te buscan? Trabajamos el posicionamiento en Google y también en los buscadores de inteligencia artificial, para que tu web no se quede parada después del lanzamiento. Escríbenos por WhatsApp: +34 614 234 064.
+>
+> #MagIA #SEO #GEO #PosicionamientoWeb #InteligenciaArtificial #AgenciaDigital #NegociosOnline
+
+### Reel · SEO + GEO
+> ¿Te encuentran en Google? Posicionamiento en Google, visibilidad en buscadores de IA y una web que no se queda parada. Cuéntanos tu caso por WhatsApp: +34 614 234 064.
+>
+> #MagIA #SEO #GEO #PosicionamientoWeb #AgenciaDigital #NegociosOnline
 
 ## Antes de publicar: dos cosas por confirmar
 
