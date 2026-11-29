@@ -24,7 +24,7 @@ Este repositorio reúne todo el material para lanzar la agencia.
 - [x] Teléfono y WhatsApp: +34 614 234 064.
 - [x] El formulario prepara un mensaje de WhatsApp con lo que escribe el cliente.
 - [x] Proyectos: 8 webs reales enlazadas en la sección «Proyectos».
-- [ ] Sustituir las miniaturas dibujadas de los proyectos por capturas reales.
+- [x] Portadas reales de los proyectos (las genera la acción «Capturas de proyectos» en `web/img/`; vuelve a lanzarla desde la pestaña Actions si cambias una web).
 - [ ] Comprobar en la OEPM que la marca «MagIA» está libre.
 
 ## Compartir con un compañero

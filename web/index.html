@@ -113,22 +113,6 @@ header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-co
 .rows li:hover a{transform:translateX(14px)}
 .rows li:nth-child(even):hover a{transform:translateX(-14px)}
 .rows li:hover strong{text-shadow:0 0 40px rgba(56,195,238,.5)}
-.proj{background:var(--bg2);position:relative}
-.proj .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:0 max(5vw,16px)}
-.proj .head2{margin-bottom:36px}
-.track{display:flex;gap:28px;will-change:transform}
-.pc{flex:0 0 min(560px,78vw)}
-.pcard{border-radius:24px;padding:22px;aspect-ratio:4/3;display:flex;flex-direction:column}
-.pcard .bw{flex:1;border-radius:12px;background:#0b0d12;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.pcard .bar{height:26px;background:#1b1d22;display:flex;align-items:center;gap:6px;padding:0 12px;flex:none}
-.pcard .bar b{width:9px;height:9px;border-radius:50%;background:#3a3d44}
-.pcard .pv{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:7%;color:#fff}
-.pcard .pv strong{font-weight:900;font-size:clamp(24px,3vw,40px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;position:relative}
-.pcard .pv span{position:relative;font-size:13px;opacity:.8;margin-top:8px}
-.pcard .pv svg{position:absolute;inset:0;width:100%;height:100%}
-.pc p{margin-top:16px;font-weight:500}
-.pc p span{color:var(--g3)}
-.pc p .soon{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#000;background:var(--sky);border-radius:99px;padding:2px 10px;vertical-align:middle}
 .crow{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .crow li{border-bottom:1px solid var(--line)}
 .crow a,.crow div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(20px,2.6vw,34px) 0;text-decoration:none;transition:transform .5s var(--ease),color .3s;flex-wrap:wrap}
@@ -159,7 +143,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .wab a{display:flex;justify-content:center;margin-top:14px;min-height:44px;align-items:center;border-radius:999px;background:#3bc45d;color:#04170a;font-weight:700;text-decoration:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 @media(max-width:900px){.sol{grid-template-columns:minmax(0,1fr);min-height:0;position:relative;top:auto}.tag{position:static;text-align:left;margin-bottom:8px}}
-@media(max-width:760px){.head2{grid-template-columns:minmax(0,1fr)}.head2 p{justify-self:start}.rows li:nth-child(even) a{flex-direction:row;text-align:left}.rows a{flex-wrap:wrap}.dock a:not(.cta):not(.on){display:none}.proj .pin{position:relative;height:auto;padding-block:80px}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;transform:none!important}.pc{scroll-snap-align:start}}
+@media(max-width:760px){.head2{grid-template-columns:minmax(0,1fr)}.head2 p{justify-self:start}.rows li:nth-child(even) a{flex-direction:row;text-align:left}.rows a{flex-wrap:wrap}.dock a:not(.cta):not(.on){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pre{display:none}.marq div,.laptop,.mark .nd,.mark .st{animation:none}.js .rv{opacity:1;transform:none;filter:none;transition:none}.man .w{color:#fff}}
 html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L28.6 19.4 44 24 28.6 28.6 24 44 19.4 28.6 4 24 19.4 19.4Z' fill='%2338c3ee' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='4' fill='white'/%3E%3C/svg%3E") 16 16,auto}
 a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L28.6 19.4 44 24 28.6 28.6 24 44 19.4 28.6 4 24 19.4 19.4Z' fill='white' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%230a6cd6'/%3E%3C/svg%3E") 16 16,pointer}
@@ -252,14 +236,35 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .pdis{transition:opacity .15s,transform .4s var(--ease),background .3s,color .3s}
 .pdis.gone{opacity:0}
 .small.pdis{display:inline-block;padding:10px 6px}
-.pc{text-decoration:none;color:inherit}
-.pc:hover .pcard{transform:translateY(-6px)}
-.pcard{transition:transform .5s var(--ease)}
-.pcard .bar .url{margin-left:10px;font-size:11px;color:#8a8a8f;background:#121318;border-radius:5px;padding:1px 10px}
-.pc:hover p .soon{background:#fff}
 .pf{display:flex;gap:8px;margin:-16px 0 28px;flex-wrap:wrap}
 .pf button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--g2);cursor:pointer}
 .pf button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.proj{background:var(--bg2)}
+.wall{position:relative;height:clamp(420px,52vw,640px);overflow:hidden;perspective:1100px;background:radial-gradient(70% 60% at 50% 40%,#232a36,var(--bg2) 70%);cursor:grab}
+.cyl{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
+.tile{position:absolute;width:260px;height:162px;margin:-81px 0 0 -130px;border-radius:12px;overflow:hidden;backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 20px 40px rgba(0,0,0,.5)}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,rgba(19,22,28,0),var(--bg2) 85%);pointer-events:none}
+.wtitle{position:absolute;left:0;right:0;bottom:7%;text-align:center;pointer-events:none}
+.wtitle .kick{display:block;color:var(--sky);font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase}
+.wtitle b{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(28px,4vw,56px);letter-spacing:-.03em;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.mkt{padding-top:clamp(40px,5vw,80px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.card2{display:flex;flex-direction:column;gap:14px}
+.cover{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#0b0d12;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 50px rgba(0,0,0,.4)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 6s ease,object-position 6s ease}
+.cover:hover img{object-position:bottom;transform:scale(1.02)}
+.cover .lbl{position:absolute;left:12px;top:12px;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;background:rgba(14,16,21,.75);backdrop-filter:blur(6px);color:#fff;border-radius:99px;padding:5px 10px}
+.c2h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.c2h b{font-size:18px;font-weight:700}
+.c2h span{color:var(--g3);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);color:#fff}
+.acts a:hover{border-color:#fff}
+.acts a.pr{background:#fff;color:#000;border-color:#fff}
+.acts a.pr:hover{background:var(--sky);border-color:var(--sky)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.tile{width:180px;height:112px;margin:-56px 0 0 -90px}}
 </style>
 </head>
 <body>
@@ -355,10 +360,14 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 </section>
 
 <section class="proj" id="proyectos">
-<div class="pin">
-<div class="head2"><h2>Proyectos</h2><p>Webs, apps y CRM creados por nuestro equipo. Haz clic en cualquiera para verlo en directo.</p></div>
-<div class="pf" id="pf" role="group" aria-label="Filtrar proyectos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="web" aria-pressed="false">Webs</button><button type="button" data-f="app" aria-pressed="false">Apps y CRM</button></div>
-<div class="track" id="track"></div>
+<div class="wall" id="wall" aria-hidden="true"><div class="cyl" id="cyl"></div><div class="floor"></div><div class="wtitle"><span class="kick">Marketplace</span><b id="wcount">Modelos listos para tu negocio</b></div></div>
+<div class="band mkt">
+<div class="wrap">
+<div class="head2 rv"><h2>Marketplace</h2><p>Webs, apps y CRM creados por nuestro equipo. Míralos en directo, inspírate y pide el prompt del modelo que te guste para aplicarlo a tu marca.</p></div>
+<div class="pf" id="pf" role="group" aria-label="Filtrar modelos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="web" aria-pressed="false">Webs</button><button type="button" data-f="app" aria-pressed="false">Apps y CRM</button></div>
+<div class="grid" id="grid"></div>
+<p class="note">Cada modelo incluye el prompt con el que se creó. Pídelo por WhatsApp y te lo enviamos, o lo adaptamos nosotros a tu negocio.</p>
+</div>
 </div>
 </section>
 
@@ -383,7 +392,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <a href="#nosotros" data-s="nosotros">Nosotros</a>
 <a href="#contacto" class="cta">Empezar proyecto</a>
 <a href="#servicios" data-s="servicios">Servicios</a>
-<a href="#proyectos" data-s="proyectos">Proyectos</a>
+<a href="#proyectos" data-s="proyectos">Marketplace</a>
 </nav>
 
 <div class="wa">
@@ -478,23 +487,32 @@ const runDot=t=>{if(innerWidth>700&&cline.getTotalLength){const L=cline.getTotal
 requestAnimationFrame(runDot);
 
 const projects=[
-{n:'Náyade Inmobiliaria',t:'web de inmobiliaria boutique',u:'https://nayadesinmobiliaria.netlify.app/',bg:'#d8c7a6',a:'#151515',b:'#c9a86a',h:'Tu próxima casa, con calma'},
-{n:'Maffia Revolution',t:'web de barbería con reservas',u:'https://maffiarevolutionbarber.netlify.app/',bg:'#b23a2e',a:'#141414',b:'#e8e2d6',h:'Barbería, estilo y formación'},
-{n:'Calculadora de rentabilidad',t:'herramienta web de pago',u:'https://calculadorarentabilidadinmobiliaria.netlify.app/',bg:'#38c3ee',a:'#0b2a40',b:'#9fe3fa',h:'¿Cuánto rinde tu inversión?'},
-{n:'Broker Hipotecario',t:'explicador interactivo',u:'https://claude.ai/artifact/FqEZ8HXLzd8unTe1cWAsfz',bg:'#0a6cd6',a:'#061a33',b:'#38c3ee',h:'Cómo funciona tu hipoteca'},
-{n:'El Enfoque Studio',t:'web de agencia de marketing',u:'https://elenfoquestudio.netlify.app/',bg:'#e9e3d8',a:'#111111',b:'#f2a33a',h:'Marketing que se nota'},
-{n:'María Sánchez Inmobiliaria',t:'web de asesoría inmobiliaria',u:'https://mariasanchezinmobiliaria.netlify.app/',bg:'#ff3131',a:'#1a0b0b',b:'#ffffff',h:'Vende o compra con confianza'},
-{n:'Escuela Inmobiliaria',t:'web de formación online',u:'https://escuelainmobiliaria.netlify.app/',bg:'#c2c9d4',a:'#14161c',b:'#38c3ee',h:'Fórmate como asesor'},
-{n:'CVENFOQUE',t:'landing de curso y servicios',u:'https://cvenfoque.netlify.app/',bg:'#7fd6f3',a:'#0e1726',b:'#ffffff',h:'Tu currículum, tu enfoque'},
-{n:'KASAFY',t:'CRM inmobiliario',k:'app',u:'https://kasafy.base44.app',bg:'#0e1726',a:'#f6f8fb',b:'#0a6cd6',h:'Cada venta, en vivo',crm:1},
-{n:'OKRENTA',t:'app de solvencia de inquilinos',k:'app',u:'https://okrenta.base44.app',bg:'#3bc45d',a:'#0b1f12',b:'#9be7b0',h:'¿Es solvente tu inquilino?'},
-{n:'Calculadora Pro',t:'app de rentabilidad con impuestos',k:'app',u:'https://maria-sanchez-calculadora-39416e22.base44.app',bg:'#ffb547',a:'#1f1404',b:'#ffd99a',h:'¿Merece la pena comprar para alquilar?'}];
-const art=(a,b,i)=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="${a}"/><circle cx="${300-i*14}" cy="${80+i*8}" r="${64-i*3}" fill="${b}" opacity=".85"/><rect y="170" width="400" height="90" fill="#000" opacity=".25"/>${[0,1,2,3].map(k=>`<rect x="${40+k*18}" y="${190+k*14}" width="${300-k*60}" height="3" fill="${b}" opacity="${.6-k*.12}"/>`).join('')}</svg>`;
-const host=u=>u.replace(/^https:\/\//,'').replace(/\/.*$/,'').replace('.netlify.app','');
-const crmArt=`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="260" fill="#f6f8fb"/><rect width="80" height="260" fill="#0e1726"/><rect x="16" y="24" width="48" height="8" rx="4" fill="#38c3ee"/>${[0,1,2,3,4].map(k=>`<rect x="16" y="${50+k*20}" width="44" height="6" rx="3" fill="#fff" opacity=".25"/>`).join('')}${[0,1,2].map(k=>`<rect x="${100+k*96}" y="24" width="84" height="200" rx="10" fill="#e6ebf2"/>${[0,1,2].slice(0,3-k).map(j=>`<rect x="${108+k*96}" y="${48+j*50}" width="68" height="40" rx="6" fill="#fff"/><rect x="${116+k*96}" y="${58+j*50}" width="40" height="5" rx="2.5" fill="#0a6cd6"/>`).join('')}`).join('')}</svg>`;
-const renderProj=f=>{document.getElementById('track').innerHTML=projects.filter(p=>f==='all'||(f==='app'?p.k==='app':p.k!=='app')).map((p,i)=>`<a class="pc" href="${p.u}" target="_blank" rel="noopener"><div class="pcard" style="background:${p.bg}"><div class="bw"><div class="bar"><b></b><b></b><b></b><span class="url">${host(p.u)}</span></div><div class="pv">${p.crm?crmArt:art(p.a,p.b,i)}<strong>${p.h}</strong><span>${p.n}</span></div></div></div><p>${p.n} <span>— ${p.t}</span><span class="soon">${p.k==='app'?'Ver app ↗':'Ver web ↗'}</span></p></a>`).join('');try{sizeProj();onScroll()}catch(e){}};
-renderProj('all');
-document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderProj(b.dataset.f)});
+{n:'Náyade Inmobiliaria',t:'Web de inmobiliaria boutique',i:'nayade',u:'https://nayadesinmobiliaria.netlify.app/'},
+{n:'Maffia Revolution',t:'Web de barbería con reservas',i:'maffia',u:'https://maffiarevolutionbarber.netlify.app/'},
+{n:'El Enfoque Studio',t:'Web de agencia de marketing',i:'enfoque',u:'https://elenfoquestudio.netlify.app/'},
+{n:'María Sánchez Inmobiliaria',t:'Web de asesoría inmobiliaria',i:'mariasanchez',u:'https://mariasanchezinmobiliaria.netlify.app/'},
+{n:'Escuela Inmobiliaria',t:'Web de formación online',i:'escuela',u:'https://escuelainmobiliaria.netlify.app/'},
+{n:'CVENFOQUE',t:'Landing de curso y servicios',i:'cvenfoque',u:'https://cvenfoque.netlify.app/'},
+{n:'Calculadora de rentabilidad',t:'Herramienta web',i:'calculadora',u:'https://calculadorarentabilidadinmobiliaria.netlify.app/'},
+{n:'Broker Hipotecario',t:'Explicador interactivo de app',i:'broker',u:'https://claude.ai/artifact/FqEZ8HXLzd8unTe1cWAsfz'},
+{n:'KASAFY',t:'CRM inmobiliario',k:'app',i:'kasafy',u:'https://kasafy.base44.app'},
+{n:'OKRENTA',t:'App de solvencia de inquilinos',k:'app',i:'okrenta',u:'https://okrenta.base44.app'},
+{n:'Calculadora Pro',t:'App de rentabilidad con impuestos',k:'app',i:'calculadorapro',u:'https://maria-sanchez-calculadora-39416e22.base44.app'}];
+const wa=n=>'https://wa.me/34614234064?text='+encodeURIComponent(`Hola MagIA, quiero el prompt del modelo «${n}».`);
+const renderGrid=f=>{document.getElementById('grid').innerHTML=projects.filter(p=>f==='all'||(f==='app'?p.k==='app':p.k!=='app')).map(p=>`<article class="card2 rv in"><a class="cover" href="${p.u}" target="_blank" rel="noopener" aria-label="Ver ${p.n} en directo"><img src="img/${p.i}.jpg" alt="Portada de ${p.n}" loading="lazy"><span class="lbl">${p.k==='app'?'App · CRM':'Web'}</span></a><div class="c2h"><b>${p.n}</b><span>${p.t}</span></div><div class="acts"><a href="${p.u}" target="_blank" rel="noopener">Ver demo ↗</a><a class="pr" href="${wa(p.n)}">Quiero este prompt</a></div></article>`).join('')};
+renderGrid('all');
+document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderGrid(b.dataset.f)});
+const cyl=document.getElementById('cyl'),wall=document.getElementById('wall');
+const wcols=16,rows=3;let tiles='';
+for(let r=0;r<rows;r++)for(let c=0;c<wcols;c++){const p=projects[(c*rows+r*5)%projects.length];tiles+=`<div class="tile" style="transform:rotateY(${c*360/wcols}deg) translateZ(var(--rz)) translateY(${(r-1)*180}px)"><img src="img/${p.i}.jpg" alt="" loading="lazy"></div>`}
+cyl.innerHTML=tiles;
+const setR=()=>{const sm=innerWidth<620;cyl.style.setProperty('--rz',(sm?470:680)+'px');cyl.querySelectorAll('.tile').forEach((t,i)=>{const r=Math.floor(i/wcols);t.style.transform=t.style.transform.replace(/translateY\([^)]*\)/,`translateY(${(r-1)*(sm?124:180)}px)`)})};setR();addEventListener('resize',setR);
+let rot=0,vel=reduce?0:.06,drag2=false,lx2=0;
+wall.addEventListener('pointerdown',e=>{drag2=true;lx2=e.clientX;wall.setPointerCapture(e.pointerId)});
+wall.addEventListener('pointerup',()=>{drag2=false});
+wall.addEventListener('pointermove',e=>{if(drag2){const dx=e.clientX-lx2;lx2=e.clientX;rot+=dx*.15;vel=dx*.05}});
+const spin=()=>{if(!drag2){vel+=((reduce?0:.06)-vel)*.02;rot+=vel}cyl.style.transform=`translateZ(-${parseFloat(getComputedStyle(cyl).getPropertyValue('--rz'))||680}px) rotateX(-4deg) rotateY(${-rot}deg)`;requestAnimationFrame(spin)};
+requestAnimationFrame(spin);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*.08+'s';io.observe(el)});
 
@@ -503,15 +521,12 @@ const map={inicio:'inicio',nosotros:'nosotros',soluciones:'nosotros',servicios:'
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=map[e.target.id];dockLinks.forEach(a=>a.classList.toggle('on',a.dataset.s===k))}}),{rootMargin:'-45% 0px -50% 0px'});
 Object.keys(map).forEach(id=>so.observe(document.getElementById(id)));
 
-const proj=document.getElementById('proyectos'),track=document.getElementById('track'),sols=[...document.querySelectorAll('.sol')];
-const span=()=>track.scrollWidth-innerWidth+innerWidth*.1;
-const sizeProj=()=>{proj.style.height=innerWidth<=760?'':(innerHeight+Math.max(span(),0))+'px'};
+const sols=[...document.querySelectorAll('.sol')];
 const onScroll=()=>{
 const vh=innerHeight;
 const r=man.getBoundingClientRect();const p=Math.min(Math.max((vh*.85-r.top)/(r.height+vh*.35),0),1);const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',reduce||i<n));
-if(innerWidth>760){const pr=proj.getBoundingClientRect();const total=Math.max(proj.offsetHeight-vh,1);const q=Math.min(Math.max(-pr.top/total,0),1);track.style.transform=`translateX(${-q*Math.max(span(),0)}px)`}
 if(innerWidth>900&&!reduce){sols.forEach((s,i)=>{const nx=sols[i+1];if(!nx)return;const d=nx.getBoundingClientRect().top-s.getBoundingClientRect().top;const k=Math.min(Math.max(1-d/vh,0),1);s.style.transform=`scale(${1-k*.06})`;s.style.filter=`brightness(${1-k*.25})`})}};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{sizeProj();onScroll()});sizeProj();onScroll();
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const wb=document.getElementById('wabtn'),box=document.getElementById('wabox');
 wb.addEventListener('click',()=>{const o=box.classList.toggle('open');wb.setAttribute('aria-expanded',String(o))});
@@ -537,18 +552,7 @@ if(!reduce)requestAnimationFrame(drawNet)};
 requestAnimationFrame(drawNet);
 if(reduce)hero.addEventListener('pointermove',()=>requestAnimationFrame(drawNet));
 
-const shots=[
-['#151515','#c9a86a','#f4efe6','#151515','Náyade Inmobiliaria','Tu próxima casa, con calma'],
-['#141414','#b23a2e','#111111','#f5f5f5','Maffia Revolution','Barbería, estilo y formación'],
-['#0b2a40','#38c3ee','#f6f8fb','#0b2a40','Calculadora','¿Cuánto rinde tu inversión?'],
-['#061a33','#38c3ee','#0e1015','#ffffff','Broker Hipotecario','Cómo funciona tu hipoteca'],
-['#111111','#f2a33a','#f4f1ea','#111111','El Enfoque Studio','Marketing que se nota'],
-['#1a0b0b','#ff3131','#ffffff','#1a0b0b','María Sánchez','Vende o compra con confianza'],
-['#14161c','#38c3ee','#f3f4f7','#14161c','Escuela Inmobiliaria','Fórmate como asesor'],
-['#0e1726','#7fd6f3','#ffffff','#0e1726','CVENFOQUE','Tu currículum, tu enfoque']];
-const svgShot=(a,b,bg,tx,n,h,i)=>{const crm=n==='Panel CRM';const body=crm?`<rect x="0" y="22" width="64" height="178" fill="#0e1726"/><rect x="12" y="40" width="40" height="6" rx="3" fill="${b}"/>${[0,1,2,3].map(k=>`<rect x="12" y="${60+k*16}" width="36" height="5" rx="2.5" fill="#ffffff" opacity=".25"/>`).join('')}<text x="80" y="48" font-family="Inter,Arial" font-weight="800" font-size="14" fill="${tx}">Panel de clientes</text>${[0,1,2].map(k=>`<rect x="${80+k*74}" y="60" width="66" height="40" rx="6" fill="#fff" stroke="#e3e7ee"/><text x="${88+k*74}" y="86" font-family="Inter,Arial" font-weight="800" font-size="15" fill="#0a6cd6">${['128','34','92%'][k]}</text>`).join('')}${[40,62,48,78,66,90,72].map((v,k)=>`<rect x="${86+k*28}" y="${190-v}" width="18" height="${v}" rx="3" fill="${b}"/>`).join('')}`:`<text x="16" y="44" font-family="Inter,Arial" font-weight="800" font-size="11" fill="${tx}">${n}</text><text x="200" y="44" font-family="Inter,Arial" font-size="8" fill="${tx}" opacity=".7">Inicio · Servicios · Contacto</text><rect x="16" y="56" width="288" height="96" rx="8" fill="${a}"/><circle cx="${230-i*6}" cy="96" r="${30+i%3*4}" fill="${b}"/><rect x="16" y="120" width="288" height="32" fill="#000" opacity=".22"/><text x="28" y="${i%2?84:140}" font-family="Inter,Arial" font-weight="900" font-size="17" fill="#fff">${h}</text>${[0,1,2].map(k=>`<rect x="${16+k*98}" y="160" width="90" height="30" rx="6" fill="${a}" opacity="${.35+k*.2}"/>`).join('')}`;
-return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${bg}"/><rect width="320" height="22" fill="#1b1d22"/><circle cx="12" cy="11" r="3.5" fill="#ff5f57"/><circle cx="24" cy="11" r="3.5" fill="#febc2e"/><circle cx="36" cy="11" r="3.5" fill="#28c840"/><rect x="60" y="6" width="120" height="10" rx="5" fill="#2c2f36"/>${body}</svg>`)};
-const imgs=shots.map((x,i)=>svgShot(...x,i));imgs.forEach(u=>{const im=new Image();im.src=u});
+const imgs=['nayade','maffia','enfoque','mariasanchez','escuela','cvenfoque','calculadora','broker','kasafy','okrenta','calculadorapro'].map(n=>`img/${n}.jpg`);imgs.forEach(u=>{const im=new Image();im.src=u});
 const trail=document.getElementById('trail');let lastX=-999,lastY=-999,idx=0,shown=false;
 if(!reduce&&matchMedia('(hover: hover)').matches){
 hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-lastX,y-lastY)<90)return;lastX=x;lastY=y;
