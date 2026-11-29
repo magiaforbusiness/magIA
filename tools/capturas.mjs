@@ -4,7 +4,6 @@ const sitios = [
   ['nayade', 'https://nayadesinmobiliaria.netlify.app/'],
   ['maffia', 'https://maffiarevolutionbarber.netlify.app/'],
   ['calculadora', 'https://calculadorarentabilidadinmobiliaria.netlify.app/'],
-  ['broker', 'https://claude.ai/artifact/FqEZ8HXLzd8unTe1cWAsfz'],
   ['enfoque', 'https://elenfoquestudio.netlify.app/'],
   ['mariasanchez', 'https://mariasanchezinmobiliaria.netlify.app/'],
   ['escuela', 'https://escuelainmobiliaria.netlify.app/'],
@@ -18,7 +17,13 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, dev
 for (const [nombre, url] of sitios) {
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(2500);
+    // Cierra banners de cookies para que la portada se vea limpia
+    for (const t of ['Rechazar', 'Aceptar', 'Accept', 'Reject', 'Entendido']) {
+      const b = page.getByRole('button', { name: new RegExp('^\\s*' + t, 'i') }).first();
+      if (await b.isVisible().catch(() => false)) { await b.click().catch(() => {}); break; }
+    }
+    await page.waitForTimeout(1500);
     await page.screenshot({ path: `web/img/${nombre}.jpg`, type: 'jpeg', quality: 78 });
     console.log('ok', nombre);
   } catch (e) {
