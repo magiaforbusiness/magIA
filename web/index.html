@@ -265,6 +265,36 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .acts a.pr:hover{background:var(--sky);border-color:var(--sky)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}.tile{width:180px;height:112px;margin:-56px 0 0 -90px}}
+.lib{margin-top:clamp(70px,9vw,130px)}
+.segs2{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 28px}
+.segs2 button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--g2);cursor:pointer}
+.segs2 button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.lc{display:flex;flex-direction:column;gap:10px}
+.lcov{aspect-ratio:4/3;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.35);display:grid;grid-template-rows:14px 1fr;transition:transform .5s var(--ease)}
+.lc:hover .lcov{transform:translateY(-4px)}
+.lcov .tb{background:rgba(0,0,0,.25);display:flex;gap:4px;align-items:center;padding:0 7px}.lcov .tb i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}
+.lcov .in2{padding:9% 8%;display:flex;flex-direction:column;gap:7%}
+.lcov .nm{font-size:10px;font-weight:700;opacity:.8;letter-spacing:.08em;text-transform:uppercase}
+.lcov .hl{font-size:clamp(15px,1.5vw,20px);line-height:1;font-weight:800;letter-spacing:-.03em}
+.lcov .bl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.lcov .bl i{height:26px;border-radius:5px;opacity:.85}
+.lcov .bt{align-self:flex-start;font-size:9px;font-weight:700;border-radius:99px;padding:3px 9px}
+.lmeta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lmeta b{font-size:16px}.lmeta span{color:var(--g3);font-size:13px}
+.ltags{display:flex;gap:6px;flex-wrap:wrap}.ltags span{font-size:12px;color:var(--g2);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.lbtn{display:flex;gap:8px}
+.lbtn button{flex:1;font:600 13px Inter,sans-serif;min-height:38px;border-radius:999px;border:1px solid var(--line);background:none;color:#fff;cursor:pointer}
+.lbtn button.cp{background:#fff;color:#000;border-color:#fff}
+.lbtn button:hover{border-color:var(--sky)}.lbtn button.cp:hover{background:var(--sky);border-color:var(--sky)}
+dialog#pdlg{width:min(720px,92vw);max-height:84vh;border:1px solid var(--line);border-radius:20px;background:#15181e;color:#fff;padding:0}
+dialog#pdlg::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;width:44px;height:44px}
+#pdp{margin:0;padding:20px 22px;white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;color:var(--g1);max-height:52vh;overflow:auto}
+.dact{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 22px;border-top:1px solid var(--line)}
+.ghost2{color:#fff;text-decoration:none;border-bottom:1px solid var(--sky);font-weight:600}
+@media(max-width:1000px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -342,6 +372,12 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 </article>
 </div>
 <p class="note">Pantallas ilustrativas con datos de ejemplo.</p>
+<div class="lib" id="biblioteca">
+<div class="head2 rv"><h2>Biblioteca de prompts</h2><p>Modelos de web por sector, listos para crear con IA. Elige tu sector, mira el estilo y copia el prompt para aplicarlo a tu marca. O pídenos que lo hagamos por ti.</p></div>
+<div class="segs2" id="segs2" role="group" aria-label="Filtrar por sector"></div>
+<div class="lgrid" id="lgrid"></div>
+</div>
+<dialog id="pdlg" aria-labelledby="pdt"><div class="dh"><b id="pdt"></b><button type="button" id="pdx" aria-label="Cerrar">✕</button></div><pre id="pdp"></pre><div class="dact"><button type="button" class="pill" id="pdc">Copiar prompt</button><a class="ghost2" id="pdw" href="#">Que lo haga MagIA ↗</a></div></dialog>
 </div>
 </section>
 
@@ -485,6 +521,58 @@ let d=`M${cpts[0][0]} ${cpts[0][1]}`;for(let i=1;i<cpts.length;i++){const [x0,y0
 const cro=new ResizeObserver(layout);cro.observe(climb);layout();
 const runDot=t=>{if(innerWidth>700&&cline.getTotalLength){const L=cline.getTotalLength();if(L){const p=cline.getPointAtLength(((t/6000)%1)*L);cdot.setAttribute('cx',p.x);cdot.setAttribute('cy',p.y)}}if(!reduce)requestAnimationFrame(runDot)};
 requestAnimationFrame(runDot);
+
+const lib=[
+{n:'Aurea',s:'Moda',bg:'#efe6da',tx:'#1d1a17',ac:'#b07a4a',h:'Colección otoño',st:['Editorial','Minimal','Serif'],sec:'portada a pantalla completa con la colección, lookbook en cuadrícula, productos destacados, historia de la marca y suscripción',fx:'imágenes que se revelan con máscara al hacer scroll y cursor que muestra «Ver look»'},
+{n:'Neón Street',s:'Moda',bg:'#111111',tx:'#f5f5f5',ac:'#c8f542',h:'Drop 07 ya disponible',st:['Urbano','Atrevido','Marquee'],sec:'portada con cuenta atrás del lanzamiento, cinta en movimiento, productos con vista rápida, lookbook y comunidad',fx:'cinta infinita, tarjetas con efecto 3D al pasar el ratón y textos que entran por letras'},
+{n:'Costa Azul',s:'Inmobiliaria',bg:'#0b3a5b',tx:'#ffffff',ac:'#f4b37a',h:'Vive frente al mar',st:['Lujo','Fotográfico','Mapa'],sec:'portada con vídeo, buscador de viviendas, viviendas destacadas, zonas con mapa, valoración gratuita y contacto',fx:'parallax en las fotos, fichas que se abren a pantalla completa y contador de viviendas'},
+{n:'Casa Clara',s:'Inmobiliaria',bg:'#f6f3ee',tx:'#151515',ac:'#ff3131',h:'Vende con confianza',st:['Cercano','Limpio','Agente'],sec:'portada con la asesora, cómo trabajo en 3 pasos, viviendas vendidas, opiniones, valoración gratuita y contacto',fx:'pasos que se dibujan al hacer scroll y formulario de valoración en varios pasos'},
+{n:'Brasa',s:'Restauración',bg:'#2a0f08',tx:'#fbe9dc',ac:'#e2492a',h:'Cocina de fuego lento',st:['Cálido','Gastronómico','Reservas'],sec:'portada con plato en movimiento, carta por categorías, experiencia, galería, reservas y ubicación',fx:'la carta aparece plato a plato y botón de reserva siempre visible'},
+{n:'Matcha Bar',s:'Restauración',bg:'#e7efe2',tx:'#1f2a1c',ac:'#5b8c3a',h:'Tu pausa verde',st:['Fresco','Pastel','Pedidos'],sec:'portada con producto, menú con fotos, pedido para llevar, fidelización, Instagram y horarios',fx:'productos que flotan y giran suavemente y menú con pestañas animadas'},
+{n:'Lumière',s:'Belleza y estética',bg:'#fbf1f4',tx:'#3a1f33',ac:'#c9839f',h:'Tu piel, en su mejor versión',st:['Elegante','Suave','Citas'],sec:'portada, tratamientos, antes y después, equipo, opiniones y cita online',fx:'deslizador de antes y después y tarjetas de tratamientos que se giran'},
+{n:'Fade Club',s:'Barbería',bg:'#141414',tx:'#e8e2d6',ac:'#b23a2e',h:'Estilo sin atajos',st:['Oscuro','Masculino','Reservas'],sec:'portada con vídeo, servicios y precios a consultar, galería de cortes, equipo, academia y reservas',fx:'galería con zoom al pasar el ratón y textos en tipografía de rótulo'},
+{n:'Vital',s:'Salud',bg:'#eaf6fb',tx:'#0e2a3a',ac:'#0a8fd6',h:'Cuidamos de ti',st:['Confianza','Clínico','Citas'],sec:'portada, especialidades, equipo médico, instalaciones, seguros y cita online',fx:'iconos animados por especialidad y calendario de citas interactivo'},
+{n:'Pulse Gym',s:'Fitness',bg:'#0d0d12',tx:'#ffffff',ac:'#ff5a1f',h:'Entrena sin excusas',st:['Energía','Deportivo','Planes'],sec:'portada con vídeo, clases y horarios, entrenadores, planes, transformaciones y prueba gratis',fx:'contadores de calorías y minutos, horario filtrable y textos con efecto glitch'},
+{n:'Vértice',s:'Abogados',bg:'#14161c',tx:'#e6e9ef',ac:'#c9a86a',h:'Defendemos lo tuyo',st:['Sobrio','Serif','Confianza'],sec:'portada, áreas de práctica, equipo, casos de éxito, preguntas frecuentes y consulta',fx:'áreas que se despliegan, línea de tiempo del despacho y entrada escalonada del equipo'},
+{n:'Alma Hotel',s:'Hoteles y turismo',bg:'#fff7ee',tx:'#3b1d10',ac:'#e26a3a',h:'Despierta frente al mar',st:['Mediterráneo','Fotográfico','Reservas'],sec:'portada con vídeo, habitaciones, experiencias, gastronomía, galería y reserva',fx:'recorrido horizontal por las habitaciones y fotos con efecto Ken Burns'},
+{n:'Shopify Pro',s:'Tienda online',bg:'#f4f6fb',tx:'#0e1726',ac:'#0a6cd6',h:'Lo nuevo ya está aquí',st:['Comercio','Limpio','Carrito'],sec:'portada con oferta, categorías, más vendidos, reseñas, envío y devoluciones, y carrito lateral',fx:'vista rápida de producto, carrito que se desliza y miniaturas con zoom'},
+{n:'Academia',s:'Formación',bg:'#0f1b3d',tx:'#ffffff',ac:'#38c3ee',h:'Aprende un oficio nuevo',st:['Educativo','Moderno','Cursos'],sec:'portada, cursos, temario, profesores, opiniones de alumnos y matrícula',fx:'temario en acordeón animado, barra de progreso y vídeo de presentación'},
+{n:'Nova SaaS',s:'Tecnología',bg:'#0b0d12',tx:'#ffffff',ac:'#8b7dff',h:'Tu equipo, en piloto automático',st:['Tech','Oscuro','Producto'],sec:'portada con captura del producto, funciones, integraciones, casos de uso, preguntas frecuentes y demo',fx:'capturas del producto en 3D que giran con el scroll y logos en cinta infinita'},
+{n:'Estudio K',s:'Agencias y creativos',bg:'#f2f0eb',tx:'#111111',ac:'#ff4d2e',h:'Diseño que se recuerda',st:['Portfolio','Tipográfico','Creativo'],sec:'portada tipográfica gigante, proyectos, servicios, proceso, equipo y contacto',fx:'cursor que muestra la miniatura del proyecto y transiciones entre proyectos'}];
+const segsL=['Todos',...new Set(lib.map(x=>x.s))];
+const prompt=p=>`Actúa como diseñador y desarrollador web de nivel Awwwards. Crea una web de una sola página para un negocio de ${p.s.toLowerCase()} llamado [NOMBRE DE TU NEGOCIO], inspirada en el modelo «${p.n}» de MagIA.
+
+ESTILO: ${p.st.join(', ').toLowerCase()}. Paleta: fondo ${p.bg}, texto ${p.tx} y color de acento ${p.ac}. Tipografía grande y protagonista, mucho espacio en blanco.
+
+TITULAR PRINCIPAL: «${p.h}» (adáptalo a mi negocio).
+
+SECCIONES, en este orden: ${p.sec}.
+
+ANIMACIONES: ${p.fx}. Transiciones suaves de 0,6 a 1 segundo. Respeta la opción de reducir movimiento.
+
+TÉCNICA: React + Tailwind CSS + GSAP. Responsive perfecto en móvil, SEO técnico (title, description, Open Graph, datos estructurados LocalBusiness), formulario de contacto con validación y aviso de cookies.
+
+MIS DATOS:
+- Nombre: [NOMBRE]
+- Ciudad: [CIUDAD]
+- Servicios o productos: [LISTA]
+- Teléfono / WhatsApp: [TELÉFONO]
+- Fotos: usa marcadores [IMAGEN: descripción] hasta que te pase las mías.
+
+Entrega primero un resumen de la dirección de arte en 5 líneas y después la web completa.`;
+const cover=p=>`<div class="lcov" style="background:${p.bg};color:${p.tx}"><div class="tb"><i></i><i></i><i></i></div><div class="in2"><span class="nm">${p.n}</span><span class="hl">${p.h}</span><span class="bt" style="background:${p.ac};color:${p.bg}">Ver más</span><div class="bl"><i style="background:${p.ac}"></i><i style="background:${p.tx};opacity:.18"></i><i style="background:${p.tx};opacity:.1"></i></div></div></div>`;
+const lgrid=document.getElementById('lgrid'),segs2=document.getElementById('segs2'),dlg=document.getElementById('pdlg');
+segs2.innerHTML=segsL.map((x,i)=>`<button type="button" aria-pressed="${i===0}" data-s="${x}">${x}</button>`).join('');
+const renderLib=f=>{lgrid.innerHTML=lib.map((p,i)=>({p,i})).filter(o=>f==='Todos'||o.p.s===f).map(({p,i})=>`<article class="lc">${cover(p)}<div class="lmeta"><b>${p.n}</b><span>${p.s}</span></div><div class="ltags">${p.st.map(t=>`<span>${t}</span>`).join('')}</div><div class="lbtn"><button type="button" data-v="${i}">Ver prompt</button><button type="button" class="cp" data-c="${i}">Copiar prompt</button></div></article>`).join('')};
+renderLib('Todos');
+segs2.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segs2.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderLib(b.dataset.s)});
+let curP=0;
+const openP=i=>{curP=i;const p=lib[i];document.getElementById('pdt').textContent=`Prompt · ${p.n} (${p.s})`;document.getElementById('pdp').textContent=prompt(p);document.getElementById('pdw').href='https://wa.me/34614234064?text='+encodeURIComponent(`Hola MagIA, quiero una web como el modelo «${p.n}» (${p.s}).`);document.getElementById('pdc').textContent='Copiar prompt';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+const copyP=async(i,btn)=>{try{await navigator.clipboard.writeText(prompt(lib[i]));btn.textContent='¡Copiado!';setTimeout(()=>btn.textContent='Copiar prompt',1800)}catch(e){openP(i)}};
+lgrid.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),c=e.target.closest('[data-c]');if(v)openP(+v.dataset.v);if(c)copyP(+c.dataset.c,c)});
+document.getElementById('pdx').addEventListener('click',()=>dlg.close());
+document.getElementById('pdc').addEventListener('click',e=>copyP(curP,e.currentTarget));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 const projects=[
 {n:'Náyade Inmobiliaria',t:'Web de inmobiliaria boutique',i:'nayade',u:'https://nayadesinmobiliaria.netlify.app/'},
