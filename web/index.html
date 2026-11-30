@@ -714,7 +714,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <section class="band" id="contacto">
 <div class="wrap">
 <div class="shero rv"><canvas aria-hidden="true"></canvas><h2 class="stitle">CONTA<span>CTO</span></h2></div>
-<div class="cbtns rv"><a class="cbtn pdis c-wa" href="https://wa.me/34614234064" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.4 12.6c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.5-4.1-3.7-.1-.2-1-1.3-1-2.4s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 1.9c.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1Z"/></svg></span><span class="ct"><b>WhatsApp</b></span></a><a class="cbtn pdis c-mail" href="mailto:magiaforbusiness@gmail.com?subject=Quiero%20informaci%C3%B3n%20sobre%20MagIA"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ct"><b>Email</b></span></a><a class="cbtn pdis c-ig" href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="ct"><b>Instagram</b></span></a></div>
+<div class="cbtns rv"><a class="cbtn pdis c-ig" href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="ct"><b>Instagram</b></span></a></div>
 <div class="pform rv" id="pform">
 <div class="pf-head"><h3>Cuéntanos tu idea</h3><p>MagIA te hace cuatro preguntas y nos llega tu mensaje al momento.</p><div class="typer" aria-hidden="true"><svg viewBox="0 0 400 330">
 <defs>
@@ -1031,10 +1031,17 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbxHD3Y4VXG9y_O-wNf--Xyb
 const onNetlify=/netlify\.app$/.test(location.hostname);
 const log=document.getElementById('cxlog'),inp=document.getElementById('cxinput'),frm=document.getElementById('cxin'),chips=document.getElementById('cxchips'),box=document.getElementById('chatx');
 if(log){
-const data={nombre:'',email:'',telefono:'',mensaje:''};
+const data={nombre:'',email:'',telefono:'',mensaje:'',web:'',web_url:'',negocio:'',negocio_otro:'',equipo:'',cuando:'',presupuesto:''};
 const Q=[
  {k:'nombre',q:()=>'¡Hola! Soy MagIA ✨ ¿Cómo te llamas?',ph:'Tu nombre',type:'text',ac:'name',ok:v=>v.length>1,err:'¿Me dices tu nombre?'},
  {k:'mensaje',q:()=>`Encantado, ${data.nombre.split(' ')[0]}. ¿Qué necesitas para tu negocio?`,ph:'Cuéntame tu idea…',type:'text',ac:'off',chips:['Una página web','Tienda online','CRM a medida','Automatizar con IA','Marketing y redes','Edición de vídeo'],ok:v=>v.length>2,err:'Cuéntame un poco más 😊'},
+ {k:'web',q:()=>'¿Tienes web ahora?',ph:'Elige una opción',type:'text',ac:'off',chips:['No tengo','Sí, pero quiero renovarla','Sí, y funciona bien'],ok:v=>v.length>1,err:'Elige una opción o escríbemelo 😊'},
+ {k:'web_url',when:()=>data.web.startsWith('Sí'),q:()=>'¿Cuál es tu web?',ph:'tunegocio.com',type:'text',ac:'url',ok:v=>v.length>3,err:'Escríbeme la dirección de tu web.'},
+ {k:'negocio',q:()=>'¿A qué se dedica tu negocio?',ph:'Tu sector',type:'text',ac:'off',chips:['Restauración','Salud y bienestar','Inmobiliaria','Comercio o tienda','Servicios profesionales','Otro'],ok:v=>v.length>1,err:'Cuéntame a qué te dedicas.'},
+ {k:'negocio_otro',when:()=>data.negocio==='Otro',q:()=>'¡Cuéntame! ¿A qué te dedicas?',ph:'Por ejemplo: academia, taller, fotógrafa…',type:'text',ac:'off',ok:v=>v.length>1,err:'Escríbeme a qué te dedicas.'},
+ {k:'equipo',q:()=>'¿Cuántos sois en el equipo?',ph:'Elige una opción',type:'text',ac:'off',chips:['Solo yo','De 2 a 5','De 6 a 20','Más de 20'],ok:v=>v.length>0,err:'Elige una opción.'},
+ {k:'cuando',q:()=>'¿Para cuándo lo necesitas?',ph:'Elige una opción',type:'text',ac:'off',chips:['Cuanto antes','Este mes','En 1 a 3 meses','Solo estoy mirando'],ok:v=>v.length>1,err:'Elige una opción.'},
+ {k:'presupuesto',q:()=>'¿Te encaja una inversión desde 777 €?',ph:'Elige una opción',type:'text',ac:'off',chips:['Sí','Necesito verlo','Ahora no'],ok:v=>v.length>0,err:'Elige una opción.'},
  {k:'email',q:()=>'¡Genial! ¿A qué correo te escribimos?',ph:'tu@correo.com',type:'email',ac:'email',ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),err:'Ese correo no parece correcto, ¿lo revisas?'},
  {k:'telefono',q:()=>'Y por último, ¿un teléfono? (si prefieres no darlo, pulsa «Saltar»)',ph:'600 000 000',type:'tel',ac:'tel',chips:['Saltar'],ok:v=>v===''||/[0-9]{6,}/.test(v.replace(/\s/g,'')),err:'Revisa el número, por favor.'}];
 let step=0,busy=false;
@@ -1042,17 +1049,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const add=(who,html)=>{const m=document.createElement('div');m.className='cxm '+who;m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
 const say=async t=>{const ty=add('bot','<span class="dots"><i></i><i></i><i></i></span>');box.classList.add('talk');await wait(reduce?0:Math.min(1300,450+t.length*14));ty.textContent=t;box.classList.remove('talk');log.scrollTop=log.scrollHeight};
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ask=async()=>{const q=Q[step];chips.innerHTML='';inp.value='';inp.type=q.type;inp.placeholder=q.ph;inp.autocomplete=q.ac;await say(q.q());
+const skip=()=>{while(step<Q.length&&Q[step].when&&!Q[step].when())step++};
+const ask=async()=>{skip();const q=Q[step];chips.innerHTML='';inp.value='';inp.type=q.type;inp.placeholder=q.ph;inp.autocomplete=q.ac;await say(q.q());
  if(q.chips)chips.innerHTML=q.chips.map(c=>`<button type="button">${c}</button>`).join('');inp.disabled=false;inp.focus({preventScroll:true})};
 const answer=async v=>{if(busy)return;const q=Q[step];v=v.trim();if(q.k==='telefono'&&v==='Saltar')v='';
  add('me',esc(v||'— Prefiero no darlo —'));if(!q.ok(v)){await say(q.err);return}
- data[q.k]=v;step++;inp.disabled=true;chips.innerHTML='';
+ data[q.k]=v;step++;skip();inp.disabled=true;chips.innerHTML='';
  if(step<Q.length){await ask();return}
  await say(`Perfecto, ${data.nombre.split(' ')[0]}. Esto es lo que voy a enviar:`);
- add('bot sum',`<dl><div><dt>Nombre</dt><dd>${esc(data.nombre)}</dd></div><div><dt>Necesita</dt><dd>${esc(data.mensaje)}</dd></div><div><dt>Correo</dt><dd>${esc(data.email)}</dd></div><div><dt>Teléfono</dt><dd>${esc(data.telefono||'—')}</dd></div></dl>`);
+ add('bot sum',`<dl><div><dt>Nombre</dt><dd>${esc(data.nombre)}</dd></div><div><dt>Necesita</dt><dd>${esc(data.mensaje)}</dd></div><div><dt>Web</dt><dd>${esc(data.web+(data.web_url?' · '+data.web_url:''))}</dd></div><div><dt>Negocio</dt><dd>${esc(data.negocio==='Otro'?data.negocio_otro:data.negocio)}</dd></div><div><dt>Equipo</dt><dd>${esc(data.equipo)}</dd></div><div><dt>Para cuándo</dt><dd>${esc(data.cuando)}</dd></div><div><dt>Desde 777 €</dt><dd>${esc(data.presupuesto)}</dd></div><div><dt>Correo</dt><dd>${esc(data.email)}</dd></div><div><dt>Teléfono</dt><dd>${esc(data.telefono||'—')}</dd></div></dl>`);
  chips.innerHTML='<button type="button" class="go">Enviar mensaje ✦</button><button type="button" class="redo">Empezar de nuevo</button>'};
 const send=async()=>{if(busy)return;busy=true;chips.innerHTML='<span class="sending">Enviando…</span>';
- const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.set(k,v));fd.set('pagina',location.href);
+ const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.set(k,v));fd.set('pagina',location.href+' (chat MagIA)');const P=(data.presupuesto==='Ahora no'||data.cuando==='Solo estoy mirando')?'Baja':(data.presupuesto==='Sí'&&(data.cuando==='Cuanto antes'||data.cuando==='Este mes'))?'Alta':'Media';fd.set('form','proyecto');fd.set('prioridad',P);fd.set('necesita',data.mensaje);fd.set('negocio',data.negocio==='Otro'?'Otro: '+data.negocio_otro:data.negocio);fd.set('web_url',data.web.startsWith('Sí')?data.web_url:'');fd.set('comentario','Desde el chat de la portada');
  try{if(SHEET_URL){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)})}
   else{const o=Object.fromEntries(fd);o._subject='Nuevo contacto en la web MagIA: '+data.nombre;o._template='table';o._captcha='false';const r=await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status)}
   if(onNetlify){const f2=new FormData(document.querySelector('form[name=contacto][hidden]'));Object.entries(data).forEach(([k,v])=>f2.set(k,v));fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f2)}).catch(()=>{})}
