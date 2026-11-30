@@ -526,6 +526,23 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .paper::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--px,50%) var(--py,50%),rgba(56,195,238,calc(.12 * var(--pg,0))),transparent 70%)}
 .paper{border:1px solid rgba(56,195,238,.35)}
 .cbtn{justify-content:center;padding:10px 20px 10px 10px}
+
+.climb{perspective:1500px}
+.c3d{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:77% 55%;transform:rotateX(calc(16deg + var(--cty,0deg))) rotateY(calc(-16deg + var(--ctx,0deg))) rotateZ(-2deg);animation:c3dsway 9s ease-in-out infinite;will-change:transform}
+@keyframes c3dsway{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.c3d::before{content:"";position:absolute;left:54%;right:-2%;top:2%;bottom:-2%;border-radius:28px;transform:translateZ(-70px);background:linear-gradient(rgba(56,195,238,.09) 1px,transparent 1px) 0 0/38px 38px,linear-gradient(90deg,rgba(56,195,238,.09) 1px,transparent 1px) 0 0/38px 38px,radial-gradient(ellipse at 60% 60%,rgba(10,108,214,.22),transparent 70%);-webkit-mask:radial-gradient(ellipse at 55% 55%,#000 45%,transparent 78%);mask:radial-gradient(ellipse at 55% 55%,#000 45%,transparent 78%);animation:gridmv 6s linear infinite}
+@keyframes gridmv{to{background-position:0 38px,38px 0,0 0}}
+.c3d .cpath{transform:translateZ(0)}
+.c3d .cnodes{position:absolute;inset:0;transform-style:preserve-3d}
+.c3d .cn{transform:translate(-50%,-17px) translateZ(26px);transition:transform .5s var(--ease)}
+.c3d .cn[aria-selected=true]{transform:translate(-50%,-17px) translateZ(70px) scale(1.18)}
+.c3d .cn i{box-shadow:0 0 0 0 rgba(56,195,238,.5)}
+.c3d .cn[aria-selected=true] i{animation:npulse 1.6s ease-out infinite}
+@keyframes npulse{0%{box-shadow:0 0 0 0 rgba(56,195,238,.65)}100%{box-shadow:0 0 0 18px rgba(56,195,238,0)}}
+.c3d .cpath path{filter:drop-shadow(0 0 6px rgba(56,195,238,.45))}
+.sky{top:calc(7% - 34px)}
+@media(max-width:700px){.c3d{display:contents}.c3d::before{display:none}}
+@media(prefers-reduced-motion:reduce){.c3d,.c3d::before{animation:none}}
 </style>
 </head>
 <body>
@@ -555,13 +572,13 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="wrap">
 <p id="manifesto">QUÉ HACEMOS. Diseño y desarrollo con IA, con código y sin techo. Optimizamos procesos y elevamos negocios: desde el marketing hasta el desarrollo más avanzado.</p>
 <div class="climb rv" id="climb">
-<svg class="cpath" id="cpath" aria-hidden="true"><defs>
+<div class="c3d" id="c3d"><svg class="cpath" id="cpath" aria-hidden="true"><defs>
 <linearGradient id="cg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a6cd6"/><stop offset="1" stop-color="#38c3ee"/></linearGradient>
 <marker id="m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#38c3ee"/></marker>
 <marker id="m-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" fill="#0e1015" stroke="#38c3ee" stroke-width="2"/></marker>
 <filter id="glw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs><g id="segs"></g><g id="pulses" filter="url(#glw)"></g></svg>
-<div class="cnodes" id="cnodes" role="tablist" aria-label="Qué hacemos, paso a paso"></div>
+<div class="cnodes" id="cnodes" role="tablist" aria-label="Qué hacemos, paso a paso"></div></div>
 <div class="cdet" id="cdet" role="tabpanel" aria-live="polite"></div>
 <div class="botw" id="botw">
 <div class="bot" id="bot" role="img" aria-label="MagIA, el robot asistente de inteligencia artificial">
@@ -791,9 +808,9 @@ const NS='http://www.w3.org/2000/svg',segG=document.getElementById('segs'),pulG=
 const curve=(a,b)=>{const mx=(a[0]+b[0])/2;return `M${a[0]} ${a[1]} C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`};
 const styleSegs=()=>{segEls.forEach((p,i)=>{const last=i===segEls.length-1;p.setAttribute('class','seg '+(last?'sky2':i<act?'done':i===act?'next':'far'))})};
 const layout=()=>{const W=climb.clientWidth,H=climb.clientHeight;if(innerWidth<=700){nb.forEach(b=>{b.style.left=b.style.top=''});return}
-cpts=steps.map((_,i)=>[W*(.06+i*.168),H*(.9-i*.085)-(i%2?18:0)]);nb.forEach((b,i)=>{b.style.left=cpts[i][0]+'px';b.style.top=cpts[i][1]+'px'});
+const PX=[.6,.87,.63,.89,.65,.88],PY=[.9,.77,.63,.49,.35,.21];cpts=steps.map((_,i)=>[W*PX[i],H*PY[i]]);nb.forEach((b,i)=>{b.style.left=cpts[i][0]+'px';b.style.top=cpts[i][1]+'px'});
 segG.innerHTML='';pulG.innerHTML='';segEls=[];pulses=[];
-const pts=[...cpts,[W*.985,H*.36]];
+const pts=[...cpts,[W*.975,H*.07]];
 for(let i=0;i<pts.length-1;i++){const p=document.createElementNS(NS,'path');p.setAttribute('d',curve(pts[i],pts[i+1]));if(i===0)p.setAttribute('marker-start','url(#m-dot)');if(i===pts.length-2)p.setAttribute('marker-end','url(#m-arrow)');segG.appendChild(p);segEls.push(p);
 for(let k=0;k<3;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('r','3.2');c.setAttribute('fill',k?'#9fe3fa':'#ffffff');pulG.appendChild(c);pulses.push({c,seg:i,o:k/3})}}
 styleSegs()};
@@ -997,6 +1014,9 @@ addEventListener('resize',draw);draw();kick()}}
 {const pp=document.getElementById('paper');if(pp&&!reduce){let tx=0,ty=0,cx=0,cy=0,g=0,tg=0,run=false;const loop=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;g+=(tg-g)*.1;pp.style.setProperty('--ry',(cx*10).toFixed(2)+'deg');pp.style.setProperty('--rx',(-cy*8).toFixed(2)+'deg');pp.style.setProperty('--pg',g.toFixed(3));if(Math.abs(tx-cx)+Math.abs(ty-cy)+Math.abs(tg-g)>.002)requestAnimationFrame(loop);else run=false};const k=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
 pp.addEventListener('pointermove',e=>{const r=pp.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tx=x-.5;ty=y-.5;tg=1;pp.style.setProperty('--px',(x*100)+'%');pp.style.setProperty('--py',(y*100)+'%');k()});
 pp.addEventListener('pointerleave',()=>{tx=ty=0;tg=0;k()});pp.addEventListener('focusin',()=>{tg=.7;k()});pp.addEventListener('focusout',()=>{tg=0;k()});}}
+
+{const c3=document.getElementById('c3d'),cl=document.getElementById('climb');if(c3&&cl&&!reduce){let tx=0,ty=0,x=0,y=0,run=false;const lp=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;c3.style.setProperty('--ctx',(x*14).toFixed(2)+'deg');c3.style.setProperty('--cty',(-y*10).toFixed(2)+'deg');if(Math.abs(tx-x)+Math.abs(ty-y)>.001)requestAnimationFrame(lp);else run=false};
+cl.addEventListener('pointermove',e=>{const r=cl.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!run){run=true;requestAnimationFrame(lp)}});cl.addEventListener('pointerleave',()=>{tx=ty=0;if(!run){run=true;requestAnimationFrame(lp)}})}}
 }
 </script>
 </body>
