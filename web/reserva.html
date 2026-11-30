@@ -227,6 +227,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 .nhint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g3);pointer-events:none}
 .nbig{font-size:clamp(48px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;margin:0}
 @media(max-width:900px){.nsplit{grid-template-columns:1fr!important}.nbig{order:-1}}
+/* pila 3D de webs de ejemplo sobre la chica */
+.wstack{position:absolute;inset:0;perspective:1500px;pointer-events:none;z-index:1}
+.wrail{position:absolute;left:54%;top:66%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-44deg)}
+.wcard{position:absolute;margin:0;left:0;top:0;width:clamp(150px,18vw,250px);aspect-ratio:16/10.6;border-radius:8px;overflow:hidden;background:#0d1117;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(56,195,238,.28);transform-style:preserve-3d;will-change:transform,opacity}
+.wcard img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.18),transparent 35%,transparent 70%,rgba(56,195,238,.15))}
+@media(max-width:900px){.wcard{width:46vw}}
 </style>
 </head>
 <body>
@@ -267,7 +274,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 </ol></div></section>
 
 <section class="nsec"><div class="wrap split nsplit">
-<div class="ncv rv" id="neuro" aria-label="Retrato con contorno de partículas: arrastra para moverlo"><canvas></canvas><span class="nhint">Arrastra para moverla</span></div>
+<div class="ncv rv" id="neuro" aria-label="Retrato con contorno de partículas: arrastra para moverlo"><canvas></canvas><div class="wstack" id="wstack" aria-hidden="true"><div class="wrail"><figure class="wcard"><img src="img/es/restaurante.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/est/e07.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/es/clinica.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/est/e10.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/es/gym.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/est/e15.jpg" alt="" loading="lazy"></figure><figure class="wcard"><img src="img/es/hotel.jpg" alt="" loading="lazy"></figure></div></div></div>
 <h2 class="nbig rv">Hacemos webs que <em>traen clientes</em></h2>
 </div></section>
 
@@ -490,6 +497,15 @@ const frame=t=>{requestAnimationFrame(frame);if(!vis||!W)return;const k=(t-t0)/1
   const q=L[Math.floor(f)%n],gr=cx.createRadialGradient(q.sx,q.sy,0,q.sx,q.sy,9);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.4,'rgba(56,195,238,.85)');gr.addColorStop(1,'rgba(10,108,214,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(q.sx,q.sy,9,0,6.29);cx.fill()}
  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.l-=.015;if(p.l<=0){sparks.splice(i,1);continue}cx.fillStyle=`rgba(159,227,250,${p.l})`;cx.beginPath();cx.arc(p.x,p.y,1.4*p.l+.3,0,6.29);cx.fill()}
  cx.globalCompositeOperation='source-over'};requestAnimationFrame(frame)}}
+</script>
+<script>{/* Pila 3D de webs que avanza con el scroll sobre el retrato */
+const st=document.getElementById('wstack');if(st){const cards=[...st.querySelectorAll('.wcard')],N=cards.length,IM=["es/restaurante", "est/e07", "es/clinica", "est/e10", "es/gym", "est/e15", "es/hotel", "est/e25", "es/inmo", "est/e27", "es/tienda", "est/e29", "es/abogados", "est/e47", "es/saas", "est/e57", "es/app-reservas", "est/e58"],red=matchMedia('(prefers-reduced-motion: reduce)').matches,box=st.parentElement;
+const cyc=cards.map(()=>0);let vis=false,t0=performance.now();new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:0}).observe(box);
+const frame=t=>{requestAnimationFrame(frame);if(!vis)return;const r=box.getBoundingClientRect(),vh=innerHeight,p=(vh-r.top)/(vh+r.height),gap=Math.max(70,box.clientWidth*.14);
+ const off=p*N*1.6+(red?0:(t-t0)/1000*.18);
+ cards.forEach((c,k)=>{const raw=k-off,cy=Math.floor(raw/N),pos=raw-cy*N;if(cy!==cyc[k]){cyc[k]=cy;const idx=(((-cy)*N+k)%IM.length+IM.length)%IM.length;c.firstChild.src='img/'+IM[idx]+'.jpg'}
+  const z=(pos-(N-1)/2)*gap,w=c.offsetWidth,h=c.offsetHeight,fade=Math.min(1,pos/.8,(N-pos)/.8);
+  c.style.transform=`translate3d(${-w/2}px,${-h/2+Math.sin(t/900+k)*4}px,${-z}px)`;c.style.opacity=Math.max(0,fade)*.94;c.style.zIndex=Math.round(100-pos*10)})};requestAnimationFrame(frame)}}
 </script>
 </body>
 </html>
