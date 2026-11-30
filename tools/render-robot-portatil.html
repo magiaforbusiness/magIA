@@ -1,0 +1,67 @@
+<!doctype html><html><body style="margin:0;background:#06080d"><script src="file:///tmp/three.min.js"></script><script>
+const W=1920,H=1080,T=THREE;const rn=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rn.setSize(W,H);rn.setPixelRatio(1);rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=.85;rn.shadowMap.enabled=true;document.body.appendChild(rn.domElement);
+const sc=new T.Scene();sc.background=new T.Color(0x05070c);sc.fog=new T.Fog(0x05070c,9,22);
+const cm=new T.PerspectiveCamera(30,W/H,.1,100);cm.position.set(-1.7,1.55,8.6);cm.lookAt(-1.75,1.05,0);
+// lights
+sc.add(new T.HemisphereLight(0x9fd8ff,0x05070c,.12));
+const key=new T.SpotLight(0xffffff,1.3,30,.45,.7);key.position.set(4,6,6);key.castShadow=true;sc.add(key);
+const rimL=new T.PointLight(0x38c3ee,6,12);rimL.position.set(-2.6,2.4,-1.5);sc.add(rimL);
+const rimR=new T.PointLight(0x0a6cd6,7,12);rimR.position.set(3.6,1.8,-1.8);sc.add(rimR);
+const fillB=new T.PointLight(0x38c3ee,.6,10);fillB.position.set(0,-.6,3);sc.add(fillB);
+// materials
+const suit=new T.MeshPhysicalMaterial({color:0x070d18,roughness:.7,metalness:.05,clearcoat:.15});
+const shirt=new T.MeshStandardMaterial({color:0xe9eef4,roughness:.5});
+const tie=new T.MeshPhysicalMaterial({color:0x0a6cd6,roughness:.35,clearcoat:.6,emissive:0x061e3d});
+const alu=new T.MeshPhysicalMaterial({color:0xc9d2dc,metalness:1,roughness:.28,clearcoat:.8});
+const dark=new T.MeshPhysicalMaterial({color:0x0b0f16,metalness:.6,roughness:.35,clearcoat:1});
+const skin=new T.MeshPhysicalMaterial({color:0xd9e4ee,metalness:.85,roughness:.25,clearcoat:1});
+const g=new T.Group();g.position.set(.55,0,0);g.rotation.y=-.22;sc.add(g);
+// torso via lathe
+const prof=[[0,-.2],[.62,-.2],[.66,.2],[.72,.8],[.86,1.35],[.9,1.55],[.7,1.72],[.24,1.8],[0,1.82]].map(p=>new T.Vector2(p[0],p[1]));
+const torso=new T.Mesh(new T.LatheGeometry(prof,64),suit);torso.scale.set(1,1,.62);torso.position.y=-.7;torso.castShadow=true;g.add(torso);
+// shirt V and tie
+const vshape=new T.Shape();vshape.moveTo(-.34,1.1);vshape.lineTo(.34,1.1);vshape.lineTo(0,.25);vshape.lineTo(-.34,1.1);
+const v=new T.Mesh(new T.ShapeGeometry(vshape),shirt);v.position.set(0,-.02,.56);v.rotation.x=-.12;g.add(v);
+const tshape=new T.Shape();tshape.moveTo(-.07,1.04);tshape.lineTo(.07,1.04);tshape.lineTo(.12,.4);tshape.lineTo(0,.28);tshape.lineTo(-.12,.4);tshape.lineTo(-.07,1.04);
+const tm=new T.Mesh(new T.ExtrudeGeometry(tshape,{depth:.03,bevelEnabled:false}),tie);tm.position.set(0,-.02,.565);tm.rotation.x=-.12;g.add(tm);
+// lapels
+[-1,1].forEach(s=>{const ls=new T.Shape();ls.moveTo(0,0);ls.lineTo(.36*s,.86);ls.lineTo(.5*s,.6);ls.lineTo(.2*s,-.05);ls.lineTo(0,0);const l=new T.Mesh(new T.ExtrudeGeometry(ls,{depth:.04,bevelEnabled:true,bevelSize:.01,bevelThickness:.01}),new T.MeshPhysicalMaterial({color:0x0c1322,roughness:.4,clearcoat:.4}));l.position.set(0,.22,.57);l.rotation.x=-.1;g.add(l)});
+// buttons
+[0.12,-.12].forEach(y=>{const b=new T.Mesh(new T.SphereGeometry(.035,16,12),dark);b.position.set(0,y,.6);g.add(b)});
+// shoulders/arms
+[-1,1].forEach(s=>{const sh=new T.Mesh(new T.SphereGeometry(.33,32,24),suit);sh.position.set(.86*s,.82,0);sh.scale.set(1,.9,.8);g.add(sh);
+ const arm=new T.Mesh(new T.CylinderGeometry(.24,.2,1.5,32),suit);arm.position.set(1.0*s,.05,.05);arm.rotation.z=.08*s;g.add(arm);
+ const cuff=new T.Mesh(new T.CylinderGeometry(.205,.205,.09,32),shirt);cuff.position.set(1.06*s,-.72,.06);g.add(cuff);
+ const hand=new T.Mesh(new T.SphereGeometry(.2,32,24),skin);hand.position.set(1.08*s,-.9,.08);hand.scale.set(.85,1.1,.8);g.add(hand)});
+// neck: metallic joint
+const neck=new T.Mesh(new T.CylinderGeometry(.16,.2,.32,32),alu);neck.position.set(0,1.18,0);g.add(neck);
+const ring=new T.Mesh(new T.TorusGeometry(.2,.025,12,48),new T.MeshBasicMaterial({color:0x38c3ee}));ring.rotation.x=Math.PI/2;ring.position.set(0,1.08,0);g.add(ring);
+// laptop head
+const head=new T.Group();head.position.set(0,1.36,0);head.rotation.x=-.05;g.add(head);
+const base=new T.Mesh(new T.BoxGeometry(1.7,.07,1.1,4,1,4),alu);base.position.set(0,0,.1);head.add(base);
+const kb=new T.Mesh(new T.PlaneGeometry(1.45,.55),dark);kb.rotation.x=-Math.PI/2;kb.position.set(0,.037,0);head.add(kb);
+const pad=new T.Mesh(new T.PlaneGeometry(.5,.26),new T.MeshPhysicalMaterial({color:0xaeb8c3,metalness:1,roughness:.4}));pad.rotation.x=-Math.PI/2;pad.position.set(0,.037,.43);head.add(pad);
+const lidG=new T.Group();lidG.position.set(0,.03,-.43);lidG.rotation.x=-.18;head.add(lidG);
+const lid=new T.Mesh(new T.BoxGeometry(1.7,1.12,.05),alu);lid.position.set(0,.56,0);lidG.add(lid);
+// screen texture: face
+const c=document.createElement('canvas');c.width=1024;c.height=660;const x=c.getContext('2d');
+const gr=x.createRadialGradient(512,330,40,512,330,560);gr.addColorStop(0,'#0e2340');gr.addColorStop(1,'#03060c');x.fillStyle=gr;x.fillRect(0,0,1024,660);
+x.strokeStyle='rgba(56,195,238,.06)';for(let i=0;i<660;i+=6){x.beginPath();x.moveTo(0,i);x.lineTo(1024,i);x.stroke()}
+x.shadowColor='#38c3ee';x.shadowBlur=60;x.fillStyle='#5fd3f5';
+const eye=(cx)=>{x.beginPath();x.ellipse(cx,290,70,86,0,0,7);x.fill()};eye(352);eye(672);
+x.fillStyle='#e9fbff';x.shadowBlur=0;x.beginPath();x.ellipse(330,262,20,24,0,0,7);x.fill();x.beginPath();x.ellipse(650,262,20,24,0,0,7);x.fill();
+x.shadowBlur=40;x.strokeStyle='#5fd3f5';x.lineWidth=22;x.lineCap='round';x.beginPath();x.arc(512,420,96,.2*Math.PI,.8*Math.PI);x.stroke();
+x.shadowBlur=20;x.fillStyle='rgba(159,227,250,.9)';x.font='800 38px Arial';x.textAlign='center';x.fillText('MagIA',512,610);
+const tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;
+const scr=new T.Mesh(new T.PlaneGeometry(1.58,1.0),new T.MeshBasicMaterial({map:tex}));scr.position.set(0,.57,.027);lidG.add(scr);
+const bez=new T.Mesh(new T.PlaneGeometry(1.64,1.06),new T.MeshBasicMaterial({color:0x020305}));bez.position.set(0,.57,.026);lidG.add(bez);
+const glow=new T.PointLight(0x38c3ee,3.5,4);glow.position.set(0,1.7,1.1);g.add(glow);
+// floor and particles
+const fl=new T.Mesh(new T.CircleGeometry(6,64),new T.MeshPhysicalMaterial({color:0x04060a,roughness:.35,metalness:.3,clearcoat:.6}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.6;fl.receiveShadow=true;sc.add(fl);
+const ringF=new T.Mesh(new T.RingGeometry(1.5,1.56,96),new T.MeshBasicMaterial({color:0x38c3ee,transparent:true,opacity:.6}));ringF.rotation.x=-Math.PI/2;ringF.position.set(.55,-1.59,0);sc.add(ringF);
+const pg=new T.BufferGeometry(),N=700,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*20;pos[i*3+1]=Math.random()*8-2;pos[i*3+2]=-Math.random()*10-1}pg.setAttribute('position',new T.BufferAttribute(pos,3));
+sc.add(new T.Points(pg,new T.PointsMaterial({color:0x9fe3fa,size:.035,transparent:true,opacity:.8})));
+// background light streaks
+[[-3,3.2,-6,0x38c3ee],[5,2.5,-7,0x0a6cd6]].forEach(([a,b,cz,col])=>{const m=new T.Mesh(new T.PlaneGeometry(.06,9),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.35}));m.position.set(a,b,cz);m.rotation.z=.35;sc.add(m)});
+rn.render(sc,cm);document.title='done';
+</script></body></html>

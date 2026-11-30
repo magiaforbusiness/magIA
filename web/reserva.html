@@ -70,6 +70,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 @media(max-width:900px){.hgrid,.split,.price{grid-template-columns:1fr}.inc{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.steps div:nth-child(2){border-right:0}.steps div{border-bottom:1px solid var(--line)}nav.top{display:none}}
 @media(max-width:560px){.inc,.stats{grid-template-columns:1fr}.order .two{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps div{border-right:0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.reveal{position:absolute;inset:0;z-index:0;overflow:hidden}
+.reveal img,.reveal canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.reveal::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,31,39,.9) 0%,rgba(27,31,39,.45) 40%,rgba(27,31,39,.35) 60%,rgba(27,31,39,.75) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 25%);pointer-events:none}
+.hero .hgrid{z-index:1}
+.rhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);pointer-events:none;transition:opacity .6s}
+.hero{min-height:min(92vh,880px);display:flex;align-items:center}
+.hgrid{grid-template-columns:minmax(0,640px)!important}
+.reveal::after{background:linear-gradient(90deg,rgba(27,31,39,.94) 0%,rgba(27,31,39,.7) 32%,rgba(27,31,39,.12) 58%,rgba(27,31,39,0) 80%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)!important}
+.reveal img,.reveal canvas{object-position:70% 40%!important}
+.hcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}.cta.big{min-height:56px;padding:0 28px;font-size:17px}
+.ghostb{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border-radius:999px;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:600}.ghostb:hover{border-color:var(--sky)}
+.steps{margin-top:0!important}
+.fsec{padding-top:clamp(50px,6vw,80px)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}.reveal img,.reveal canvas{object-position:78% 40%!important}.reveal::after{background:linear-gradient(0deg,rgba(27,31,39,.95) 20%,rgba(27,31,39,.55) 60%,rgba(27,31,39,.2))!important}}
 </style>
 </head>
 <body>
@@ -77,12 +92,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <nav class="top" aria-label="Secciones"><a href="#proceso">Cómo funciona</a><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
 <a class="cta" href="#reservar">Reservar por 777 €</a></div></header>
 <main>
-<section class="hero" id="reservar"><div class="wrap hgrid">
+<section class="hero" id="top"><div class="reveal" id="reveal" aria-hidden="true"><img src="img/robot-portatil.jpg" alt=""><canvas></canvas></div><span class="rhint" id="rhint">Mueve el cursor para descubrir</span><div class="wrap hgrid">
 <div><p class="eyb">Web a medida · Precio cerrado</p>
 <h1>Tu web a medida, por <em>777 €.</em></h1>
 <p class="lead">Diseño, textos, desarrollo y hosting. Publicada en tu dominio en <b>7 días</b>. Sin plantillas, sin sorpresas y sin cuotas mensuales.</p>
+<div class="hcta"><a class="cta big" href="#reservar">Reservar mi web por 777 €</a><a class="ghostb" href="#proceso">Cómo funciona ↓</a></div>
 <div class="stats"><div><b>777 €</b><span>Precio cerrado</span></div><div><b>7 días</b><span>Hasta publicarla</span></div><div><b>0 €/mes</b><span>Sin cuotas</span></div></div></div>
-<div><form class="order" id="f1" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+</div></section>
+<div class="wrap"><div class="steps rv"><div><i>1</i><b>Tus datos</b></div><div><i>2</i><b>Pago seguro</b></div><div><i>3</i><b>Te llamamos en 24 h</b></div><div><i>4</i><b>Web publicada en 7 días</b></div></div>
+<section id="reservar" class="fsec"><div class="wrap fgrid"><div class="rv"><p class="eyb">Reserva</p><h2>Empieza hoy. <em>En 7 días, publicada.</em></h2><p class="lead">Rellena tus datos y te llevamos al pago seguro. Después te llamamos para empezar.</p></div><div class="rv"><form class="order" id="f1" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
 <div class="otitle"><b>Reserva tu web</b><span>777 €</span></div>
 <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
@@ -92,9 +110,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <button type="submit" class="buy"><span>Reservar mi web por 777 €</span></button>
 <p class="fine">Pago seguro · Garantía de 30 días · Te contactamos en menos de 24 h laborables</p>
 <p class="err" role="alert" hidden></p>
-</form></div>
-</div></section>
-<div class="wrap"><div class="steps rv"><div><i>1</i><b>Tus datos</b></div><div><i>2</i><b>Pago seguro</b></div><div><i>3</i><b>Te llamamos en 24 h</b></div><div><i>4</i><b>Web publicada en 7 días</b></div></div></div>
+</form></div></div></section></div>
 
 <section><div class="wrap split">
 <div class="rv"><p class="eyb">Nuestra forma de trabajar</p><h2>No hacemos webs bonitas. Hacemos webs que <em>traen clientes.</em></h2><p class="lead">Cada página se piensa, se escribe y se construye con un objetivo: que quien entra te llame, te escriba o te compre.</p></div>
@@ -177,6 +193,21 @@ document.querySelectorAll('form.order').forEach(f=>f.addEventListener('submit',a
  window.open('https://wa.me/34614234064?text='+encodeURIComponent(msg),'_blank','noopener');
  err.innerHTML='Te hemos abierto WhatsApp con tu reserva. Si no se ha abierto, <a href="https://wa.me/34614234064?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">pulsa aquí</a>.';err.style.color='#0a6cd6';err.hidden=false;
  btn.removeAttribute('aria-busy');lab.firstChild.nodeValue='Reservar mi web por 777 €'}));}
+
+{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,rv=document.getElementById('reveal'),hero=rv&&rv.parentElement,cv=rv&&rv.querySelector('canvas'),hint=document.getElementById('rhint');
+if(rv){if(reduce){cv.remove();hint.remove()}else{const cx=cv.getContext('2d'),mk=document.createElement('canvas'),mx=mk.getContext('2d'),blur=new Image();blur.src='img/robot-portatil-blur.jpg';let W=0,H=0,pts=[],last=null,idle=true,t0=performance.now();
+const cover=()=>{const ir=1920/1080,r=W/H;let w,h;if(r>ir){w=W;h=W/ir}else{h=H;w=H*ir}return[(W-w)*.7,(H-h)*.4,w,h]};
+const fit=()=>{const d=Math.min(devicePixelRatio,2);W=rv.clientWidth;H=rv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);mk.width=Math.ceil(W/2);mk.height=Math.ceil(H/2);mx.setTransform(.5,0,0,.5,0,0)};
+fit();addEventListener('resize',fit);
+const hole=(x,y,r)=>{const g=mx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.5,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(x,y,r,0,7);mx.fill()};
+const add=(x,y)=>{if(last){const d=Math.hypot(x-last[0],y-last[1]),n=Math.ceil(d/14);for(let i=1;i<=n;i++)pts.push([last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n])}else pts.push([x,y]);last=[x,y]};
+hero.addEventListener('pointermove',e=>{const r=rv.getBoundingClientRect();if(idle){idle=false;last=null;hint.style.opacity=0}add(e.clientX-r.left,e.clientY-r.top)});
+hero.addEventListener('pointerleave',()=>{last=null});
+const loop=t=>{if(W){mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.045)';mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-over';
+ if(idle){const k=(t-t0)/1000;add(W*(.74+.1*Math.sin(k*.9)),H*(.42+.18*Math.sin(k*1.4)))}
+ const R=Math.max(90,Math.min(W,H)*.14);while(pts.length){const p=pts.shift();hole(p[0],p[1],R)}
+ if(blur.complete){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.drawImage(blur,...cover());cx.globalCompositeOperation='destination-out';cx.drawImage(mk,0,0,W,H)}}
+ requestAnimationFrame(loop)};requestAnimationFrame(loop)}}}
 </script>
 </body>
 </html>
