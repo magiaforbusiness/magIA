@@ -183,7 +183,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 /* PAGO: pega aquí tu enlace de pago de Stripe (Payment Link). Mientras esté vacío, la reserva se envía por WhatsApp. */
 const PAY_URL='';
 /* Hoja de contactos: pega la misma URL /exec de Google Apps Script que en index.html */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxHD3Y4VXG9y_O-wNf--Xybj6E1PqUkNtPK_G8ib-9ESQVEUk6otivOjMsQRNRz2Q42/exec';
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const onNetlify=/netlify\.app$/.test(location.hostname);
