@@ -596,6 +596,15 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .sky{top:calc(7% - 34px)}
 .cn[aria-selected=true] i{animation:npulse 1.6s ease-out infinite}
 @keyframes npulse{0%{box-shadow:0 0 0 0 rgba(56,195,238,.65)}100%{box-shadow:0 0 0 18px rgba(56,195,238,0)}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hwoman{position:relative;width:min(640px,86vw);margin-bottom:-10px}
+.hwoman::before{content:"";position:absolute;inset:8% 6% 0;border-radius:50%;background:radial-gradient(circle,rgba(56,195,238,.5),rgba(10,108,214,.28) 40%,transparent 70%);filter:blur(34px)}
+.hwoman img{position:relative;width:100%;display:block;-webkit-mask:linear-gradient(#000 68%,transparent 97%);mask:linear-gradient(#000 68%,transparent 97%);transform:translate(var(--hx,0),var(--hy,0));transition:transform .5s var(--ease);animation:hwf 7s ease-in-out infinite}
+@keyframes hwf{50%{translate:0 -12px}}
+.solweb{cursor:pointer}
+.solcta{display:inline-flex;margin:0 0 16px;font-size:14px;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,var(--sky),var(--deep));box-shadow:0 12px 30px -12px rgba(56,195,238,.8)}
+@media(max-width:700px){.hwoman{width:92vw}}
+@media(prefers-reduced-motion:reduce){.hwoman img{animation:none}}
 </style>
 </head>
 <body>
@@ -611,10 +620,11 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <canvas id="net" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
 <div class="in">
-<h1>Webs con<span>inteligencia</span></h1>
+<h1 class="vh">MagIA · Webs con inteligencia</h1>
+<div class="hwoman" id="hwoman" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"></div>
 <p class="sub">Soluciones digitales para negocios: web, IA, CRM, marketing y vídeo.</p>
 <hr>
-<a class="pill pdis resv" href="reserva.html">Reserva tu página web</a>
+<a class="pill pdis resv" href="proyecto.html">Cuéntanos tu proyecto</a>
 </div>
 </section>
 
@@ -648,9 +658,9 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="wrap">
 <div class="shero rv"><canvas id="snet" aria-hidden="true"></canvas><h2 class="stitle">SOLU<span>CIONES</span></h2><p>Cuatro formas de hacer crecer tu negocio. Combínalas o empieza por una.</p></div>
 <div class="stack">
-<article class="sol" id="sol-web">
+<article class="sol solweb" id="sol-web" data-href="reserva.html">
 <span class="tag">Web a medida<br>+ inteligencia artificial</span>
-<div><h3>Web viva</h3><p>Para mostrar lo que haces y vender: portfolios, tiendas online y landings. Tu negocio, vivo las 24 horas.</p><ul class="two"><li>Diseño único, sin plantillas</li><li>Hecha a tu medida</li><li>Adaptada a móvil y tablet</li><li>Mantenimiento y mejoras</li><li>Animaciones y 3D</li><li>Asistente con IA integrado</li><li>Lista para Google y para la IA</li></ul></div>
+<div><a class="pill resv solcta" href="reserva.html">Reserva tu página web · 777 € →</a><h3>Web viva</h3><p>Para mostrar lo que haces y vender: portfolios, tiendas online y landings. Tu negocio, vivo las 24 horas.</p><ul class="two"><li>Diseño único, sin plantillas</li><li>Hecha a tu medida</li><li>Adaptada a móvil y tablet</li><li>Mantenimiento y mejoras</li><li>Animaciones y 3D</li><li>Asistente con IA integrado</li><li>Lista para Google y para la IA</li></ul></div>
 <div class="stagex"><p class="hintx">Mueve el ratón para descubrir webs</p><div class="fts"><img class="ft f0" src="img/est/e01.jpg" alt="" loading="lazy"><img class="ft f1" src="img/es/inmo.jpg" alt="" loading="lazy"><img class="ft f2" src="img/filo.jpg" alt="" loading="lazy"><img class="ft f3" src="img/est/e02.jpg" alt="" loading="lazy"><img class="ft f4" src="img/es/clinica.jpg" alt="" loading="lazy"><img class="ft f5" src="img/maffia.jpg" alt="" loading="lazy"></div><div class="mbp"><div class="lid"><span class="cam"></span><div class="scr2"><img class="sa" src="img/es/tienda.jpg" alt="Web de ejemplo en pantalla"><img class="sb off" src="img/nayade.jpg" alt=""><span class="glare"></span></div></div><div class="deck"><span class="notch"></span></div><div class="shadow"></div></div></div>
 <div class="trail strl" aria-hidden="true"></div>
 </article>
@@ -1099,5 +1109,7 @@ const host=cv.parentElement;host.addEventListener('pointermove',e=>{const r=cv.g
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(draw)}vis=v;if(reduce)draw()}).observe(cv)})}
 }
 </script>
+<script>{const hw=document.getElementById('hwoman');if(hw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=hw.closest('section');h.addEventListener('pointermove',e=>{hw.style.setProperty('--hx',((e.clientX/innerWidth)-.5)*-24+'px');hw.style.setProperty('--hy',((e.clientY/innerHeight)-.5)*-14+'px')})}
+document.querySelectorAll('[data-href]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;location.href=c.dataset.href}))}</script>
 </body>
 </html>
