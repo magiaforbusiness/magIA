@@ -549,6 +549,43 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .stitle{font-weight:900;font-size:clamp(52px,11vw,168px);letter-spacing:-.05em;line-height:.88;margin:0;color:#fff;text-shadow:0 0 40px rgba(56,195,238,.15)}
 .stitle span{background:linear-gradient(90deg,#9fe3fa,#38c3ee 50%,#0a6cd6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(56,195,238,.45))}
 .shero p{color:var(--g2);font-size:clamp(16px,1.6vw,20px);margin-top:20px}
+.chatx{position:relative;height:min(600px,78vh);border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(10,108,214,.35),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(56,195,238,.18),transparent 50%),#0b0f17;border:1px solid rgba(56,195,238,.35);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(56,195,238,.45),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column}
+.chatx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ca,0deg),transparent 0 70%,#38c3ee 80%,#9fe3fa 85%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:cxspin 6s linear infinite;pointer-events:none;z-index:3}
+@property --ca{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes cxspin{to{--ca:360deg}}
+.cxs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cxbar{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(11,15,23,.6);backdrop-filter:blur(8px);font-size:13px}
+.cxbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}.cxbar i:first-child{background:#38c3ee}
+.cxbar b{margin-left:8px;letter-spacing:.06em}.cxon{margin-left:auto;color:#4ade80;font-size:12px}
+.cxlog{position:relative;z-index:2;flex:1;overflow-y:auto;padding:22px 22px 10px 22px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.cxm{max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.45;animation:cxin .45s var(--ease)}
+@keyframes cxin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.cxm.bot{align-self:flex-start;background:rgba(56,195,238,.12);border:1px solid rgba(56,195,238,.3);border-bottom-left-radius:6px;color:#e8f6fd;margin-left:70px}
+.cxm.me{align-self:flex-end;background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 24px -12px rgba(56,195,238,.8)}
+.cxm.sum dl{margin:0;display:grid;gap:6px;min-width:240px}.cxm.sum div{display:flex;justify-content:space-between;gap:16px}.cxm.sum dt{color:var(--g3)}.cxm.sum dd{margin:0;font-weight:700;text-align:right}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#9fe3fa;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.cxchips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;padding:4px 22px 10px 92px;min-height:8px}
+.cxchips button,.cxchips a{font:600 13px Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(56,195,238,.45);background:rgba(56,195,238,.08);color:#dff5fd;cursor:pointer;text-decoration:none;transition:background .25s,transform .25s}
+.cxchips button:hover,.cxchips a:hover{background:rgba(56,195,238,.25);transform:translateY(-2px)}
+.cxchips .go{background:linear-gradient(135deg,var(--sky),var(--deep));border:0;color:#fff;font-size:15px;padding:12px 22px;box-shadow:0 12px 30px -10px rgba(56,195,238,.9)}
+.sending{color:#9fe3fa;font-size:14px}
+.cxin{position:relative;z-index:2;display:flex;gap:10px;padding:12px 16px 16px 92px;border-top:1px solid rgba(255,255,255,.08);background:rgba(11,15,23,.65);backdrop-filter:blur(8px)}
+.cxin input{flex:1;font:500 16px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 16px;outline:none;transition:border-color .25s,box-shadow .25s}
+.cxin input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,195,238,.2)}
+.cxin input:disabled{opacity:.5}
+.cxin button{width:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;cursor:pointer;display:grid;place-items:center}.cxin button svg{width:22px;height:22px}
+.cxbot{position:absolute;left:14px;bottom:14px;z-index:4;width:64px;animation:cxbob 3s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(56,195,238,.45))}
+@keyframes cxbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.mbot{width:100%;display:block}.mbot .hd{fill:#f4f8fb;stroke:#0a6cd6;stroke-width:2}.mbot .vz{fill:#0b1220}.mbot .ey{fill:#38c3ee;animation:blink 4s infinite}.mbot .mo{fill:none;stroke:#38c3ee;stroke-width:2;stroke-linecap:round}.mbot .er{fill:#0a6cd6}.mbot .ant{fill:#38c3ee;transform-origin:32px 10px;animation:antsp 3s linear infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}.mbot .ey{transform-box:fill-box;transform-origin:center}
+@keyframes antsp{to{transform:rotate(360deg)}}
+.chatx.talk .mbot .mo{animation:talk .25s ease-in-out infinite alternate}
+@keyframes talk{to{d:path("M28 38q4 6 8 0")}}
+.chatx.sent .cxbot{animation:cxjump .7s var(--ease) 2,cxbob 3s 1.4s ease-in-out infinite}
+@keyframes cxjump{50%{transform:translateY(-26px) rotate(-10deg) scale(1.1)}}
+@media(max-width:560px){.cxm.bot{margin-left:0}.cxchips{padding-left:22px}.cxin{padding-left:16px}.cxbot{left:auto;right:12px;bottom:78px;width:48px}}
+@media(prefers-reduced-motion:reduce){.chatx::before,.cxbot,.mbot *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -635,33 +672,19 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 
 <section class="band" id="contacto">
 <div class="wrap">
-<div class="shero rv"><canvas aria-hidden="true"></canvas><h2 class="stitle">CONTA<span>CTO</span></h2><p>Respuesta rápida, a un mensaje de distancia.</p></div>
+<div class="shero rv"><canvas aria-hidden="true"></canvas><h2 class="stitle">CONTA<span>CTO</span></h2></div>
 <div class="cbtns rv"><a class="cbtn pdis c-wa" href="https://wa.me/34614234064" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.4 12.6c-.2.5-1.1 1-1.6 1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5-2.4-1-4-3.5-4.1-3.7-.1-.2-1-1.3-1-2.4s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.1 0 .4 0 .6.4l.8 1.9c.1.1.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1Z"/></svg></span><span class="ct"><b>WhatsApp</b></span></a><a class="cbtn pdis c-tel" href="tel:+34614234064"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ct"><b>Teléfono</b></span></a><a class="cbtn pdis c-mail" href="mailto:magiaforbusiness@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="ct"><b>Email</b></span></a><a class="cbtn pdis c-ig" href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="ct"><b>Instagram</b></span></a><a class="cbtn pdis c-tt" href="https://www.tiktok.com/@magiaforbusiness" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4.2 4v3.1c-1.5 0-2.9-.4-4.2-1.2v6.4a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3Z"/></svg></span><span class="ct"><b>TikTok</b></span></a></div>
 <div class="pform rv" id="pform">
-<div class="pf-head"><h3>Cuéntanos tu idea</h3><p>Déjanos tus datos y te escribimos.</p></div>
-<div class="pf-stage" id="pfStage">
-<form class="paper" id="paper" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="contacto"><span class="pedge" aria-hidden="true"></span><p hidden><label>No rellenar <input name="bot-field"></label></p>
-<span class="fold" aria-hidden="true"></span><span class="creases" aria-hidden="true"></span>
-<b class="pf-title">Nuevo mensaje</b>
-<label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
-<label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-<label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label>
-<label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Quiero una web para mi negocio…"></textarea></label>
-<button type="submit" class="pill pf-send"><span>Enviar mensaje</span></button>
-<p class="pf-err" id="pfErr" role="alert" hidden></p>
-</form>
-<div class="ball" id="ball" aria-hidden="true"></div>
-<div class="receipt" id="receipt" role="status" aria-live="polite" hidden tabindex="-1">
-<span class="creases" aria-hidden="true"></span>
-<small>RECIBO · MAGIA</small>
-<h4 id="rcT">¡Gracias!</h4>
-<p id="rcM">Hemos recibido tu mensaje.</p>
-<dl><div><dt>Fecha</dt><dd id="rcD"></dd></div><div><dt>Asunto</dt><dd>Consulta desde la web</dd></div><div><dt>Estado</dt><dd id="rcS">Recibido ✓</dd></div><div><dt>Nº</dt><dd id="rcN"></dd></div></dl>
-<a class="pf-wa" id="rcWa" href="#" target="_blank" rel="noopener" hidden>Enviar por WhatsApp ↗</a>
-<button type="button" class="pf-again" id="rcAgain">Escribir otro mensaje</button>
+<div class="pf-head"><h3>Cuéntanos tu idea</h3><p>MagIA te hace cuatro preguntas y nos llega tu mensaje al momento.</p></div>
+<div class="chatx" id="chatx">
+<canvas class="cxs" aria-hidden="true"></canvas>
+<div class="cxbar"><i></i><i></i><i></i><b>MagIA · asistente</b><span class="cxon">● en línea</span></div>
+<div class="cxlog" id="cxlog" role="log" aria-live="polite"></div>
+<div class="cxchips" id="cxchips"></div>
+<form class="cxin" id="cxin" autocomplete="on"><input id="cxinput" aria-label="Tu respuesta" placeholder="Escribe aquí…" autocomplete="name"><button type="submit" aria-label="Enviar respuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+<div class="cxbot" aria-hidden="true"><svg class="mbot" viewBox="0 0 64 64" aria-hidden="true"><path class="ant" d="M32 3l1.8 5L39 10l-5.2 1.8L32 17l-1.8-5.2L25 10l5.2-2Z"/><rect class="hd" x="10" y="18" width="44" height="32" rx="14"/><rect class="vz" x="15" y="24" width="34" height="18" rx="9"/><circle class="ey" cx="25" cy="33" r="3.6"/><circle class="ey" cx="39" cy="33" r="3.6"/><path class="mo" d="M28 39q4 3 8 0"/><rect class="er" x="5" y="29" width="5" height="11" rx="2.5"/><rect class="er" x="54" y="29" width="5" height="11" rx="2.5"/></svg></div>
 </div>
-</div>
+<form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="contacto"><input name="bot-field"><input name="nombre"><input name="email"><input name="telefono"><textarea name="mensaje"></textarea></form>
 </div>
 </div>
 </section>
@@ -925,52 +948,49 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.fxb,.dock a,.r
 
 {const dlg=document.getElementById('edlg');document.getElementById('edx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('edc').addEventListener('click',()=>dlg.close());}
 
-{/* Formulario de papel */
-const CFG={crumple:900,fly:1100,unfold:800,returnFlight:true,thanksTitle:n=>`¡Gracias, ${n}!`,thanksMsg:'Hemos recibido tu mensaje y ya está en nuestra bandeja. Te escribimos muy pronto.'};
-const paper=document.getElementById('paper'),ball=document.getElementById('ball'),rc=document.getElementById('receipt'),btn=paper.querySelector('.pf-send'),err=document.getElementById('pfErr'),stage=document.getElementById('pfStage');
-const onNetlify=/netlify\.app$/.test(location.hostname)||document.documentElement.dataset.forms==='on';
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-/* ENVÍO: pega aquí la URL /exec de Google Apps Script (hoja de contactos + aviso por correo). Mientras esté vacía, se envía al correo con FormSubmit. */
+{/* Contacto conversacional con MagIA */
 const SHEET_URL='';
-const sendLead=async fd=>{fd.set('pagina',location.href);const body=new URLSearchParams(fd);
- if(SHEET_URL){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body});return}
- const o=Object.fromEntries(fd);delete o['form-name'];delete o['bot-field'];o._subject='Nuevo contacto en la web MagIA: '+(o.nombre||o.email);o._template='table';o._captcha='false';
- const r=await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)});
- const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
- if(onNetlify)fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).catch(()=>{})};
-let flying=null,caught=false;
-const play=async(name,viaWa,msg)=>{
- document.getElementById('rcT').textContent=CFG.thanksTitle(name.split(' ')[0]||'');
- document.getElementById('rcM').textContent=viaWa?'Tu mensaje está listo. Pulsa el botón para enviarlo por WhatsApp y te respondemos enseguida.':CFG.thanksMsg;
- document.getElementById('rcS').textContent=viaWa?'Listo para enviar':'Recibido ✓';
- document.getElementById('rcD').textContent=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
- document.getElementById('rcN').textContent='MG-'+String(Date.now()).slice(-6);
- const wa=document.getElementById('rcWa');wa.hidden=!viaWa;if(viaWa)wa.href='https://wa.me/34614234064?text='+encodeURIComponent(msg);
- if(reduce){paper.hidden=true;rc.hidden=false;rc.focus();return}
- const cr=paper.querySelector('.creases');
- [...paper.children].forEach(c=>{if(!c.classList.contains('creases'))c.animate([{opacity:1},{opacity:0}],{duration:CFG.crumple*.4,fill:'forwards'})});
- cr.animate([{opacity:0},{opacity:1}],{duration:CFG.crumple*.6,fill:'forwards'});
- await paper.animate([{transform:'none',borderRadius:'18px'},{transform:'scale(.75,.6) rotate(-6deg) skewX(4deg)',borderRadius:'60px',offset:.35},{transform:'scale(.4,.34) rotate(-40deg)',borderRadius:'45%',offset:.7},{transform:'scale(.16) rotate(-120deg)',borderRadius:'50%'}],{duration:CFG.crumple,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
- paper.style.visibility='hidden';ball.style.opacity=1;
- const out=[{transform:'translate(0,0) rotate(0) scale(1)'},{transform:'translate(30px,-40px) scale(1.1,.9)',offset:.12},{transform:'translate(120px,-240px) rotate(300deg) scale(.8)',offset:.5}];
- const back=[{transform:'translate(40px,-80px) rotate(560deg) scale(.95)',offset:.8},{transform:'translate(0,10px) rotate(700deg) scale(1.15,.85)',offset:.92},{transform:'translate(0,0) rotate(720deg) scale(1)'}];
- caught=false;flying=ball.animate(CFG.returnFlight?[...out,...back]:[...out,{transform:'translate(0,-20px) rotate(400deg)'},{transform:'translate(0,0) rotate(420deg)'}],{duration:CFG.fly,easing:'ease-in-out',fill:'forwards'});
- await flying.finished.catch(()=>{});flying=null;
- ball.style.opacity=0;ball.getAnimations().forEach(a=>a.cancel());rc.hidden=false;
- const rcr=rc.querySelector('.creases');rcr.animate([{opacity:1},{opacity:.55}],{duration:CFG.unfold,fill:'forwards'});
- await rc.animate([{transform:'translateX(-50%) scale(.12) rotate(200deg)',borderRadius:'50%',opacity:.6},{transform:'translateX(-50%) scale(.6,.4) rotate(40deg)',borderRadius:'40px',offset:.5},{transform:'translateX(-50%) scale(1.03) rotate(-2deg)',borderRadius:'14px 14px 0 0',offset:.85},{transform:'translateX(-50%)',opacity:1}],{duration:CFG.unfold,easing:'cubic-bezier(.2,.8,.2,1)'}).finished;
- rc.focus({preventScroll:true})};
-ball.addEventListener('click',()=>{if(flying&&!caught){caught=true;flying.finish()}});
-paper.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;
- if(!paper.checkValidity()){err.textContent='Revisa los campos: nombre, un correo válido y tu mensaje.';err.hidden=false;paper.querySelector(':invalid')?.focus();return}
- const fd=new FormData(paper),name=(fd.get('nombre')||'').trim(),msg=`Hola MagIA, soy ${name} (${fd.get('email')}). ${fd.get('mensaje')}`;
- btn.setAttribute('aria-busy','true');btn.querySelector('span').firstChild.nodeValue='Enviando';
- try{
-  await sendLead(fd);await play(name,false,msg)
- }catch(x){err.innerHTML='No se ha podido enviar. <a href="https://wa.me/34614234064?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp ↗</a>';err.hidden=false}
- finally{btn.removeAttribute('aria-busy');btn.querySelector('span').firstChild.nodeValue='Enviar mensaje'}});
-document.getElementById('rcAgain').addEventListener('click',()=>{rc.hidden=true;paper.reset();paper.getAnimations({subtree:true}).forEach(a=>a.cancel());paper.style.visibility='';paper.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:400});paper.querySelector('input[name=nombre]').focus()});
-}
+const onNetlify=/netlify\.app$/.test(location.hostname);
+const log=document.getElementById('cxlog'),inp=document.getElementById('cxinput'),frm=document.getElementById('cxin'),chips=document.getElementById('cxchips'),box=document.getElementById('chatx');
+if(log){
+const data={nombre:'',email:'',telefono:'',mensaje:''};
+const Q=[
+ {k:'nombre',q:()=>'¡Hola! Soy MagIA ✨ ¿Cómo te llamas?',ph:'Tu nombre',type:'text',ac:'name',ok:v=>v.length>1,err:'¿Me dices tu nombre?'},
+ {k:'mensaje',q:()=>`Encantado, ${data.nombre.split(' ')[0]}. ¿Qué necesitas para tu negocio?`,ph:'Cuéntame tu idea…',type:'text',ac:'off',chips:['Una página web','Tienda online','CRM a medida','Automatizar con IA','Marketing y redes','Edición de vídeo'],ok:v=>v.length>2,err:'Cuéntame un poco más 😊'},
+ {k:'email',q:()=>'¡Genial! ¿A qué correo te escribimos?',ph:'tu@correo.com',type:'email',ac:'email',ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),err:'Ese correo no parece correcto, ¿lo revisas?'},
+ {k:'telefono',q:()=>'Y por último, ¿un teléfono? (si prefieres no darlo, pulsa «Saltar»)',ph:'600 000 000',type:'tel',ac:'tel',chips:['Saltar'],ok:v=>v===''||/[0-9]{6,}/.test(v.replace(/\s/g,'')),err:'Revisa el número, por favor.'}];
+let step=0,busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const add=(who,html)=>{const m=document.createElement('div');m.className='cxm '+who;m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
+const say=async t=>{const ty=add('bot','<span class="dots"><i></i><i></i><i></i></span>');box.classList.add('talk');await wait(reduce?0:Math.min(1300,450+t.length*14));ty.textContent=t;box.classList.remove('talk');log.scrollTop=log.scrollHeight};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ask=async()=>{const q=Q[step];chips.innerHTML='';inp.value='';inp.type=q.type;inp.placeholder=q.ph;inp.autocomplete=q.ac;await say(q.q());
+ if(q.chips)chips.innerHTML=q.chips.map(c=>`<button type="button">${c}</button>`).join('');inp.disabled=false;inp.focus({preventScroll:true})};
+const answer=async v=>{if(busy)return;const q=Q[step];v=v.trim();if(q.k==='telefono'&&v==='Saltar')v='';
+ add('me',esc(v||'— Prefiero no darlo —'));if(!q.ok(v)){await say(q.err);return}
+ data[q.k]=v;step++;inp.disabled=true;chips.innerHTML='';
+ if(step<Q.length){await ask();return}
+ await say(`Perfecto, ${data.nombre.split(' ')[0]}. Esto es lo que voy a enviar:`);
+ add('bot sum',`<dl><div><dt>Nombre</dt><dd>${esc(data.nombre)}</dd></div><div><dt>Necesita</dt><dd>${esc(data.mensaje)}</dd></div><div><dt>Correo</dt><dd>${esc(data.email)}</dd></div><div><dt>Teléfono</dt><dd>${esc(data.telefono||'—')}</dd></div></dl>`);
+ chips.innerHTML='<button type="button" class="go">Enviar mensaje ✦</button><button type="button" class="redo">Empezar de nuevo</button>'};
+const send=async()=>{if(busy)return;busy=true;chips.innerHTML='<span class="sending">Enviando…</span>';
+ const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.set(k,v));fd.set('pagina',location.href);
+ try{if(SHEET_URL){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)})}
+  else{const o=Object.fromEntries(fd);o._subject='Nuevo contacto en la web MagIA: '+data.nombre;o._template='table';o._captcha='false';const r=await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status)}
+  if(onNetlify){const f2=new FormData(document.querySelector('form[name=contacto][hidden]'));Object.entries(data).forEach(([k,v])=>f2.set(k,v));fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f2)}).catch(()=>{})}
+  box.classList.add('sent');chips.innerHTML='';await say(`¡Enviado! 🚀 Ya tenemos tu mensaje, ${data.nombre.split(' ')[0]}. Te escribimos muy pronto.`);
+  chips.innerHTML='<button type="button" class="redo">Enviar otro mensaje</button>'}
+ catch(x){const msg=`Hola MagIA, soy ${data.nombre} (${data.email}${data.telefono?', '+data.telefono:''}). ${data.mensaje}`;await say('Uy, no he podido enviarlo. Escríbenos por WhatsApp y te atendemos enseguida:');chips.innerHTML=`<a class="go" href="https://wa.me/34614234064?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="redo">Volver a intentarlo</button>`}
+ busy=false};
+const restart=()=>{log.innerHTML='';box.classList.remove('sent');step=0;Object.keys(data).forEach(k=>data[k]='');ask()};
+frm.addEventListener('submit',e=>{e.preventDefault();if(!inp.disabled)answer(inp.value)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('go'))send();else if(b.classList.contains('redo'))restart();else answer(b.textContent)});
+inp.disabled=true;let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.4}).observe(box);
+/* estrellas de fondo */
+const cv=box.querySelector('.cxs'),cx=cv.getContext('2d');let W,H,st=[];const fit=()=>{const d=Math.min(devicePixelRatio,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);st=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,s:Math.random()*.3+.05,b:Math.random()<.4,t:Math.random()*6}))};fit();addEventListener('resize',fit);
+let vis=false;const loop=t=>{cx.clearRect(0,0,W,H);for(const p of st){if(!reduce){p.y-=p.s;if(p.y<0){p.y=H;p.x=Math.random()*W}}const a=.4+.6*Math.abs(Math.sin(t/900+p.t));cx.globalAlpha=a;cx.fillStyle=p.b?'#38c3ee':'#fff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.globalAlpha=1;if(vis&&!reduce)requestAnimationFrame(loop)};
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}vis=v;if(reduce)loop(0)}).observe(box)}}
+
 
 {/* Carrusel 3D de reels */
 const car=document.getElementById('rcar');if(car){const reels=[...car.querySelectorAll('.reel')],dots=car.querySelector('.rdots'),n=reels.length;let cur=0,timer=null,hover=false,dx=0,sx=null;
