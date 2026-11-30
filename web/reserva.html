@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 @media(max-width:900px){.vri{height:auto;width:150vw;top:0;opacity:.45}.vrp::after{background:linear-gradient(0deg,var(--bg) 10%,rgba(27,31,39,.55) 60%,rgba(27,31,39,.3))}}
 @media(prefers-reduced-motion:reduce){.vtrack,.vglare{animation:none}}
 /* diagrama de flujo con red de puntos */
-.flow{position:relative;overflow:hidden;padding:clamp(60px,8vw,110px) 0;background:radial-gradient(ellipse at 50% 60%,rgba(10,108,214,.14),transparent 65%)}
+.flow{position:relative;overflow:hidden;padding:clamp(60px,8vw,110px) 0 clamp(40px,5vw,70px);background:radial-gradient(ellipse at 50% 60%,rgba(10,108,214,.14),transparent 65%)}
 .flowcv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flow .wrap{position:relative;z-index:1}
 .fhead{text-align:center}.fhead h2{margin:10px 0 0}
@@ -419,7 +419,7 @@ const frame=t=>{requestAnimationFrame(frame);if(!vis||!W)return;const dt=Math.mi
  // destino: el paso activo, o el cursor si está cerca
  const n=nodes[cur];let tx=n.x,ty=n.y;if(mouse.in){tx=n.x+(mouse.x-n.x)*.55;ty=n.y+(mouse.y-n.y)*.55}
  const dx=tx-sp.x,dy=ty-sp.y;sp.vx=(sp.vx+dx*.0045*dt)*.9;sp.vy=(sp.vy+dy*.0045*dt)*.9;sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;
- if(!red&&!mouse.in&&t>hold&&Math.hypot(n.x-sp.x,n.y-sp.y)<6){hold=t+1700;setOn((cur+1)%nodes.length)}
+ if(!red&&!mouse.in&&t>hold&&Math.hypot(n.x-sp.x,n.y-sp.y)<6){hold=t+1700;const nx=(cur+1)%nodes.length;if(!nx){sp.x=nodes[0].x;sp.y=nodes[0].y;sp.vx=sp.vy=0}setOn(nx)}
  cx.clearRect(0,0,W,H);
  // camino del flujo
  cx.lineWidth=2;cx.setLineDash([4,8]);cx.strokeStyle='rgba(56,195,238,.22)';cx.beginPath();nodes.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke();cx.setLineDash([]);
