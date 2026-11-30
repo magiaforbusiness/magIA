@@ -607,6 +607,21 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .solcta{display:inline-flex;margin:0 0 16px;font-size:14px;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,var(--sky),var(--deep));box-shadow:0 12px 30px -12px rgba(56,195,238,.8)}
 @media(max-width:700px){.hwoman{width:92vw}}
 @media(prefers-reduced-motion:reduce){.hwin{animation:none}}
+/* visor 3D con código + controles tipo visor de modelo */
+.hwoman{pointer-events:auto;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none}
+.hwoman:active{cursor:grabbing}
+.hwoman::before{display:none}
+.hstage{position:relative;transform-style:preserve-3d;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(var(--z,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.hglow{position:absolute;inset:8% 6% 0;border-radius:50%;background:radial-gradient(circle,rgba(56,195,238,.5),rgba(10,108,214,.28) 40%,transparent 70%);filter:blur(34px);transform:translateZ(-120px) scale(1.15)}
+.hwin{transform:translateZ(0)!important}
+.hvis{position:absolute;left:0;top:0;width:420px;height:150px;transform-origin:0 0;border-radius:26px 30px 34px 40px;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 40% 45%,rgba(10,40,80,.55),rgba(2,6,14,.2) 75%);-webkit-mask:radial-gradient(ellipse 56% 64% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(ellipse 56% 64% at 50% 50%,#000 64%,transparent 100%)}
+.hvis pre{margin:0;padding:12px 40px;font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#9fe3fa;text-shadow:0 0 10px rgba(56,195,238,.9);white-space:pre-wrap;text-align:left}
+.hvis .k{color:#38c3ee}.hvis .s{color:#e6fbff}.hvis .c{color:#5f8fb5}
+.hcar{display:inline-block;width:9px;height:17px;background:#9fe3fa;vertical-align:-3px;margin-left:2px;box-shadow:0 0 10px #38c3ee;animation:hcb 1s steps(1) infinite}
+@keyframes hcb{50%{opacity:0}}
+.hvis::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+.hhint{display:block;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);margin-top:6px;pointer-events:none}
+@media(hover:none){.hhint{display:none}}
 </style>
 </head>
 <body>
@@ -623,8 +638,8 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="glow" aria-hidden="true"></div>
 <div class="in">
 <h1 class="vh">MagIA · Webs con inteligencia</h1>
-<div class="hwoman" id="hwoman" aria-hidden="true"><div class="hwin"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><canvas class="hblur"></canvas></div></div>
-<p class="sub">Soluciones digitales para negocios: web, IA, CRM, marketing y vídeo.</p>
+<div class="hwoman" id="hwoman" aria-label="Retrato en 3D: arrastra para girar, Ctrl + rueda o pellizco para ampliar, doble clic para centrar" role="img"><div class="hstage" id="hstage"><div class="hglow"></div><div class="hwin"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><canvas class="hblur"></canvas><div class="hvis" id="hvis"><pre><code id="hcode"></code><b class="hcar"></b></pre></div></div></div><span class="hhint">Arrastra para girar · Ctrl + rueda para ampliar</span></div>
+<p class="sub vh">Soluciones digitales para negocios: web, IA, CRM, marketing y vídeo.</p>
 <hr>
 <a class="pill pdis resv" href="proyecto.html">Cuéntanos tu proyecto</a>
 </div>
@@ -1111,8 +1126,7 @@ const host=cv.parentElement;host.addEventListener('pointermove',e=>{const r=cv.g
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(draw)}vis=v;if(reduce)draw()}).observe(cv)})}
 }
 </script>
-<script>{const hw=document.getElementById('hwoman');if(hw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=hw.closest('section');h.addEventListener('pointermove',e=>{hw.style.setProperty('--hx',((e.clientX/innerWidth)-.5)*-24+'px');hw.style.setProperty('--hy',((e.clientY/innerHeight)-.5)*-14+'px')})}
-document.querySelectorAll('[data-href]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;location.href=c.dataset.href}))}</script>
+<script>{document.querySelectorAll('[data-href]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;location.href=c.dataset.href}))}</script>
 <script>{/* Cursor Trail Reveal: la mujer empieza borrosa y el rastro del cursor la revela nítida */
 const TRAIL=70,BLUR=24,HEAL=.03;
 const box=document.getElementById('hwoman');if(box){const win=box.querySelector('.hwin'),img=win.querySelector('img'),cv=win.querySelector('.hblur'),cx=cv.getContext('2d'),mk=document.createElement('canvas'),mx=mk.getContext('2d'),red=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=box.closest('section');
@@ -1131,6 +1145,38 @@ if(red){cv.remove()}else{fit();addEventListener('resize',fit);if(window.ResizeOb
   cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.filter=`blur(${BLUR}px) brightness(.7) saturate(.75)`;cx.drawImage(img,-BLUR,-BLUR,W+BLUR*2,H+BLUR*2);cx.filter='none';
   cx.globalCompositeOperation='destination-out';cx.drawImage(mk,0,0,W,H);cx.globalCompositeOperation='source-over'};
  requestAnimationFrame(loop)}}}
+</script>
+<script>{/* Visor: homografía + código escribiéndose; retrato con controles de órbita (girar, desplazar, ampliar) */
+const win=document.querySelector('#hwoman .hwin'),vis=document.getElementById('hvis'),code=document.getElementById('hcode');
+if(win&&vis){const Q=[[.172,.147],[.590,.128],[.592,.306],[.182,.346]],BW=420,BH=150;
+ const solve=(A,b)=>{const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=Array(n);for(let i=n-1;i>=0;i--){let t=b[i];for(let c=i+1;c<n;c++)t-=A[i][c]*x[c];x[i]=t/A[i][i]}return x};
+ const fit=()=>{const W=win.clientWidth,H=win.clientHeight;if(!W)return;const src=[[0,0],[BW,0],[BW,BH],[0,BH]],dst=Q.map(([x,y])=>[x*W,y*H]),A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);vis.style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`};
+ fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(win);
+ // código escribiéndose
+ const L=[['c','// magia.run()'],['k','const '],['s','soluciones'],['t',' = [\n  '],['s','"web"'],['t',', '],['s','"IA"'],['t',', '],['s','"CRM"'],['t',',\n  '],['s','"marketing"'],['t',', '],['s','"vídeo"'],['t','\n];\n'],['k','return '],['s','"Soluciones digitales"'],['t',';']];
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches,esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const render=n=>{let out='',left=n;for(const[c,t]of L){if(left<=0)break;const part=t.slice(0,left);left-=t.length;out+=c==='t'?esc(part):`<span class="${c}">${esc(part)}</span>`;if(c==='c'&&part.length===t.length)out+='\n'}code.innerHTML=out};
+ const total=L.reduce((a,[,t])=>a+t.length,0);
+ if(red)render(total);else{let n=0,hold=0;setInterval(()=>{if(hold>0){hold--;return}n++;if(n>total){n=0;hold=0}render(n);if(n===total)hold=60},45)}
+ // controles de órbita
+ const box=document.getElementById('hwoman'),st=document.getElementById('hstage');
+ const LIM={ry:35,rx:20,zmin:.8,zmax:1.8,pan:90};let cam={ry:0,rx:0,z:1,px:0,py:0},vel={ry:0,rx:0},drag=null,lastT=performance.now(),idleSince=performance.now();
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const apply=()=>{st.style.setProperty('--ry',cam.ry.toFixed(2)+'deg');st.style.setProperty('--rx',cam.rx.toFixed(2)+'deg');st.style.setProperty('--z',cam.z.toFixed(3));st.style.setProperty('--px',cam.px.toFixed(1)+'px');st.style.setProperty('--py',cam.py.toFixed(1)+'px')};
+ const pts=new Map();let pinch0=0,z0=1;
+ box.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);box.setPointerCapture(e.pointerId);if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=cam.z;drag=null}else drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2,t:performance.now()};idleSince=performance.now()});
+ box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2&&pinch0){const[a,b]=[...pts.values()];cam.z=clamp(z0*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch0,LIM.zmin,LIM.zmax);apply();return}
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.pan){cam.px=clamp(cam.px+dx,-LIM.pan,LIM.pan);cam.py=clamp(cam.py+dy,-LIM.pan,LIM.pan)}else{vel.ry=dx*.35;vel.rx=-dy*.25;cam.ry=clamp(cam.ry+vel.ry,-LIM.ry,LIM.ry);cam.rx=clamp(cam.rx+vel.rx,-LIM.rx,LIM.rx)}apply();idleSince=performance.now()});
+ const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0;if(!pts.size)drag=null};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+ box.addEventListener('contextmenu',e=>e.preventDefault());
+ box.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();cam.z=clamp(cam.z*Math.exp(-e.deltaY*.002),LIM.zmin,LIM.zmax);apply();idleSince=performance.now()},{passive:false});
+ box.addEventListener('dblclick',()=>{cam={ry:0,rx:0,z:1,px:0,py:0};vel={ry:0,rx:0};apply()});
+ const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(3,(t-lastT)/16.67);lastT=t;if(drag||pinch0)return;
+  if(Math.abs(vel.ry)+Math.abs(vel.rx)>.01){cam.ry=clamp(cam.ry+vel.ry*dt,-LIM.ry,LIM.ry);cam.rx=clamp(cam.rx+vel.rx*dt,-LIM.rx,LIM.rx);vel.ry*=Math.pow(.9,dt);vel.rx*=Math.pow(.9,dt)}
+  else if(!red&&t-idleSince>2500){const k=t/1000;cam.ry+=(Math.sin(k*.35)*14-cam.ry)*.02*dt;cam.rx+=(Math.sin(k*.27)*5-cam.rx)*.02*dt}
+  apply()};requestAnimationFrame(loop)}}
 </script>
 </body>
 </html>
