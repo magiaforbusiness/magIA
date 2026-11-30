@@ -85,6 +85,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 .fsec{padding-top:clamp(50px,6vw,80px)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
 @media(max-width:900px){.fgrid{grid-template-columns:1fr}.reveal img,.reveal canvas{object-position:78% 40%!important}.reveal::after{background:linear-gradient(0deg,rgba(27,31,39,.95) 20%,rgba(27,31,39,.55) 60%,rgba(27,31,39,.2))!important}}
+.lap3d{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.lap3d canvas{width:100%!important;height:100%!important;display:block}
+.reveal.off img,.reveal.off canvas{display:none}
+.hero.has3d{background:radial-gradient(ellipse at 75% 45%,rgba(10,108,214,.25),transparent 55%),var(--bg)}
+@media(max-width:900px){.lap3d{width:100%;opacity:.55;-webkit-mask:none;mask:none}}
 </style>
 </head>
 <body>
@@ -92,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <nav class="top" aria-label="Secciones"><a href="#proceso">Cómo funciona</a><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
 <a class="cta" href="#reservar">Reservar por 777 €</a></div></header>
 <main>
-<section class="hero" id="top"><div class="reveal" id="reveal" aria-hidden="true"><img src="img/robot-portatil.jpg" alt=""><canvas></canvas></div><span class="rhint" id="rhint">Mueve el cursor para descubrir</span><div class="wrap hgrid">
+<section class="hero" id="top"><div class="reveal" id="reveal" aria-hidden="true"><img src="img/robot-portatil.jpg" alt=""><canvas></canvas></div><div class="lap3d" id="lap3d" aria-hidden="true"></div><span class="rhint" id="rhint">Mueve el cursor para descubrir</span><div class="wrap hgrid">
 <div><p class="eyb">Web a medida · Precio cerrado</p>
 <h1>Tu web a medida, por <em>777 €.</em></h1>
 <p class="lead">Diseño, textos, desarrollo y hosting. Publicada en tu dominio en <b>7 días</b>. Sin plantillas, sin sorpresas y sin cuotas mensuales.</p>
@@ -208,6 +213,60 @@ const loop=t=>{if(W){mx.globalCompositeOperation='destination-out';mx.fillStyle=
  const R=Math.max(90,Math.min(W,H)*.14);while(pts.length){const p=pts.shift();hole(p[0],p[1],R)}
  if(blur.complete){cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.drawImage(blur,...cover());cx.globalCompositeOperation='destination-out';cx.drawImage(mk,0,0,W,H)}}
  requestAnimationFrame(loop)};requestAnimationFrame(loop)}}}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{/* Hombre con cabeza de portátil (3D, interactivo) */
+const reduce3=matchMedia('(prefers-reduced-motion: reduce)').matches,host=document.getElementById('lap3d');
+try{if(!window.THREE||!host)throw 0;const T=THREE;
+const rn=new T.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.05;host.appendChild(rn.domElement);
+const sc=new T.Scene(),cm=new T.PerspectiveCamera(28,1,.1,50);cm.position.set(0,.95,11.5);cm.lookAt(0,.75,0);
+sc.add(new T.HemisphereLight(0x6fb8ff,0x000000,.06));
+const rimL=new T.SpotLight(0x38c3ee,22,16,.6,.5);rimL.position.set(-3.2,3,-2.6);rimL.target.position.set(0,1,0);sc.add(rimL,rimL.target);
+const rimR=new T.SpotLight(0x0a6cd6,28,16,.6,.5);rimR.position.set(3.2,2.6,-2.6);rimR.target.position.set(0,1,0);sc.add(rimR,rimR.target);
+const fill=new T.DirectionalLight(0x9fd8ff,.12);fill.position.set(1,2,5);sc.add(fill);
+const fig=new T.Group();sc.add(fig);
+const cloth=new T.MeshStandardMaterial({color:0x0b0f17,roughness:.85,metalness:.05});
+const shirtM=new T.MeshStandardMaterial({color:0x07090d,roughness:.9});
+// torso
+const prof=[[0,-1.6],[.98,-1.6],[1.02,-.9],[1.06,-.2],[1.12,.35],[1.06,.62],[.78,.82],[.34,.92],[0,.95]].map(p=>new T.Vector2(p[0],p[1]));
+const torso=new T.Mesh(new T.LatheGeometry(prof,72),cloth);torso.scale.set(1,1,.58);fig.add(torso);
+[-1,1].forEach(s=>{const sh=new T.Mesh(new T.SphereGeometry(.42,40,30),cloth);sh.position.set(1.0*s,.42,0);sh.scale.set(1,.72,.75);fig.add(sh);
+ const arm=new T.Mesh(new T.CylinderGeometry(.36,.32,2.2,40),cloth);arm.position.set(1.18*s,-.65,0);arm.rotation.z=.06*s;fig.add(arm);
+ const col=new T.Shape();col.moveTo(0,0);col.lineTo(.22*s,.08);col.lineTo(.3*s,-.3);col.lineTo(.06*s,-.42);col.lineTo(0,0);
+ const c=new T.Mesh(new T.ExtrudeGeometry(col,{depth:.05,bevelEnabled:true,bevelSize:.015,bevelThickness:.015}),cloth);c.position.set(.05*s,.86,.42);c.rotation.x=-.35;fig.add(c)});
+const vs=new T.Shape();vs.moveTo(-.3,.9);vs.lineTo(.3,.9);vs.lineTo(0,-.2);vs.lineTo(-.3,.9);const v=new T.Mesh(new T.ShapeGeometry(vs),shirtM);v.position.set(0,0,.5);v.rotation.x=-.2;fig.add(v);
+const neck=new T.Mesh(new T.CylinderGeometry(.24,.28,.4,32),new T.MeshStandardMaterial({color:0x0d1016,roughness:.7}));neck.position.y=1.06;fig.add(neck);
+// laptop head
+const head=new T.Group();head.position.set(0,1.28,0);fig.add(head);
+const alu=new T.MeshPhysicalMaterial({color:0xc4ccd6,metalness:1,roughness:.32,clearcoat:.7});
+const base=new T.Mesh(new T.BoxGeometry(1.9,.09,1.25),alu);base.position.set(0,0,.12);head.add(base);
+const kb=new T.Mesh(new T.PlaneGeometry(1.62,.62),new T.MeshStandardMaterial({color:0x0a0d12,roughness:.6}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.047,.02);head.add(kb);
+const lidG=new T.Group();lidG.position.set(0,.04,-.48);lidG.rotation.x=-.12;head.add(lidG);
+const lid=new T.Mesh(new T.BoxGeometry(1.9,1.26,.06),alu);lid.position.y=.63;lidG.add(lid);
+const bez=new T.Mesh(new T.PlaneGeometry(1.82,1.18),new T.MeshBasicMaterial({color:0x020306}));bez.position.set(0,.63,.031);lidG.add(bez);
+const cv=document.createElement('canvas');cv.width=768;cv.height=480;const x=cv.getContext('2d');const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;
+const scr=new T.Mesh(new T.PlaneGeometry(1.72,1.08),new T.MeshBasicMaterial({map:tex}));scr.position.set(0,.64,.032);lidG.add(scr);
+const glow=new T.PointLight(0x38c3ee,2.2,3.2);glow.position.set(0,1.2,1.2);head.add(glow);
+let lookX=0,lookY=0,blink=0,nextBlink=2;
+const drawFace=t=>{const g=x.createRadialGradient(384,240,20,384,240,460);g.addColorStop(0,'#0b1a30');g.addColorStop(1,'#020509');x.fillStyle=g;x.fillRect(0,0,768,480);
+ x.globalAlpha=.06;x.fillStyle='#38c3ee';for(let i=0;i<480;i+=5)x.fillRect(0,i,768,1);x.globalAlpha=1;
+ const ox=lookX*40,oy=-lookY*26,sy=1-blink*.9;
+ [[262,'#38c3ee'],[506,'#9fe3fa']].forEach(([cx,col],k)=>{x.save();x.translate(cx+ox,230+oy);x.scale(1,sy);x.shadowColor=k?'#38c3ee':'#0a6cd6';x.shadowBlur=50;x.strokeStyle=col;x.lineWidth=26;x.beginPath();x.ellipse(0,0,58,66,0,0,7);x.stroke();x.shadowBlur=20;x.strokeStyle='#ffffff';x.globalAlpha=.6;x.lineWidth=6;x.beginPath();x.ellipse(0,0,58,66,0,0,7);x.stroke();x.restore()});
+ x.globalAlpha=.85;x.fillStyle='#5fd3f5';x.font='700 26px Inter,Arial';x.textAlign='center';x.fillText('MagIA',384,440);x.globalAlpha=1;tex.needsUpdate=true};
+// background glow discs
+const disc=(col,xp,s)=>{const c2=document.createElement('canvas');c2.width=c2.height=256;const y=c2.getContext('2d');const gg=y.createRadialGradient(128,128,0,128,128,128);gg.addColorStop(0,col);gg.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=gg;y.fillRect(0,0,256,256);const tx=new T.CanvasTexture(c2);const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.position.set(xp,1.4,-3);sc.add(m);return m};
+const d1=disc('rgba(56,195,238,.55)',-1.6,6),d2=disc('rgba(10,108,214,.65)',1.7,6.5);
+const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w)return;rn.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};new ResizeObserver(fit).observe(host);fit();
+let px=0,py=0;addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.6)));py=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.3))/(r.height*.6)))},{passive:true});
+let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
+const ck=new T.Clock();const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const t=ck.getElapsedTime();
+ head.rotation.y+=(px*.55-head.rotation.y)*.08;head.rotation.x+=(py*.22-head.rotation.x)*.08;head.rotation.z=reduce3?0:Math.sin(t*.8)*.03;
+ fig.rotation.y=head.rotation.y*.25;fig.position.y=reduce3?0:Math.sin(t*1.4)*.025;lookX+=(px-lookX)*.1;lookY+=(py-lookY)*.1;
+ if(!reduce3){if(t>nextBlink){blink=Math.min(1,blink+.25);if(blink>=1){nextBlink=t+2.5+Math.random()*3}}else blink=Math.max(0,blink-.2)}
+ d1.material.opacity=.8+Math.sin(t*1.3)*.2;d2.material.opacity=.8+Math.cos(t*1.1)*.2;glow.intensity=2+Math.sin(t*6)*.15;
+ drawFace(t);rn.render(sc,cm)};loop();
+host.classList.add('on');const rvv=document.getElementById('reveal');if(rvv)rvv.classList.add('off');const rh=document.getElementById('rhint');if(rh)rh.remove();
+}catch(e){if(host)host.remove()}}
 </script>
 </body>
 </html>
