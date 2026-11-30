@@ -331,6 +331,43 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 .fl{position:relative;cursor:crosshair}
 .fl.flon,.fl.flon *{color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;animation:none!important;text-shadow:none!important}
 .flc{position:absolute;pointer-events:none;display:block}
+/* qué incluye: lista vertical */
+.isec{padding-bottom:clamp(40px,6vw,80px)}
+.igrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.ihead{position:sticky;top:110px}.ihead h2{font-size:clamp(56px,7.4vw,124px);line-height:.9;letter-spacing:-.05em;margin:12px 0 0}
+.ilist{list-style:none;margin:0;padding:0;counter-reset:i}
+.ilist li{counter-increment:i;display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:22px 0;border-top:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
+.ilist li:last-child{border-bottom:1px solid var(--line)}
+.ilist li::before{content:counter(i,decimal-leading-zero);grid-row:1/3;font-size:14px;font-weight:700;color:var(--sky);padding-top:6px}
+.ilist b{font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}.ilist span{color:var(--g3);font-size:15px;margin-top:4px}
+.ilist li:hover{padding-left:10px;background:linear-gradient(90deg,rgba(56,195,238,.08),transparent)}
+@media(max-width:900px){.igrid{grid-template-columns:1fr}.ihead{position:static}}
+/* final: empieza hoy */
+.fin{position:relative;overflow:hidden;padding:clamp(30px,4vw,50px) 0 30px;background:radial-gradient(ellipse at 22% 62%,rgba(10,108,214,.28),transparent 50%),radial-gradient(ellipse at 30% 70%,rgba(56,195,238,.14),transparent 40%),var(--bg)}
+.marq{overflow:hidden;white-space:nowrap;margin-bottom:clamp(20px,3vw,40px)}
+.mtrack{display:inline-block;animation:marq 26s linear infinite}
+.mtrack span{font-size:clamp(60px,9vw,150px);font-weight:500;letter-spacing:-.04em;background:linear-gradient(90deg,#9fe3fa,#38c3ee,#0a6cd6,#38c3ee,#9fe3fa);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 8s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.fgrid2{display:grid;grid-template-columns:.85fr 1.15fr;grid-template-rows:auto 1fr;column-gap:clamp(20px,4vw,60px);align-items:start}
+.fhd h2{font-size:clamp(48px,5.4vw,84px);letter-spacing:-.05em;margin:0 0 10px}.fhd p{color:var(--g3);max-width:380px;margin:0}
+.fwoman{grid-row:2;position:relative;align-self:end;margin-top:20px}
+.fwoman::before{content:"";position:absolute;inset:10% 5% 0;border-radius:50%;background:radial-gradient(circle,rgba(56,195,238,.45),rgba(10,108,214,.25) 40%,transparent 70%);filter:blur(30px)}
+.fwoman img{position:relative;width:100%;display:block;-webkit-mask:linear-gradient(#000 70%,transparent 98%);mask:linear-gradient(#000 70%,transparent 98%);transform:translate(var(--fx,0),var(--fy,0));transition:transform .4s var(--ease);animation:pfl 7s ease-in-out infinite}
+.order.dark{grid-row:1/3;grid-column:2;position:relative;background:linear-gradient(180deg,#151b26,#10151e);color:var(--g1);border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 60px -20px rgba(56,195,238,.35)}
+.order.dark::before{content:"";position:absolute;left:20px;right:20px;top:-1px;height:2px;background:linear-gradient(90deg,var(--sky),var(--deep))}
+.order.dark label{color:var(--g2)}.order.dark label small{color:var(--g3)}
+.order.dark input:not([type=checkbox]),.order.dark select{background:#0c1118;border-color:rgba(255,255,255,.12);color:#fff}
+.order.dark input:focus,.order.dark select:focus{border-color:var(--sky);background:#0c1118}
+.order.dark .chk{color:var(--g3)}.order.dark .fine{color:var(--g3)}.order.dark .qnote{background:rgba(56,195,238,.1);color:#9fe3fa}
+.ohead{display:flex;justify-content:space-between;gap:20px}.ohead small{display:block;font-size:11px;color:var(--g3)}.ohead b{display:block;font-size:17px;margin:2px 0 4px}.ohead span{font-size:13px;color:var(--g3);line-height:1.5;display:block;max-width:420px}
+.oprice{font-size:clamp(34px,3.4vw,48px);font-weight:800;letter-spacing:-.04em;text-align:right;white-space:nowrap}.oprice small{display:block;font-size:12px;font-weight:500;color:var(--g3);letter-spacing:0}
+.osteps{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--g3);padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}.osteps b{color:#fff}.osteps i{flex:0 0 22px;height:1px;background:rgba(255,255,255,.2)}
+.osub{margin:4px 0 0;font-size:16px}
+.buy.pay.light{background:#fff;color:#0d1117}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(30px,4vw,50px);padding-top:24px;border-top:1px solid var(--line)}
+.trust b{display:block;font-size:14px;margin-bottom:4px}.trust span{font-size:13px;color:var(--g3)}.trust a{color:var(--sky)}
+@media(max-width:900px){.fgrid2{grid-template-columns:1fr}.order.dark{grid-row:auto;grid-column:auto;margin-top:20px}.fwoman{grid-row:auto;max-width:420px;margin:10px auto 0}.trust{grid-template-columns:1fr}.ohead{flex-direction:column}.oprice{text-align:left}}
+@media(prefers-reduced-motion:reduce){.mtrack,.mtrack span,.fwoman img{animation:none}}
 </style>
 </head>
 <body>
@@ -384,52 +421,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="pv" data-i="4"><div class="pub"><div class="lbar"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>tunegocio.com</b></span></div><div class="lscr"><video src="vid/web-pizza.mp4" poster="img/web-pizza.jpg" muted loop playsinline autoplay preload="metadata"></video></div></div><div class="pchk"><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Revisión final</p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Publicada en tu dominio</p><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Código y accesos</p></div><span class="pbadge">¡Publicada!</span></div></div>
 </div></div></section>
 
-<section id="incluye"><div class="wrap">
-<div class="rv"><p class="eyb">Qué incluye</p><h2 class="fl">Todo lo necesario para <em>vender.</em></h2></div>
-<div class="inc">
-<div class="rv"><em>🧭</em><b>Estructura que vende</b><span>Pensada para convertir visitas en contactos.</span></div>
-<div class="rv"><em>✍️</em><b>Textos para tu negocio</b><span>Escritos por nosotros, con tu forma de hablar.</span></div>
-<div class="rv"><em>🎨</em><b>Diseño a medida</b><span>Único, moderno y con tu marca.</span></div>
-<div class="rv"><em>📱</em><b>Primero el móvil</b><span>Perfecta en el teléfono, que es donde te buscan.</span></div>
-<div class="rv"><em>⚡</em><b>Carga rápida</b><span>Sin complementos innecesarios que la frenen.</span></div>
-<div class="rv"><em>📩</em><b>Formularios y estadísticas</b><span>Los mensajes te llegan al correo y ves tus visitas desde el día 1.</span></div>
-<div class="rv"><em>🔑</em><b>Es tuya</b><span>Código y accesos para ti. Sin licencias ni permanencia.</span></div>
-<div class="rv"><em>☁️</em><b>Hosting incluido</b><span>Alojamiento rápido y seguro sin coste mensual.</span></div>
-<div class="rv"><em>🛡️</em><b>Garantía de 30 días</b><span>Ajustes y soporte durante el primer mes tras publicarla.</span></div>
-</div></div></section>
-
-<section id="extras" class="xsec"><div class="wrap">
-<div class="xhead rv"><div><p class="eyb">Complementos</p><h2>Extras que <em>escalan.</em></h2></div><p class="lead">Tu web base, más lo que tu negocio necesite. Combina los complementos que quieras, siempre con precio cerrado.</p></div>
-<div class="xbase rv">
-<article class="xb1"><small>El proyecto</small><div class="xp">777 €</div><b>Web completa</b><span>Diseño + desarrollo + backend</span><ol><li>Diseño web responsive</li><li>Desarrollo a medida, en código</li><li>Backend incluido</li><li>SEO técnico inicial</li></ol></article>
-<article class="xb2"><small>El crecimiento</small><div class="xp">77 €<em>/mes</em></div><b>SEO + GEO</b><span>Google + buscadores de IA</span><ol><li>Posicionamiento en Google</li><li>Optimización para ChatGPT, Gemini y otras IA</li><li>Opcional, sin permanencia</li></ol><div class="gsearch" aria-hidden="true"><i></i><span>Busca tu próxima web…</span><b>Buscar</b></div></article>
-</div>
-<div class="xgrid">
-<article class="xc rv"><small>Complemento 01</small><h3>Catálogo de productos y panel</h3><p>Añade y gestiona tu catálogo completo desde un panel propio.</p><ul><li>Gestión de catálogo</li><li>Panel de control dedicado</li><li>Crear · editar · borrar</li></ul><div class="xv xv1" aria-hidden="true"><span></span><span></span><span></span><span></span></div><b class="xpr">+777 €</b></article>
-<article class="xc rv"><small>Complemento 02</small><h3>Panel de control completo y editor web</h3><p>Métricas, datos y un editor para cambiar tu web tú mismo.</p><ul><li>Métricas y datos</li><li>Editor de contenido</li><li>Edición web en vivo</li></ul><div class="xv xv2" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i></div><b class="xpr">+1.177 €</b></article>
-<article class="xc rv"><small>Complemento 03</small><h3>Tienda online y e-commerce</h3><p>Vende online con carrito, checkout y pagos seguros integrados.</p><ul><li>Carrito de compra</li><li>Checkout seguro</li><li>Lista para cobrar</li></ul><div class="xv xv3" aria-hidden="true"><span>🛒</span><em>3</em></div><b class="xpr">+397 €</b></article>
-<article class="xc rv"><small>Complemento 04</small><h3>Reservas y citas</h3><p>Tus clientes reservan, eligen hora y pagan sus citas online.</p><ul><li>Reservas online</li><li>Sincronización con tu calendario</li><li>Recordatorios automáticos</li></ul><div class="xv xv4" aria-hidden="true"><span>L</span><span>M</span><span class="on">X</span><span>J</span><span>V</span></div><b class="xpr">+397 €</b></article>
-<article class="xc rv"><small>Complemento 05</small><h3>Web multiidioma</h3><p>Llega a más mercados con tu web traducida y adaptada.</p><ul><li>ES · EN · y más</li><li>Cambio de idioma automático</li><li>SEO por idioma</li></ul><div class="xv xv5" aria-hidden="true"><span class="on">ES</span><span>EN</span><span>FR</span></div><b class="xpr">+247 €</b></article>
-<article class="xc rv"><small>Complemento 06</small><h3>Blog y centro de contenido</h3><p>Publica artículos y haz crecer tus visitas desde Google.</p><ul><li>Editor de artículos</li><li>Categorías y etiquetas</li><li>RSS listo</li></ul><div class="xv xv6" aria-hidden="true"><i></i><i></i><i></i></div><b class="xpr">+317 €</b></article>
-</div>
-<p class="xnote rv">Combina los complementos que quieras con tu web base. Todos los precios son sin IVA.</p>
-</div></section>
-
-<section id="precio"><div class="wrap"><div class="price rv">
-<div><p class="eyb">Precio</p><div class="big">777 €<br><small>pago único · IVA no incluido</small></div>
-<ul><li>Web informativa de 5 secciones (6 si caben)</li><li>Diseño responsive y desarrollo en código, a medida</li><li>Backend, formulario conectado a tu correo y SEO técnico inicial</li><li>Un idioma: español o inglés</li><li>Hosting incluido, sin cuotas</li><li>Reunión de definición, 3 rondas de revisión y 30 días de garantía</li></ul>
-<p class="no"><b>Regla sencilla:</b> si tu web informa e impacta, son 777 €. Si además vende, reserva, cobra, se edita o habla varios idiomas, se suma el <a href="#extras">complemento</a> que toque. Siempre con precio cerrado antes de empezar.</p></div>
-<div><form class="order" id="f2" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
-<label>Correo electrónico *<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-<div class="two"><label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
-<label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo</option><option data-q>Web en varios idiomas</option><option data-q>CRM o app a medida</option><option data-q>Automatizaciones</option><option data-q>Marketing y redes sociales</option><option data-q>Edición de vídeos</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
-<label class="chk"><input type="checkbox" name="privacidad" required> Acepto que MagIA use mis datos para gestionar mi reserva y contactarme.</label>
-<button type="submit" class="buy"><span>Reservar mi web por 777 €</span></button>
-<p class="fine">Pago seguro · Garantía de 30 días · Te contactamos en menos de 24 h laborables</p>
-<p class="err" role="alert" hidden></p>
-</form></div>
-</div></div></section>
+<section id="incluye" class="isec"><div class="wrap igrid"><div class="ihead rv"><p class="eyb">Qué incluye</p><h2 class="fl" data-colors="#38c3ee,#0a6cd6,#9fe3fa,#1e8fe8">Webs para vender</h2></div><ol class="ilist"><li class="rv"><b>Estructura que vende</b><span>Pensada para convertir visitas en contactos.</span></li><li class="rv"><b>Textos para tu negocio</b><span>Escritos por nosotros, con tu forma de hablar.</span></li><li class="rv"><b>Diseño a medida</b><span>Único, moderno y con tu marca. Sin plantillas.</span></li><li class="rv"><b>Primero el móvil</b><span>Perfecta en el teléfono, que es donde te buscan.</span></li><li class="rv"><b>Carga rápida</b><span>Ligera y optimizada para Google desde el primer día.</span></li><li class="rv"><b>Formularios y estadísticas</b><span>Los mensajes te llegan al correo y ves tus visitas desde el día 1.</span></li><li class="rv"><b>Es tuya</b><span>Código y accesos para ti. Sin licencias ni permanencia.</span></li><li class="rv"><b>Hosting incluido</b><span>Alojamiento rápido y seguro sin coste mensual.</span></li><li class="rv"><b>Garantía de 30 días</b><span>Ajustes y soporte durante el primer mes tras publicarla.</span></li></ol></div></section>
 
 <section id="preguntas" style="background:var(--bg2)"><div class="wrap">
 <div class="rv"><p class="eyb">Preguntas</p><h2>Lo que nos preguntan <em>antes de reservar.</em></h2></div>
@@ -441,17 +433,37 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <details><summary>¿Hay cuotas mensuales?</summary><p>No. El hosting está incluido. Solo tendrías que pagar tu dominio (por ejemplo, tunegocio.com) si aún no lo tienes.</p></details>
 <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta, de forma segura. Recibirás el justificante por correo electrónico.</p></details>
 <details><summary>¿Qué pasa después de pagar?</summary><p>Te contactamos en menos de 24 horas laborables para agendar la llamada de inicio, y en 7 días tu web está publicada.</p></details>
-<details><summary>Quiero vender o que mis clientes reserven desde la web</summary><p>Perfecto, se suma como complemento: tienda online +397 €, reservas y citas +397 € o catálogo con panel +777 €. La web base sigue siendo la misma.</p></details>
-<details><summary>¿Puedo cambiar yo los textos o ver métricas?</summary><p>Sí, con el panel de control completo y editor web: +1.177 €.</p></details>
-<details><summary>¿Me la hacéis en varios idiomas?</summary><p>De base va en un idioma (español o inglés). Para hacerla multiidioma se suma el complemento: +247 €.</p></details>
+<details><summary>Quiero vender o que mis clientes reserven desde la web</summary><p>Perfecto. Elige esa opción en el formulario y te enviamos por correo un precio cerrado antes de empezar.</p></details>
+<details><summary>¿Puedo cambiar yo los textos o ver métricas?</summary><p>Sí. Te preparamos un panel para editar tu web y ver métricas; te enviamos un precio cerrado antes de empezar.</p></details>
+<details><summary>¿Me la hacéis en varios idiomas?</summary><p>De base va en un idioma (español o inglés). Si la quieres en varios, elige esa opción en el formulario y te enviamos un precio cerrado.</p></details>
 <details><summary>¿Está hecha en WordPress?</summary><p>No. La programamos en código, a medida, y por eso no hay límites creativos: animaciones, scroll que cuenta una historia y todo lo que imaginemos.</p></details>
-<details><summary>¿Cómo hago para que me encuentren en Google?</summary><p>Tu web sale con SEO técnico inicial. Para crecer está el plan SEO + GEO (Google y buscadores de IA) por 77 €/mes, sin permanencia.</p></details>
+<details><summary>¿Cómo hago para que me encuentren en Google?</summary><p>Tu web sale con SEO técnico inicial. Si quieres crecer más, te proponemos un plan de posicionamiento en Google y en buscadores de IA.</p></details>
 <details><summary>Tengo otra duda</summary><p>Escríbenos a <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a> o por <a href="https://wa.me/34614234064" target="_blank" rel="noopener">WhatsApp</a> y te respondemos enseguida.</p></details>
 </div></div></section>
 
-<section><div class="wrap" style="text-align:center"><div class="rv"><p class="eyb">Empieza hoy</p><h2>En 7 días, tu web <em>trabajando para ti.</em></h2><p class="lead" style="margin:0 auto 28px">Reserva ahora y te llamamos en menos de 24 horas laborables.</p><a class="cta" href="#reservar" style="min-height:56px;padding:0 30px;font-size:17px">Reservar mi web por 777 €</a></div></div></section>
+<section id="precio" class="fin">
+<div class="marq" aria-hidden="true"><div class="mtrack"><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span></div></div>
+<div class="wrap fgrid2">
+<div class="fhd rv"><h2>Empieza hoy.</h2><p>Tu correo y, después, el pago. Tras pagar, te contactamos en menos de 24 horas laborables.</p></div>
+<div class="fwoman" id="fwoman" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" loading="lazy"></div>
+<form class="order dark" id="f2" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
+<div class="ohead"><div><small>Tu pedido</small><b>Web a medida, precio cerrado</b><span>Web informativa: diseño, textos, desarrollo y hosting. Hasta 5 secciones, publicada en 7 días.</span></div><div class="oprice">777 €<small>pago único</small></div></div>
+<div class="osteps"><b>Tus datos</b><i></i><span>Pago</span><i></i><span>Te contactamos en 24 h</span></div>
+<h3 class="osub">Tus datos</h3>
+<label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+<div class="two"><label><span>Nombre <small>(opcional)</small></span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
+<label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo</option><option data-q>Web en varios idiomas</option><option data-q>CRM o app a medida</option><option data-q>Automatizaciones</option><option data-q>Marketing y redes sociales</option><option data-q>Edición de vídeos</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
+<label class="chk"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que MagIA use mis datos para gestionar mi pedido.</label>
+<button type="submit" class="buy pay light"><span>Reservar y pagar 777 €</span><i aria-hidden="true">→</i></button>
+<p class="fine">Aún no se cobra nada: primero tus datos y después el pago seguro.</p>
+<p class="err" role="alert" hidden></p>
+</form>
+</div>
+<div class="wrap trust"><div><b>Pago seguro</b><span>Pagas con tarjeta en una pasarela cifrada. No guardamos los datos de tu tarjeta.</span></div><div><b>Justificante al momento</b><span>Te llega por correo en cuanto pagas.</span></div><div><b>¿Dudas antes de pagar?</b><span>Escríbenos a <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a> o por <a href="https://wa.me/34614234064" target="_blank" rel="noopener">WhatsApp</a>.</span></div></div>
+</section>
 </main>
-<footer><div class="wrap"><span>© 2026 MagIA · <a href="index.html">Volver a la web</a></span><span><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@magiaforbusiness" target="_blank" rel="noopener">TikTok</a> · <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 MagIA · <a href="index.html">Volver a la web</a></span><span><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a></span></div></footer>
 <script>
 /* PAGO: pega aquí tu enlace de pago de Stripe (Payment Link). Mientras esté vacío, la reserva se envía por WhatsApp. */
 const PAY_URL='';
@@ -616,7 +628,7 @@ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const C=CFG.colors.map(hex);
 function rgba(c,a,shift){const k=Math.sin(shift)*CFG.hue;return`rgba(${Math.min(255,c[0]+k)|0},${Math.min(255,c[1]+k*.5)|0},${Math.min(255,c[2])|0},${a})`}
-function setup(el){const cv=document.createElement('canvas');cv.className='flc';cv.setAttribute('aria-hidden','true');el.appendChild(cv);const cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
+function setup(el){const C=(el.dataset.colors?el.dataset.colors.split(','):CFG.colors).map(hex);const cv=document.createElement('canvas');cv.className='flc';cv.setAttribute('aria-hidden','true');el.appendChild(cv);const cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
  let W=0,H=0,d=1,words=[],P={x:.5,y:.5,tx:.5,ty:.5,in:false},trail=[],bursts=[],raf=0,born=0,t0=performance.now(),last=0;
  const layout=()=>{d=Math.min(devicePixelRatio||1,CFG.dpr);const r=el.getBoundingClientRect(),pad=CFG.pad;W=r.width+pad*2;H=r.height+pad*2;cv.style.left=-pad+'px';cv.style.top=-pad+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;off.width=Math.max(8,W/6|0);off.height=Math.max(8,H/6|0);
   words=[];const ox0=r.left-pad,oy0=r.top-pad,tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){const cs=getComputedStyle(n.parentElement),font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,ls=parseFloat(cs.letterSpacing)||0,txt=n.textContent,re=/\S+/g;let m;
@@ -655,5 +667,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const it=list.find(i=>i.el=
 const ps=document.getElementById('proceso');if(ps)new MutationObserver(()=>list.forEach(i=>i.api&&i.el.closest('.ptx.on')&&i.api.kick())).observe(ps,{subtree:true,attributes:true,attributeFilter:['class']});
 }
 </script>
+<script>{const fw=document.getElementById('fwoman');if(fw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const sec=fw.closest('section');sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();fw.style.setProperty('--fx',((e.clientX-r.left)/r.width-.5)*-18+'px');fw.style.setProperty('--fy',((e.clientY-r.top)/r.height-.5)*-12+'px')});sec.addEventListener('pointerleave',()=>{fw.style.setProperty('--fx','0px');fw.style.setProperty('--fy','0px')})}}</script>
 </body>
 </html>
