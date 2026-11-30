@@ -31,7 +31,7 @@ main{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 80px;backg
 .side h1 em{font-style:normal;background:linear-gradient(100deg,#38c3ee,#9fe3fa 45%,#0a6cd6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
 @keyframes hue{to{background-position:200% 0}}
 .side p{color:var(--g1);font-size:18px;max-width:420px;margin:0 0 26px}
-.side img{width:min(420px,100%);display:block;-webkit-mask:linear-gradient(#000 70%,transparent 98%);mask:linear-gradient(#000 70%,transparent 98%);filter:drop-shadow(0 30px 60px rgba(10,108,214,.4));animation:fl 7s ease-in-out infinite}
+.side img{width:min(420px,100%);display:block;position:relative;-webkit-mask:linear-gradient(#000 70%,transparent 98%);mask:linear-gradient(#000 70%,transparent 98%);filter:drop-shadow(0 30px 60px rgba(10,108,214,.4));animation:fl 7s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-12px)}}
 .card{position:relative;background:linear-gradient(180deg,#161c27,#10151e);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:clamp(22px,3vw,36px);box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 60px -20px rgba(56,195,238,.35)}
 .card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:2px;background:linear-gradient(90deg,var(--sky),var(--deep))}
@@ -56,15 +56,23 @@ main{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 80px;backg
 .done .ok{width:70px;height:70px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--deep));font-size:34px;box-shadow:0 0 40px rgba(56,195,238,.6)}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.btns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid rgba(255,255,255,.2)}.btns a.p{background:linear-gradient(135deg,var(--sky),var(--deep));border:0}
 footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--g3)}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:var(--g2)}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}.side{position:static}.side img{width:240px;margin:0 auto}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.side{position:static}.pw{width:300px;margin:0 auto}}
 @media(max-width:560px){.row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.side img,.side h1 em{animation:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pw{position:relative;width:min(420px,100%);perspective:1000px}
+.pw img{width:100%!important}
+.pvis{position:absolute;left:0;top:0;width:420px;height:150px;transform-origin:0 0;border-radius:26px 30px 34px 40px;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 40% 45%,rgba(10,40,80,.55),rgba(2,6,14,.2) 75%);-webkit-mask:radial-gradient(ellipse 56% 64% at 50% 50%,#000 64%,transparent 100%);mask:radial-gradient(ellipse 56% 64% at 50% 50%,#000 64%,transparent 100%)}
+.pvis p{margin:0;padding:22px 44px;font:600 19px/1.4 "Courier New",Courier,ui-monospace,monospace;color:#cfefff;text-shadow:0 0 10px rgba(56,195,238,.9);text-align:left}
+.pcar{display:inline-block;width:10px;height:19px;background:#9fe3fa;vertical-align:-3px;margin-left:2px;box-shadow:0 0 10px #38c3ee;animation:pcb 1s steps(1) infinite}
+@keyframes pcb{50%{opacity:0}}
+.pvis::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="index.html" aria-label="MagIA, volver al inicio"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path class="br" d="M4 15V9a5 5 0 0 1 5-5h6M44 33v6a5 5 0 0 1-5 5h-6"/><path class="st" d="M24 6.5L28.2 19.8 41.5 24 28.2 28.2 24 41.5 19.8 28.2 6.5 24 19.8 19.8Z"/><g class="ln"><line x1="24" y1="24" x2="24" y2="9"/><line x1="24" y1="24" x2="39" y2="24"/><line x1="24" y1="24" x2="24" y2="39"/><line x1="24" y1="24" x2="9" y2="24"/></g><circle class="nd" cx="24" cy="9" r="2.6"/><circle class="nd" cx="39" cy="24" r="2.6"/><circle class="nd" cx="24" cy="39" r="2.6"/><circle class="nd" cx="9" cy="24" r="2.6"/><circle class="core" cx="24" cy="24" r="4.2"/></svg><span>Mag<b>IA</b></span></a><a class="back" href="index.html">← Volver a la web</a></div></header>
 <main><div class="wrap pgrid">
-<aside class="side"><h1>Cuéntanos tu <em>proyecto</em></h1><p>Responde unas preguntas rápidas y te llamamos para ver cómo podemos ayudarte. Menos de 2 minutos.</p><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"></aside>
+<aside class="side"><h1>Cuéntanos tu <em>proyecto</em></h1><p class="vh">Responde unas preguntas rápidas y te llamamos para ver cómo podemos ayudarte. Menos de 2 minutos.</p><div class="pw" id="pw" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><div class="pvis" id="pvis"><p><span id="ptype"></span><b class="pcar"></b></p></div></div></aside>
 <div class="card">
 <form id="lead" name="proyecto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="proyecto"><p hidden><label>No rellenar <input name="bot-field"></label></p>
@@ -97,6 +105,18 @@ f.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;const d
  try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:out})}catch(x){}
  try{if(/netlify\.app$/.test(location.hostname)){const nd=new URLSearchParams(d);nd.set('necesita',d.getAll('necesita').join(', '));await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:nd.toString()})}}catch(x){}
  f.hidden=true;document.getElementById('done').hidden=false;document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'center'})})}
+</script>
+<script>{/* Texto escribiéndose a máquina en el visor de las gafas */
+const pw=document.getElementById('pw'),vis=document.getElementById('pvis'),out=document.getElementById('ptype');
+if(pw&&vis){const Q=[[.172,.147],[.590,.128],[.592,.306],[.182,.346]],BW=420,BH=150;
+ const solve=(A,b)=>{const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=Array(n);for(let i=n-1;i>=0;i--){let t=b[i];for(let c=i+1;c<n;c++)t-=A[i][c]*x[c];x[i]=t/A[i][i]}return x};
+ const img=pw.querySelector('img');const fit=()=>{const W=img.clientWidth,H=img.clientHeight;if(!W)return;const src=[[0,0],[BW,0],[BW,BH],[0,BH]],dst=Q.map(([x,y])=>[x*W,y*H]),A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(A,b);vis.style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`};
+ img.complete?fit():img.addEventListener('load',fit);addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(img);
+ const T=['Responde unas preguntas rápidas…','…y te llamamos para ver cómo podemos ayudarte.','Menos de 2 minutos.'];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){out.textContent=T.join(' ')}else{let i=0,n=0,back=false,hold=0;
+  const tick=()=>{const t=T[i];if(hold>0){hold--;return setTimeout(tick,60)}
+   if(!back){n++;out.textContent=t.slice(0,n);if(n>=t.length){back=true;hold=28}setTimeout(tick,t[n-1]===' '?40:55+Math.random()*70)}
+   else{n-=2;if(n<=0){n=0;back=false;i=(i+1)%T.length}out.textContent=t.slice(0,Math.max(0,n));setTimeout(tick,18)}};tick()}}}
 </script>
 </body>
 </html>
