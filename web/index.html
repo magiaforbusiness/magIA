@@ -622,6 +622,8 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .hvis::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
 .hhint{display:block;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);margin-top:6px;pointer-events:none}
 @media(hover:none){.hhint{display:none}}
+.hlogo{position:absolute;left:50%;top:70%;width:62%;aspect-ratio:3.2/1;transform:translate(-54%,-50%) translateZ(70px);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(56,195,238,.35))}
+@media(max-width:700px){.hlogo{width:74%}}
 </style>
 </head>
 <body>
@@ -638,7 +640,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="glow" aria-hidden="true"></div>
 <div class="in">
 <h1 class="vh">MagIA · Webs con inteligencia</h1>
-<div class="hwoman" id="hwoman" aria-label="Retrato en 3D: arrastra para girar, Ctrl + rueda o pellizco para ampliar, doble clic para centrar" role="img"><div class="hstage" id="hstage"><div class="hglow"></div><div class="hwin"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><canvas class="hblur"></canvas><div class="hvis" id="hvis"><pre><code id="hcode"></code><b class="hcar"></b></pre></div></div></div></div>
+<div class="hwoman" id="hwoman" aria-label="Retrato en 3D: arrastra para girar, Ctrl + rueda o pellizco para ampliar, doble clic para centrar" role="img"><div class="hstage" id="hstage"><div class="hglow"></div><div class="hwin"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><canvas class="hblur"></canvas><div class="hvis" id="hvis"><pre><code id="hcode"></code><b class="hcar"></b></pre></div></div><canvas class="hlogo" id="hlogo" aria-hidden="true"></canvas></div></div>
 <p class="sub vh">Soluciones digitales para negocios: web, IA, CRM, marketing y vídeo.</p>
 <hr>
 <a class="pill pdis resv" href="proyecto.html">Agenda una llamada</a>
@@ -1177,6 +1179,46 @@ if(win&&vis){const Q=[[.172,.147],[.590,.128],[.592,.306],[.182,.346]],BW=420,BH
   if(Math.abs(vel.ry)+Math.abs(vel.rx)>.01){cam.ry=clamp(cam.ry+vel.ry*dt,-LIM.ry,LIM.ry);cam.rx=clamp(cam.rx+vel.rx*dt,-LIM.rx,LIM.rx);vel.ry*=Math.pow(.9,dt);vel.rx*=Math.pow(.9,dt)}
   else if(!red&&t-idleSince>2500){const k=t/1000;cam.ry+=(Math.sin(k*.35)*14-cam.ry)*.02*dt;cam.rx+=(Math.sin(k*.27)*5-cam.rx)*.02*dt}
   apply()};requestAnimationFrame(loop)}}
+</script>
+<script>{/* Logo MagIA con ondas de agua (WebGL): remolino, aberración cromática y reflejos al mover el cursor */
+const cv=document.getElementById('hlogo');if(cv){const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true});
+if(!gl){cv.remove()}else{
+ const MARK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M4 15V9a5 5 0 0 1 5-5h6M44 33v6a5 5 0 0 1-5 5h-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M24 6.5L28.2 19.8 41.5 24 28.2 28.2 24 41.5 19.8 28.2 6.5 24 19.8 19.8Z" fill="rgba(56,195,238,.15)" stroke="#38c3ee" stroke-width="2" stroke-linejoin="round"/><g stroke="#38c3ee" stroke-width="1.5"><line x1="24" y1="24" x2="24" y2="9"/><line x1="24" y1="24" x2="39" y2="24"/><line x1="24" y1="24" x2="24" y2="39"/><line x1="24" y1="24" x2="9" y2="24"/></g><g fill="#fff"><circle cx="24" cy="9" r="2.6"/><circle cx="39" cy="24" r="2.6"/><circle cx="24" cy="39" r="2.6"/><circle cx="9" cy="24" r="2.6"/></g><circle cx="24" cy="24" r="4.2" fill="#38c3ee"/></svg>';
+ const tc=document.createElement('canvas');tc.width=1024;tc.height=320;const t2=tc.getContext('2d');
+ const vs='attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;uv.y=1.-uv.y;gl_Position=vec4(p,0,1);}';
+ const fs=`precision highp float;varying vec2 uv;uniform sampler2D tex;uniform float t,asp;uniform vec4 R[24];
+ float H(vec2 q){float h=0.;for(int i=0;i<24;i++){vec4 r=R[i];if(r.w<=0.)continue;float age=t-r.z;if(age<0.||age>2.6)continue;vec2 d=q-r.xy;d.x*=asp;float dist=length(d);float front=age*.42;float env=exp(-pow((dist-front)*9.,2.))*exp(-age*1.6)*r.w;h+=sin(dist*42.-age*12.)*env;}return h;}
+ void main(){vec2 e=vec2(.002,0.);float h=H(uv);vec2 g=vec2(H(uv+e.xy)-H(uv-e.xy),H(uv+e.yx)-H(uv-e.yx))/(2.*e.x);
+ vec2 sw=vec2(sin(t*.9+uv.y*6.),cos(t*.7+uv.x*5.))*.0025;vec2 off=clamp(g*.00018,vec2(-.012),vec2(.012))+sw;
+ vec4 cr=texture2D(tex,uv+off*1.18),cg=texture2D(tex,uv+off),cb=texture2D(tex,uv+off*.82);
+ vec3 col=vec3(cr.r,cg.g,cb.b);float a=max(max(cr.a,cg.a),cb.a);
+ vec3 n=normalize(vec3(-g*.012,1.));float spec=pow(max(dot(n,normalize(vec3(-.4,-.5,1.))),0.),40.)*step(0.,h)*min(1.,abs(h)*3.);
+ col+=vec3(.75,.95,1.)*spec*a*1.2;gl_FragColor=vec4(col*a,a);}`;
+ const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+ try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  const uT=gl.getUniformLocation(pr,'t'),uA=gl.getUniformLocation(pr,'asp'),uR=gl.getUniformLocation(pr,'R');const drops=new Float32Array(96);let di=0;
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const paint=()=>{t2.clearRect(0,0,1024,320);const im=new Image();im.onload=()=>{t2.drawImage(im,20,40,240,240);t2.font='900 210px Inter, system-ui, sans-serif';t2.textBaseline='middle';t2.fillStyle='#fff';t2.fillText('Mag',290,168);const w=t2.measureText('Mag').width;const gr=t2.createLinearGradient(290+w,0,290+w+260,0);gr.addColorStop(0,'#38c3ee');gr.addColorStop(1,'#0a6cd6');t2.fillStyle=gr;t2.fillText('IA',290+w,168);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);kick()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK)};
+  (document.fonts?document.fonts.load('900 100px Inter').then(paint,paint):paint());
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(2,cv.clientWidth*d|0);cv.height=Math.max(2,cv.clientHeight*d|0);gl.viewport(0,0,cv.width,cv.height);kick()};
+  addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);
+  const t0=performance.now();let raf=0,vis=true,lastDrop=0,lastActive=0;
+  const now=()=>(performance.now()-t0)/1000;
+  const drop=(x,y,s)=>{drops.set([x,y,now(),s],di*4);di=(di+1)%24;lastActive=performance.now();kick()};
+  const hero=cv.closest('section'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!red)hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<-.15||x>1.15||y<-.6||y>1.6)return;const n=performance.now();if(n-lastDrop<45)return;lastDrop=n;drop(x,y,.9)});
+  hero.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();drop((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,1.6)});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(cv);
+  const frame=()=>{raf=0;if(!vis)return;gl.uniform1f(uT,now());gl.uniform1f(uA,cv.width/cv.height);gl.uniform4fv(uR,drops);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+   if(!red&&(performance.now()-lastActive<3200||true))raf=requestAnimationFrame(frame)};
+  function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+  fit();
+  // gota suave de vez en cuando para que se vea vivo
+  if(!red)setInterval(()=>{if(vis&&performance.now()-lastActive>4000)drop(.2+Math.random()*.6,.3+Math.random()*.4,.5)},2600);
+ }catch(err){console.warn(err);cv.remove()}}}}
 </script>
 </body>
 </html>
