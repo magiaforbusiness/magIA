@@ -90,6 +90,91 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 .reveal.off img,.reveal.off canvas{display:none}
 .hero.has3d{background:radial-gradient(ellipse at 75% 45%,rgba(10,108,214,.25),transparent 55%),var(--bg)}
 @media(max-width:900px){.lap3d{width:100%;opacity:.55;-webkit-mask:none;mask:none}}
+
+.lap3d{width:46%!important;-webkit-mask:linear-gradient(90deg,transparent,#000 18%)!important;mask:linear-gradient(90deg,transparent,#000 18%)!important}
+.holo{position:absolute;z-index:1;right:25%;top:24%;width:clamp(240px,19vw,320px);aspect-ratio:4/3.1;border-radius:14px;overflow:hidden;background:rgba(8,14,26,.78);backdrop-filter:blur(10px);border:1px solid rgba(56,195,238,.55);box-shadow:0 0 40px rgba(56,195,238,.35),0 0 120px -20px rgba(10,108,214,.6),inset 0 0 30px rgba(56,195,238,.12);transform:perspective(900px) rotateY(calc(18deg + var(--hx,0deg))) rotateX(var(--hy,0deg));transform-origin:right center;animation:hfloat 6s ease-in-out infinite;font-family:Inter,sans-serif;color:#e8f6fd}
+@keyframes hfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(56,195,238,.05) 0 1px,transparent 1px 4px);animation:hscan 5s linear infinite}
+@keyframes hscan{to{background-position:0 40px}}
+.hbar{display:flex;gap:5px;align-items:center;padding:8px 10px;background:rgba(56,195,238,.08);border-bottom:1px solid rgba(56,195,238,.25);font-size:10px}.hbar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.hbar i:first-child{background:#38c3ee}.hbar span{margin-left:8px;opacity:.7;background:rgba(0,0,0,.3);padding:2px 10px;border-radius:99px}
+.hn{display:flex;gap:12px;align-items:center;padding:8px 12px;font-size:11px}.hn em{font-style:normal;font-family:Georgia,serif;font-size:15px;margin-right:auto}.hn b{font-weight:600;opacity:.6;cursor:pointer;padding:3px 8px;border-radius:99px;transition:.25s}.hn b.on,.hn b:hover{opacity:1;background:rgba(56,195,238,.2)}
+.hv{position:absolute;left:0;right:0;top:66px;bottom:0;padding:10px 12px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}.hv.on{opacity:1;transform:none;pointer-events:auto}
+.hhero p{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#9fe3fa;margin:6px 0}.hhero h4{margin:0 0 10px;font-size:clamp(18px,1.7vw,24px);line-height:1.05}
+.holo button{font:700 11px Inter,sans-serif;border:0;border-radius:99px;padding:8px 14px;color:#fff;background:linear-gradient(135deg,#38c3ee,#0a6cd6);cursor:pointer;box-shadow:0 6px 18px -6px rgba(56,195,238,.9);transition:transform .2s}.holo button:hover{transform:translateY(-2px) scale(1.04)}
+.hcards{display:flex;gap:8px;margin-top:14px}.hcards span{flex:1;height:58px;border-radius:8px;background:linear-gradient(135deg,rgba(56,195,238,.35),rgba(10,108,214,.15));animation:hcard 3.8s var(--d) ease-in-out infinite}
+@keyframes hcard{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hgr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.hp{font-size:9px;animation:hin .5s var(--d) both}.hp .ph{display:block;height:44px;border-radius:6px;background:linear-gradient(160deg,var(--c),rgba(0,0,0,.4));margin-bottom:3px;transition:transform .25s}.hp:hover .ph{transform:scale(1.06)}.hp b{display:block}.hp small{opacity:.6}
+@keyframes hin{from{opacity:0;transform:translateY(8px)}}
+.hcal p{font-size:11px;margin:4px 0 8px}.days,.slots{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}.days span,.slots span{font-size:10px;padding:5px 7px;border-radius:7px;background:rgba(255,255,255,.07);cursor:pointer;transition:.2s}.days span:hover,.slots span:hover{background:rgba(56,195,238,.25)}.days .on,.slots .on{background:#38c3ee;color:#04121c;font-weight:700}
+.hcur{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px #38c3ee;left:30%;top:60%;animation:hcur 7s ease-in-out infinite;pointer-events:none}
+@keyframes hcur{0%{left:20%;top:70%}25%{left:24%;top:58%;transform:scale(.7)}30%{transform:scale(1)}55%{left:70%;top:30%}80%{left:55%;top:75%}100%{left:20%;top:70%}}
+.holo:hover .hcur{display:none}
+.beam{position:absolute;z-index:0;right:17%;top:31%;width:9%;height:26%;background:linear-gradient(90deg,rgba(56,195,238,.28),rgba(56,195,238,0));clip-path:polygon(0 8%,100% 42%,100% 58%,0 92%);filter:blur(6px);animation:beam 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes beam{0%,100%{opacity:.5}50%{opacity:1}}
+@media(max-width:1180px){.holo{right:22%;width:220px;top:48%}.beam{display:none}}
+@media(max-width:900px){.holo,.beam{display:none}}
+@media(prefers-reduced-motion:reduce){.holo,.holo *,.beam{animation:none!important}}
+/* hero 3 columnas: texto · persona VR · formulario */
+.hero .hgrid{grid-template-columns:minmax(0,440px) minmax(320px,400px)!important;justify-content:space-between;align-items:center}
+.hero h1{font-size:clamp(46px,5.4vw,86px)}
+.hero .lead{max-width:420px}
+.hero .stats{gap:10px}.hero .stats b{font-size:clamp(18px,1.6vw,26px);white-space:nowrap}.hero .stats div{padding:14px}.hero h1 em{white-space:nowrap}
+.hcta{display:flex;gap:10px;flex-wrap:wrap}
+.lap3d{left:24%!important;right:22%!important;width:auto!important;-webkit-mask:radial-gradient(ellipse 60% 75% at 55% 50%,#000 55%,transparent 100%)!important;mask:radial-gradient(ellipse 60% 75% at 55% 50%,#000 55%,transparent 100%)!important}
+.hero.has3d{background:radial-gradient(ellipse at 55% 45%,rgba(10,108,214,.28),transparent 50%),radial-gradient(ellipse at 40% 50%,rgba(56,195,238,.12),transparent 40%),var(--bg)!important}
+.holo{right:auto!important;left:calc(50% - clamp(110px,8vw,140px));top:auto!important;bottom:9%;width:clamp(220px,16vw,280px)!important;transform:perspective(900px) rotateX(calc(14deg + var(--hy,0deg))) rotateY(var(--hx,0deg))!important;transform-origin:center bottom!important;z-index:1}
+.holo::after{content:"";position:absolute;left:10%;right:10%;bottom:-30px;height:30px;background:radial-gradient(ellipse at center top,rgba(56,195,238,.45),transparent 70%);filter:blur(6px);pointer-events:none}
+.beam{right:auto!important;left:calc(48.5% - 60px);top:36%!important;width:120px!important;height:30%!important;background:linear-gradient(180deg,rgba(56,195,238,.35),rgba(56,195,238,0))!important;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)!important}
+.hcard{position:relative;z-index:2}
+.hcard .order{border-radius:18px;gap:12px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(56,195,238,.25)}
+.hcard .order::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--sky),var(--deep))}
+.ctitle{margin:4px 0 6px;font-size:clamp(24px,2vw,30px);line-height:1.08;letter-spacing:-.03em;color:#12161d;font-weight:800}
+.order label small{font-weight:500;color:#8a909a}
+.buy.pay{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 22px;background:#0d1117;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border-radius:999px}
+.buy.pay i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),var(--deep));font-size:18px;transition:transform .25s}
+.buy.pay:hover i{transform:translateX(3px)}
+.guar{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;padding-top:12px;border-top:1px solid #e6e9ee;font-size:12.5px;color:#555c66;line-height:1.45}
+.guar svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.guar b{color:#12161d}
+/* extras */
+.xsec{position:relative}
+.xhead{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.xhead h2{font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 0}
+.xbase{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.xbase article{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);background:linear-gradient(160deg,rgba(56,195,238,.08),rgba(255,255,255,.02))}
+.xbase small,.xc small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.xp{font-size:clamp(52px,7vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:12px 0 10px}
+.xp em{font-style:normal;font-size:.3em;color:var(--g3);letter-spacing:0;margin-left:6px}
+.xb1 .xp{background:linear-gradient(100deg,#fff,#9fe3fa 50%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.xbase b{display:block;font-size:20px}.xbase span{color:var(--g3);font-size:14px}
+.xbase ol{list-style:none;padding:0;margin:22px 0 0;counter-reset:x}
+.xbase li{counter-increment:x;display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.xbase li::after{content:counter(x,decimal-leading-zero);color:var(--sky);font-weight:700;font-size:13px}
+.gsearch{display:flex;align-items:center;gap:10px;margin-top:22px;padding:8px 8px 8px 16px;border-radius:999px;background:#fff;color:#5f6670;font-size:14px}
+.gsearch i{width:14px;height:14px;border:2px solid #9aa1ab;border-radius:50%}.gsearch span{flex:1;overflow:hidden;white-space:nowrap;border-right:2px solid var(--deep);animation:gtype 4s steps(22) infinite;max-width:0;color:#12161d}
+.gsearch b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--sky),var(--deep));padding:9px 14px;border-radius:999px}
+@keyframes gtype{0%{max-width:0}50%,85%{max-width:100%}100%{max-width:0}}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.xc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;padding:24px;background:rgba(255,255,255,.025);transition:border-color .3s,transform .3s,background .3s}
+.xc:hover{border-color:rgba(56,195,238,.6);transform:translateY(-4px);background:rgba(56,195,238,.06)}
+.xc h3{margin:10px 0 6px;font-size:20px;letter-spacing:-.02em}.xc p{margin:0;color:var(--g3);font-size:14px;line-height:1.5}
+.xc ul{list-style:none;padding:0;margin:16px 0 0;font-size:14px}.xc li{padding:7px 0;border-top:1px solid var(--line)}.xc li::before{content:"✓";color:var(--sky);margin-right:8px;font-weight:800}
+.xpr{margin-top:auto;padding-top:18px;font-size:30px;font-weight:900;letter-spacing:-.03em;color:#fff}
+.xv{position:absolute;right:20px;top:20px;display:flex;gap:4px;opacity:.85}
+.xv1 span{width:16px;height:20px;border-radius:4px;background:rgba(56,195,238,.25);animation:xpop 2.4s ease-in-out infinite}.xv1 span:nth-child(2){animation-delay:.2s}.xv1 span:nth-child(3){animation-delay:.4s}.xv1 span:nth-child(4){animation-delay:.6s}
+.xv2{align-items:flex-end;height:28px}.xv2 i{width:5px;height:var(--h);border-radius:2px;background:linear-gradient(var(--sky),var(--deep));animation:xbar 2s ease-in-out infinite alternate}.xv2 i:nth-child(2n){animation-delay:.3s}
+.xv3 span{font-size:22px}.xv3 em{font-style:normal;font-size:11px;font-weight:800;background:var(--sky);color:#06202c;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;margin:-6px 0 0 -10px;animation:xpop 1.8s ease-in-out infinite}
+.xv4 span,.xv5 span{font-size:11px;font-weight:700;padding:4px 6px;border-radius:6px;border:1px solid var(--line);color:var(--g3)}.xv4 .on,.xv5 .on{background:var(--sky);color:#06202c;border-color:var(--sky)}
+.xv5 span{animation:xlang 3s infinite}.xv5 span:nth-child(2){animation-delay:1s}.xv5 span:nth-child(3){animation-delay:2s}
+.xv6{flex-direction:column;gap:4px}.xv6 i{display:block;height:4px;width:44px;border-radius:2px;background:rgba(255,255,255,.25)}.xv6 i:first-child{background:var(--sky);width:30px}
+@keyframes xpop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);background:rgba(56,195,238,.55)}}
+@keyframes xbar{to{transform:scaleY(.55)}}
+@keyframes xlang{0%,30%{background:var(--sky);color:#06202c}34%,100%{background:transparent;color:var(--g3)}}
+.xnote{text-align:center;color:var(--g3);font-size:14px;margin-top:26px}
+.price .no a{color:var(--sky)}
+@media(max-width:1180px){.hero .hgrid{grid-template-columns:minmax(0,1fr) 360px!important}.holo,.beam{display:none!important}.lap3d{left:30%!important;right:28%!important;opacity:.6}}
+@media(max-width:900px){.hero .stats{grid-template-columns:repeat(3,1fr)!important}.hero .hgrid{grid-template-columns:1fr!important}.hcard{max-width:520px}.lap3d{left:0!important;right:0!important;opacity:.35}.xhead,.xbase{grid-template-columns:1fr}.xgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.xgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.xv *,.gsearch span{animation:none!important;max-width:100%!important}}
 </style>
 </head>
 <body>
@@ -97,25 +182,33 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <nav class="top" aria-label="Secciones"><a href="#proceso">Cómo funciona</a><a href="#incluye">Qué incluye</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
 <a class="cta" href="#reservar">Reservar por 777 €</a></div></header>
 <main>
-<section class="hero" id="top"><div class="reveal" id="reveal" aria-hidden="true"><img src="img/robot-portatil.jpg" alt=""><canvas></canvas></div><div class="lap3d" id="lap3d" aria-hidden="true"></div><span class="rhint" id="rhint">Mueve el cursor para descubrir</span><div class="wrap hgrid">
+<section class="hero" id="top"><div class="reveal" id="reveal" aria-hidden="true"><img src="img/robot-portatil.jpg" alt=""><canvas></canvas></div><div class="lap3d" id="lap3d" aria-hidden="true"></div><div class="holo" id="holo"><div class="hbar"><i></i><i></i><i></i><span>tunegocio.com</span></div>
+<div class="hn"><em>Lúa</em><b class="on">Inicio</b><b>Tienda</b><b>Reservas</b></div>
+<div class="hv on"><div class="hhero"><p>Colección 2026</p><h4>Tu negocio,<br>siempre abierto</h4><button type="button" data-go>Reservar mi web</button></div><div class="hcards"><span style="--d:0s"></span><span style="--d:.15s"></span><span style="--d:.3s"></span></div></div>
+<div class="hv"><div class="hgr"><div class="hp" style="--d:0.0s"><span class="ph" style="--c:#c9a47e"></span><b>Abrigo Duna</b><small>129 €</small></div><div class="hp" style="--d:0.08s"><span class="ph" style="--c:#a9b39a"></span><b>Camisa lino</b><small>59 €</small></div><div class="hp" style="--d:0.16s"><span class="ph" style="--c:#7fb4d0"></span><b>Bolso Mar</b><small>89 €</small></div><div class="hp" style="--d:0.24s"><span class="ph" style="--c:#e2a77a"></span><b>Gafas Sol</b><small>45 €</small></div><div class="hp" style="--d:0.32s"><span class="ph" style="--c:#b9a3c7"></span><b>Jersey Nube</b><small>75 €</small></div><div class="hp" style="--d:0.4s"><span class="ph" style="--c:#9fe3fa"></span><b>Zapatilla</b><small>99 €</small></div></div></div>
+<div class="hv"><div class="hcal"><p>Elige día y hora</p><div class="days"><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="on">12</span><span class="">13</span><span class="">14</span></div><div class="slots"><span>10:00</span><span class="on">11:30</span><span>16:00</span><span>18:30</span></div><button type="button" data-go>Confirmar ✓</button></div></div>
+<span class="hcur" aria-hidden="true"></span></div>
+<div class="beam" aria-hidden="true"></div><span class="rhint" id="rhint">Mueve el cursor para descubrir</span><div class="wrap hgrid">
 <div><p class="eyb">Web a medida · Precio cerrado</p>
 <h1>Tu web a medida, por <em>777 €.</em></h1>
-<p class="lead">Diseño, textos, desarrollo y hosting. Publicada en tu dominio en <b>7 días</b>. Sin plantillas, sin sorpresas y sin cuotas mensuales.</p>
-<div class="hcta"><a class="cta big" href="#reservar">Reservar mi web por 777 €</a><a class="ghostb" href="#proceso">Cómo funciona ↓</a></div>
+<p class="lead">Diseño, textos, desarrollo y hosting incluidos. Publicada en tu dominio en <b>7 días</b>. Sin plantillas y sin cuotas mensuales.</p>
+<div class="hcta"><a class="ghostb" href="#extras">Ver complementos ↓</a><a class="ghostb" href="#proceso">Cómo funciona ↓</a></div>
 <div class="stats"><div><b>777 €</b><span>Precio cerrado</span></div><div><b>7 días</b><span>Hasta publicarla</span></div><div><b>0 €/mes</b><span>Sin cuotas</span></div></div></div>
-</div></section>
-<div class="wrap"><div class="steps rv"><div><i>1</i><b>Tus datos</b></div><div><i>2</i><b>Pago seguro</b></div><div><i>3</i><b>Te llamamos en 24 h</b></div><div><i>4</i><b>Web publicada en 7 días</b></div></div>
-<section id="reservar" class="fsec"><div class="wrap fgrid"><div class="rv"><p class="eyb">Reserva</p><h2>Empieza hoy. <em>En 7 días, publicada.</em></h2><p class="lead">Rellena tus datos y te llevamos al pago seguro. Después te llamamos para empezar.</p></div><div class="rv"><form class="order" id="f1" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<div class="hcard" id="reservar"><form class="order" id="f1" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
-<div class="otitle"><b>Reserva tu web</b><span>777 €</span></div>
-<label>Correo electrónico *<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-<div class="two"><label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
-<label>¿Qué necesitas?<select name="tipo"><option>Web nueva para mi negocio</option><option>Rediseño de mi web actual</option><option>Tienda online o catálogo (presupuesto aparte)</option><option>Web en varios idiomas (presupuesto aparte)</option></select></label>
-<label class="chk"><input type="checkbox" name="privacidad" required> Acepto que MagIA use mis datos para gestionar mi reserva y contactarme.</label>
-<button type="submit" class="buy"><span>Reservar mi web por 777 €</span></button>
-<p class="fine">Pago seguro · Garantía de 30 días · Te contactamos en menos de 24 h laborables</p>
+<h3 class="ctitle">Tus datos y, después, el pago.</h3>
+<label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+<div class="two"><label><span>Nombre <small>(opcional)</small></span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
+<label>¿Qué necesitas?<select name="tipo"><option>Web a medida · 777 €</option><option>Web + tienda online (+397 €)</option><option>Web + reservas y citas (+397 €)</option><option>Web + catálogo con panel (+777 €)</option><option>Web + panel completo y editor (+1.177 €)</option><option>Web en varios idiomas (+247 €)</option><option>Web + blog (+317 €)</option><option>Aún no lo sé, asesoradme</option></select></label>
+<label class="chk"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que MagIA use mis datos para gestionar mi pedido.</label>
+<button type="submit" class="buy pay"><span>Reservar y pagar 777 €</span><i aria-hidden="true">→</i></button>
+<p class="fine">Aún no se cobra nada: primero tus datos y después el pago seguro.</p>
+<p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><span><b>30 días de garantía.</b> Si algo no funciona tras publicarla, lo corregimos sin coste.</span></p>
 <p class="err" role="alert" hidden></p>
-</form></div></div></section></div>
+</form></div>
+</div></section>
+<div class="wrap"><div class="steps rv"><div><i>1</i><b>Tus datos</b></div><div><i>2</i><b>Pago seguro</b></div><div><i>3</i><b>Reunión de definición</b></div><div><i>4</i><b>Web publicada en 7 días</b></div></div>
+</div>
 
 <section><div class="wrap split">
 <div class="rv"><p class="eyb">Nuestra forma de trabajar</p><h2>No hacemos webs bonitas. Hacemos webs que <em>traen clientes.</em></h2><p class="lead">Cada página se piensa, se escribe y se construye con un objetivo: que quien entra te llame, te escriba o te compre.</p></div>
@@ -126,10 +219,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="rv"><p class="eyb">Proceso</p><h2>De hoy a tu web publicada, <em>día a día.</em></h2></div>
 <div class="tl">
 <div class="rv"><i>HOY</i><article><small>2 minutos</small><h3>Reservas y pagas</h3><p>Rellenas tus datos y pagas 777 € de forma segura. Recibes el justificante por correo.</p></article></div>
-<div class="rv"><i>D1</i><article><small>Llamada de 30 minutos</small><h3>Conocemos tu negocio</h3><p>Hablamos de tus clientes, tus servicios y tu objetivo. Si tienes logo, fotos o textos, nos los pasas.</p></article></div>
+<div class="rv"><i>D1</i><article><small>Reunión de definición</small><h3>Aterrizamos tu web</h3><p>Hablamos de tus clientes, tus servicios y tu objetivo. Si tienes logo, fotos o textos, nos los pasas.</p></article></div>
 <div class="rv"><i>D2-3</i><article><small>Tú apruebas</small><h3>Estructura y textos</h3><p>Escribimos la estructura y los textos de tu web. No diseñamos nada hasta que tú los apruebas.</p></article></div>
 <div class="rv"><i>D4-6</i><article><small>Pensada para el móvil</small><h3>Diseño y desarrollo</h3><p>Diseñamos y programamos tu web, conectamos formularios y estadísticas. Te enseñamos una vista previa privada.</p></article></div>
-<div class="rv"><i>D7</i><article><small>Entrega</small><h3>Revisión y publicación</h3><p>Una ronda de cambios, la publicamos en tu dominio y te entregamos el código y los accesos.</p></article></div>
+<div class="rv"><i>D7</i><article><small>Entrega</small><h3>Revisión y publicación</h3><p>Revisamos juntos los últimos ajustes, la publicamos en tu dominio y te entregamos el código y los accesos.</p></article></div>
 </div></div></section>
 
 <section id="incluye"><div class="wrap">
@@ -146,15 +239,32 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="rv"><em>🛡️</em><b>Garantía de 30 días</b><span>Ajustes y soporte durante el primer mes tras publicarla.</span></div>
 </div></div></section>
 
+<section id="extras" class="xsec"><div class="wrap">
+<div class="xhead rv"><div><p class="eyb">Complementos</p><h2>Extras que <em>escalan.</em></h2></div><p class="lead">Tu web base, más lo que tu negocio necesite. Combina los complementos que quieras, siempre con precio cerrado.</p></div>
+<div class="xbase rv">
+<article class="xb1"><small>El proyecto</small><div class="xp">777 €</div><b>Web completa</b><span>Diseño + desarrollo + backend</span><ol><li>Diseño web responsive</li><li>Desarrollo a medida, en código</li><li>Backend incluido</li><li>SEO técnico inicial</li></ol></article>
+<article class="xb2"><small>El crecimiento</small><div class="xp">77 €<em>/mes</em></div><b>SEO + GEO</b><span>Google + buscadores de IA</span><ol><li>Posicionamiento en Google</li><li>Optimización para ChatGPT, Gemini y otras IA</li><li>Opcional, sin permanencia</li></ol><div class="gsearch" aria-hidden="true"><i></i><span>Busca tu próxima web…</span><b>Buscar</b></div></article>
+</div>
+<div class="xgrid">
+<article class="xc rv"><small>Complemento 01</small><h3>Catálogo de productos y panel</h3><p>Añade y gestiona tu catálogo completo desde un panel propio.</p><ul><li>Gestión de catálogo</li><li>Panel de control dedicado</li><li>Crear · editar · borrar</li></ul><div class="xv xv1" aria-hidden="true"><span></span><span></span><span></span><span></span></div><b class="xpr">+777 €</b></article>
+<article class="xc rv"><small>Complemento 02</small><h3>Panel de control completo y editor web</h3><p>Métricas, datos y un editor para cambiar tu web tú mismo.</p><ul><li>Métricas y datos</li><li>Editor de contenido</li><li>Edición web en vivo</li></ul><div class="xv xv2" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i></div><b class="xpr">+1.177 €</b></article>
+<article class="xc rv"><small>Complemento 03</small><h3>Tienda online y e-commerce</h3><p>Vende online con carrito, checkout y pagos seguros integrados.</p><ul><li>Carrito de compra</li><li>Checkout seguro</li><li>Lista para cobrar</li></ul><div class="xv xv3" aria-hidden="true"><span>🛒</span><em>3</em></div><b class="xpr">+397 €</b></article>
+<article class="xc rv"><small>Complemento 04</small><h3>Reservas y citas</h3><p>Tus clientes reservan, eligen hora y pagan sus citas online.</p><ul><li>Reservas online</li><li>Sincronización con tu calendario</li><li>Recordatorios automáticos</li></ul><div class="xv xv4" aria-hidden="true"><span>L</span><span>M</span><span class="on">X</span><span>J</span><span>V</span></div><b class="xpr">+397 €</b></article>
+<article class="xc rv"><small>Complemento 05</small><h3>Web multiidioma</h3><p>Llega a más mercados con tu web traducida y adaptada.</p><ul><li>ES · EN · y más</li><li>Cambio de idioma automático</li><li>SEO por idioma</li></ul><div class="xv xv5" aria-hidden="true"><span class="on">ES</span><span>EN</span><span>FR</span></div><b class="xpr">+247 €</b></article>
+<article class="xc rv"><small>Complemento 06</small><h3>Blog y centro de contenido</h3><p>Publica artículos y haz crecer tus visitas desde Google.</p><ul><li>Editor de artículos</li><li>Categorías y etiquetas</li><li>RSS listo</li></ul><div class="xv xv6" aria-hidden="true"><i></i><i></i><i></i></div><b class="xpr">+317 €</b></article>
+</div>
+<p class="xnote rv">Combina los complementos que quieras con tu web base. Todos los precios son sin IVA.</p>
+</div></section>
+
 <section id="precio"><div class="wrap"><div class="price rv">
 <div><p class="eyb">Precio</p><div class="big">777 €<br><small>pago único · IVA no incluido</small></div>
-<ul><li>Web informativa de hasta 5 secciones</li><li>Un idioma</li><li>Diseño, textos y desarrollo</li><li>Hosting incluido</li><li>Publicada en 7 días</li></ul>
-<p class="no">No incluye tienda online, catálogo, varios idiomas ni funciones especiales. Si los necesitas, márcalo en el formulario y te enviamos un presupuesto cerrado antes de empezar.</p></div>
+<ul><li>Web informativa de 5 secciones (6 si caben)</li><li>Diseño responsive y desarrollo en código, a medida</li><li>Backend, formulario conectado a tu correo y SEO técnico inicial</li><li>Un idioma: español o inglés</li><li>Hosting incluido, sin cuotas</li><li>Reunión de definición, 3 rondas de revisión y 30 días de garantía</li></ul>
+<p class="no"><b>Regla sencilla:</b> si tu web informa e impacta, son 777 €. Si además vende, reserva, cobra, se edita o habla varios idiomas, se suma el <a href="#extras">complemento</a> que toque. Siempre con precio cerrado antes de empezar.</p></div>
 <div><form class="order" id="f2" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
 <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
 <div class="two"><label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
-<label>¿Qué necesitas?<select name="tipo"><option>Web nueva para mi negocio</option><option>Rediseño de mi web actual</option><option>Tienda online o catálogo (presupuesto aparte)</option><option>Web en varios idiomas (presupuesto aparte)</option></select></label>
+<label>¿Qué necesitas?<select name="tipo"><option>Web a medida · 777 €</option><option>Web + tienda online (+397 €)</option><option>Web + reservas y citas (+397 €)</option><option>Web + catálogo con panel (+777 €)</option><option>Web + panel completo y editor (+1.177 €)</option><option>Web en varios idiomas (+247 €)</option><option>Web + blog (+317 €)</option><option>Aún no lo sé, asesoradme</option></select></label>
 <label class="chk"><input type="checkbox" name="privacidad" required> Acepto que MagIA use mis datos para gestionar mi reserva y contactarme.</label>
 <button type="submit" class="buy"><span>Reservar mi web por 777 €</span></button>
 <p class="fine">Pago seguro · Garantía de 30 días · Te contactamos en menos de 24 h laborables</p>
@@ -167,12 +277,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div style="margin-top:30px">
 <details><summary>¿Por qué 777 € si otras agencias cobran miles?</summary><p>Porque trabajamos con un proceso cerrado de 7 días, con IA y sin horas abiertas. Sabemos exactamente qué hacemos cada día, y eso nos permite un precio fijo.</p></details>
 <details><summary>¿Es una plantilla?</summary><p>No. Diseñamos y escribimos tu web desde cero para tu negocio.</p></details>
-<details><summary>¿Qué tengo que aportar yo?</summary><p>Una llamada de 30 minutos, aprobar la estructura y los textos, y revisar la web antes de publicarla. El logo y las fotos son opcionales: si no tienes, te ayudamos.</p></details>
-<details><summary>¿Y si no me gusta?</summary><p>Tú apruebas la estructura y los textos antes de diseñar, y tienes una ronda de cambios antes de publicar. Así no hay sorpresas al final.</p></details>
+<details><summary>¿Qué tengo que aportar yo?</summary><p>La reunión de definición, aprobar la estructura y los textos, y revisar la web antes de publicarla. El logo y las fotos son opcionales: si no tienes, te ayudamos.</p></details>
+<details><summary>¿Y si no me gusta?</summary><p>Antes de empezar hacemos una reunión de definición. Después tienes 3 rondas de revisión sobre la propia web y 30 días de garantía tras publicarla.</p></details>
 <details><summary>¿Hay cuotas mensuales?</summary><p>No. El hosting está incluido. Solo tendrías que pagar tu dominio (por ejemplo, tunegocio.com) si aún no lo tienes.</p></details>
 <details><summary>¿Cómo puedo pagar?</summary><p>Con tarjeta, de forma segura. Recibirás el justificante por correo electrónico.</p></details>
 <details><summary>¿Qué pasa después de pagar?</summary><p>Te contactamos en menos de 24 horas laborables para agendar la llamada de inicio, y en 7 días tu web está publicada.</p></details>
-<details><summary>¿Hacéis tiendas online o webs en varios idiomas?</summary><p>Sí, pero tienen otro precio. Márcalo en el formulario y te enviamos un presupuesto cerrado antes de empezar.</p></details>
+<details><summary>Quiero vender o que mis clientes reserven desde la web</summary><p>Perfecto, se suma como complemento: tienda online +397 €, reservas y citas +397 € o catálogo con panel +777 €. La web base sigue siendo la misma.</p></details>
+<details><summary>¿Puedo cambiar yo los textos o ver métricas?</summary><p>Sí, con el panel de control completo y editor web: +1.177 €.</p></details>
+<details><summary>¿Me la hacéis en varios idiomas?</summary><p>De base va en un idioma (español o inglés). Para hacerla multiidioma se suma el complemento: +247 €.</p></details>
+<details><summary>¿Está hecha en WordPress?</summary><p>No. La programamos en código, a medida, y por eso no hay límites creativos: animaciones, scroll que cuenta una historia y todo lo que imaginemos.</p></details>
+<details><summary>¿Cómo hago para que me encuentren en Google?</summary><p>Tu web sale con SEO técnico inicial. Para crecer está el plan SEO + GEO (Google y buscadores de IA) por 77 €/mes, sin permanencia.</p></details>
 <details><summary>Tengo otra duda</summary><p>Escríbenos a <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a> o por <a href="https://wa.me/34614234064" target="_blank" rel="noopener">WhatsApp</a> y te respondemos enseguida.</p></details>
 </div></div></section>
 
@@ -215,58 +329,64 @@ const loop=t=>{if(W){mx.globalCompositeOperation='destination-out';mx.fillStyle=
  requestAnimationFrame(loop)};requestAnimationFrame(loop)}}}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>{/* Hombre con cabeza de portátil (3D, interactivo) */
+<script>{/* Persona con visor VR mirando una web flotante (3D, interactivo) */
 const reduce3=matchMedia('(prefers-reduced-motion: reduce)').matches,host=document.getElementById('lap3d');
 try{if(!window.THREE||!host)throw 0;const T=THREE;
-const rn=new T.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.05;host.appendChild(rn.domElement);
-const sc=new T.Scene(),cm=new T.PerspectiveCamera(28,1,.1,50);cm.position.set(0,.95,11.5);cm.lookAt(0,.75,0);
-sc.add(new T.HemisphereLight(0x6fb8ff,0x000000,.06));
-const rimL=new T.SpotLight(0x38c3ee,22,16,.6,.5);rimL.position.set(-3.2,3,-2.6);rimL.target.position.set(0,1,0);sc.add(rimL,rimL.target);
-const rimR=new T.SpotLight(0x0a6cd6,28,16,.6,.5);rimR.position.set(3.2,2.6,-2.6);rimR.target.position.set(0,1,0);sc.add(rimR,rimR.target);
-const fill=new T.DirectionalLight(0x9fd8ff,.12);fill.position.set(1,2,5);sc.add(fill);
-const fig=new T.Group();sc.add(fig);
-const cloth=new T.MeshStandardMaterial({color:0x0b0f17,roughness:.85,metalness:.05});
-const shirtM=new T.MeshStandardMaterial({color:0x07090d,roughness:.9});
-// torso
-const prof=[[0,-1.6],[.98,-1.6],[1.02,-.9],[1.06,-.2],[1.12,.35],[1.06,.62],[.78,.82],[.34,.92],[0,.95]].map(p=>new T.Vector2(p[0],p[1]));
-const torso=new T.Mesh(new T.LatheGeometry(prof,72),cloth);torso.scale.set(1,1,.58);fig.add(torso);
-[-1,1].forEach(s=>{const sh=new T.Mesh(new T.SphereGeometry(.42,40,30),cloth);sh.position.set(1.0*s,.42,0);sh.scale.set(1,.72,.75);fig.add(sh);
- const arm=new T.Mesh(new T.CylinderGeometry(.36,.32,2.2,40),cloth);arm.position.set(1.18*s,-.65,0);arm.rotation.z=.06*s;fig.add(arm);
- const col=new T.Shape();col.moveTo(0,0);col.lineTo(.22*s,.08);col.lineTo(.3*s,-.3);col.lineTo(.06*s,-.42);col.lineTo(0,0);
- const c=new T.Mesh(new T.ExtrudeGeometry(col,{depth:.05,bevelEnabled:true,bevelSize:.015,bevelThickness:.015}),cloth);c.position.set(.05*s,.86,.42);c.rotation.x=-.35;fig.add(c)});
-const vs=new T.Shape();vs.moveTo(-.3,.9);vs.lineTo(.3,.9);vs.lineTo(0,-.2);vs.lineTo(-.3,.9);const v=new T.Mesh(new T.ShapeGeometry(vs),shirtM);v.position.set(0,0,.5);v.rotation.x=-.2;fig.add(v);
-const neck=new T.Mesh(new T.CylinderGeometry(.24,.28,.4,32),new T.MeshStandardMaterial({color:0x0d1016,roughness:.7}));neck.position.y=1.06;fig.add(neck);
-// laptop head
-const head=new T.Group();head.position.set(0,1.28,0);fig.add(head);
-const alu=new T.MeshPhysicalMaterial({color:0xc4ccd6,metalness:1,roughness:.32,clearcoat:.7});
-const base=new T.Mesh(new T.BoxGeometry(1.9,.09,1.25),alu);base.position.set(0,0,.12);head.add(base);
-const kb=new T.Mesh(new T.PlaneGeometry(1.62,.62),new T.MeshStandardMaterial({color:0x0a0d12,roughness:.6}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.047,.02);head.add(kb);
-const lidG=new T.Group();lidG.position.set(0,.04,-.48);lidG.rotation.x=-.12;head.add(lidG);
-const lid=new T.Mesh(new T.BoxGeometry(1.9,1.26,.06),alu);lid.position.y=.63;lidG.add(lid);
-const bez=new T.Mesh(new T.PlaneGeometry(1.82,1.18),new T.MeshBasicMaterial({color:0x020306}));bez.position.set(0,.63,.031);lidG.add(bez);
-const cv=document.createElement('canvas');cv.width=768;cv.height=480;const x=cv.getContext('2d');const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;
-const scr=new T.Mesh(new T.PlaneGeometry(1.72,1.08),new T.MeshBasicMaterial({map:tex}));scr.position.set(0,.64,.032);lidG.add(scr);
-const glow=new T.PointLight(0x38c3ee,2.2,3.2);glow.position.set(0,1.2,1.2);head.add(glow);
-let lookX=0,lookY=0,blink=0,nextBlink=2;
-const drawFace=t=>{const g=x.createRadialGradient(384,240,20,384,240,460);g.addColorStop(0,'#0b1a30');g.addColorStop(1,'#020509');x.fillStyle=g;x.fillRect(0,0,768,480);
- x.globalAlpha=.06;x.fillStyle='#38c3ee';for(let i=0;i<480;i+=5)x.fillRect(0,i,768,1);x.globalAlpha=1;
- const ox=lookX*40,oy=-lookY*26,sy=1-blink*.9;
- [[262,'#38c3ee'],[506,'#9fe3fa']].forEach(([cx,col],k)=>{x.save();x.translate(cx+ox,230+oy);x.scale(1,sy);x.shadowColor=k?'#38c3ee':'#0a6cd6';x.shadowBlur=50;x.strokeStyle=col;x.lineWidth=26;x.beginPath();x.ellipse(0,0,58,66,0,0,7);x.stroke();x.shadowBlur=20;x.strokeStyle='#ffffff';x.globalAlpha=.6;x.lineWidth=6;x.beginPath();x.ellipse(0,0,58,66,0,0,7);x.stroke();x.restore()});
- x.globalAlpha=.85;x.fillStyle='#5fd3f5';x.font='700 26px Inter,Arial';x.textAlign='center';x.fillText('MagIA',384,440);x.globalAlpha=1;tex.needsUpdate=true};
-// background glow discs
-const disc=(col,xp,s)=>{const c2=document.createElement('canvas');c2.width=c2.height=256;const y=c2.getContext('2d');const gg=y.createRadialGradient(128,128,0,128,128,128);gg.addColorStop(0,col);gg.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=gg;y.fillRect(0,0,256,256);const tx=new T.CanvasTexture(c2);const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.position.set(xp,1.4,-3);sc.add(m);return m};
-const d1=disc('rgba(56,195,238,.55)',-1.6,6),d2=disc('rgba(10,108,214,.65)',1.7,6.5);
+const rn=new T.WebGLRenderer({antialias:true,alpha:true});rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=.92;host.appendChild(rn.domElement);
+const sc=new T.Scene(),cm=new T.PerspectiveCamera(26,1,.1,60);cm.position.set(.4,1.5,11.2);cm.lookAt(.15,1.15,0);
+sc.add(new T.HemisphereLight(0xbfe6ff,0x05070c,.12));
+const scrL=new T.PointLight(0x38c3ee,9,9);scrL.position.set(-2.6,1.9,1.6);sc.add(scrL);
+const rim=new T.SpotLight(0x0a6cd6,22,14,.6,.5);rim.position.set(3,3.2,-2.5);rim.target.position.set(0,1.4,0);sc.add(rim,rim.target);
+const key=new T.DirectionalLight(0xffe7d6,.35);key.position.set(-1,3,4);sc.add(key);
+const P=new T.Group();P.rotation.y=-.32;P.position.x=.12;sc.add(P);
+const skin=new T.MeshPhysicalMaterial({color:0xb98466,roughness:.6,clearcoat:.1});
+const knit=new T.MeshStandardMaterial({color:0xaeb8c4,roughness:.92});
+const hairM=new T.MeshStandardMaterial({color:0xcfae78,roughness:.95});
+// torso + turtleneck
+const prof=[[0,-1.9],[1.15,-1.9],[1.2,-1],[1.25,-.3],[1.2,.15],[.95,.42],[.55,.56],[0,.6]].map(p=>new T.Vector2(p[0],p[1]));
+const torso=new T.Mesh(new T.LatheGeometry(prof,72),knit);torso.scale.set(1,1,.62);P.add(torso);
+const collar=new T.Mesh(new T.CylinderGeometry(.36,.44,.62,48,1,true),knit);collar.position.y=.82;P.add(collar);
+const fold=new T.Mesh(new T.TorusGeometry(.4,.07,16,48),knit);fold.rotation.x=Math.PI/2;fold.position.y=.6;P.add(fold);
+// head
+const H=new T.Group();H.position.y=1.55;P.add(H);
+const skull=new T.Mesh(new T.SphereGeometry(.56,64,48),skin);skull.scale.set(.88,1.08,.98);H.add(skull);
+const jaw=new T.Mesh(new T.SphereGeometry(.42,48,32),skin);jaw.scale.set(.92,.8,.95);jaw.position.set(0,-.36,.1);H.add(jaw);
+const nose=new T.Mesh(new T.ConeGeometry(.07,.2,24),skin);nose.rotation.x=Math.PI/2.2;nose.position.set(0,-.1,.58);H.add(nose);
+const lip=new T.Mesh(new T.TorusGeometry(.09,.025,12,32,Math.PI),new T.MeshStandardMaterial({color:0xb5776a,roughness:.5}));lip.rotation.z=Math.PI;lip.position.set(0,-.36,.5);H.add(lip);
+[-1,1].forEach(s=>{const e=new T.Mesh(new T.SphereGeometry(.11,24,16),skin);e.scale.set(.5,1,.8);e.position.set(.5*s,-.02,0);H.add(e)});
+// hair: messy cap
+const hg=new T.SphereGeometry(.62,64,48,0,Math.PI*2,0,Math.PI*.52);const pa=hg.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);const n=1+.06*Math.sin(x*18)*Math.cos(z*15)+.04*Math.sin(y*25+x*9);pa.setXYZ(i,x*n,y*n,z*n)}hg.computeVertexNormals();
+const hair=new T.Mesh(hg,hairM);hair.scale.set(.92,1.05,1.02);hair.position.set(0,.06,-.04);hair.rotation.x=-.18;H.add(hair);
+// VR headset
+const rr=(w,h,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const shellM=new T.MeshPhysicalMaterial({color:0xf2f4f7,roughness:.3,clearcoat:1,clearcoatRoughness:.15});
+const shell=new T.Mesh(new T.ExtrudeGeometry(rr(1.12,.5,.2),{depth:.42,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:6,curveSegments:16}),shellM);shell.position.set(0,.14,.18);H.add(shell);
+const visM=new T.MeshPhysicalMaterial({color:0x05070b,roughness:.05,metalness:.6,clearcoat:1,emissive:0x0a3a5c,emissiveIntensity:.6});
+const vis=new T.Mesh(new T.ExtrudeGeometry(rr(1.04,.42,.18),{depth:.04,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:4,curveSegments:16}),visM);vis.position.set(0,.14,.66);H.add(vis);
+const glare=new T.Mesh(new T.PlaneGeometry(.7,.08),new T.MeshBasicMaterial({color:0x9fe3fa,transparent:true,opacity:.35,blending:T.AdditiveBlending}));glare.position.set(-.1,.24,.73);glare.rotation.z=-.08;H.add(glare);
+const strap=new T.Mesh(new T.TorusGeometry(.6,.06,16,64),shellM);strap.rotation.x=Math.PI/2;strap.scale.set(.95,1.06,1);strap.position.set(0,.16,-.02);H.add(strap);
+const led=new T.Mesh(new T.SphereGeometry(.025,12,12),new T.MeshBasicMaterial({color:0x38c3ee}));led.position.set(.45,.3,.69);H.add(led);
+// glow discs
+const disc=(col,x,y,s)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));m.position.set(x,y,-3);sc.add(m);return m};
+const d1=disc('rgba(56,195,238,.5)',-2,1.8,7),d2=disc('rgba(10,108,214,.6)',2.2,1.2,7);
 const fit=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w)return;rn.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};new ResizeObserver(fit).observe(host);fit();
-let px=0,py=0;addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.6)));py=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.3))/(r.height*.6)))},{passive:true});
-let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
-const ck=new T.Clock();const loop=()=>{requestAnimationFrame(loop);if(!vis)return;const t=ck.getElapsedTime();
- head.rotation.y+=(px*.55-head.rotation.y)*.08;head.rotation.x+=(py*.22-head.rotation.x)*.08;head.rotation.z=reduce3?0:Math.sin(t*.8)*.03;
- fig.rotation.y=head.rotation.y*.25;fig.position.y=reduce3?0:Math.sin(t*1.4)*.025;lookX+=(px-lookX)*.1;lookY+=(py-lookY)*.1;
- if(!reduce3){if(t>nextBlink){blink=Math.min(1,blink+.25);if(blink>=1){nextBlink=t+2.5+Math.random()*3}}else blink=Math.max(0,blink-.2)}
- d1.material.opacity=.8+Math.sin(t*1.3)*.2;d2.material.opacity=.8+Math.cos(t*1.1)*.2;glow.intensity=2+Math.sin(t*6)*.15;
- drawFace(t);rn.render(sc,cm)};loop();
+let px=0,py=0;addEventListener('pointermove',e=>{px=(e.clientX/innerWidth)*2-1;py=(e.clientY/innerHeight)*2-1},{passive:true});
+let vis3=true;new IntersectionObserver(es=>{vis3=es[0].isIntersecting}).observe(host);
+const ck=new T.Clock();const loop=()=>{requestAnimationFrame(loop);if(!vis3)return;const t=ck.getElapsedTime();
+ H.rotation.y+=((-px*.18)-H.rotation.y)*.05;H.rotation.x+=((py*.08+.16)-H.rotation.x)*.05;H.rotation.z=reduce3?0:Math.sin(t*.7)*.02;
+ P.position.y=reduce3?0:Math.sin(t*1.3)*.02;
+ const fl=.6+.35*Math.sin(t*2.1)+.15*Math.sin(t*7.3);visM.emissiveIntensity=reduce3?.6:fl;scrL.intensity=8+Math.sin(t*2.1)*2.5;glare.position.x=-.1+Math.sin(t*.8)*.12;
+ led.material.color.setHex((t%2)<1.6?0x38c3ee:0x0b1220);d1.material.opacity=.85+Math.sin(t*1.2)*.15;
+ rn.render(sc,cm)};loop();
 host.classList.add('on');const rvv=document.getElementById('reveal');if(rvv)rvv.classList.add('off');const rh=document.getElementById('rhint');if(rh)rh.remove();
 }catch(e){if(host)host.remove()}}
+/* Pantalla flotante: web de ejemplo interactiva */
+{const hw=document.getElementById('holo');if(hw){const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const hero=hw.closest('.hero');if(!red)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hw.style.setProperty('--hx',(x*10)+'deg');hw.style.setProperty('--hy',(-y*8)+'deg')});
+ const tabs=[...hw.querySelectorAll('.hn b')],views=[...hw.querySelectorAll('.hv')];let k=0;const show=i=>{k=i;tabs.forEach((t,j)=>t.classList.toggle('on',j===i));views.forEach((v,j)=>v.classList.toggle('on',j===i))};
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);clearInterval(tm)}));let tm=red?0:setInterval(()=>show((k+1)%tabs.length),3800);
+ hw.addEventListener('pointerenter',()=>clearInterval(tm));hw.addEventListener('pointerleave',()=>{if(!red){clearInterval(tm);tm=setInterval(()=>show((k+1)%tabs.length),3800)}});
+ hw.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById('reservar')?.scrollIntoView({behavior:'smooth'})));}}
 </script>
 </body>
 </html>
