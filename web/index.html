@@ -334,6 +334,39 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .sol .edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;padding:2px;opacity:var(--go);background:radial-gradient(var(--gr,300px) circle at var(--gx,50%) var(--gy,50%),#fff 0%,#9fe3fa 12%,#38c3ee 30%,rgba(10,108,214,.35) 55%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .sol .edge::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(calc(var(--gr,300px) * .9) circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 70%)}
 @media(prefers-reduced-motion:reduce){.sol .tag,.sol .tag i{animation:none}}
+
+.pform{--paper:#fbf9f4;--ink:#14181f;--line:#e4dfd3;--receipt:#ffffff;--accent:#0a6cd6;--crumple:900ms;--fly:1100ms;--unfold:800ms;--fold:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start;margin-top:clamp(50px,7vw,90px)}
+.pf-head h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.03em}.pf-head p{color:var(--g3);margin-top:10px;font-size:17px}
+.pf-stage{position:relative;min-height:560px;perspective:1400px}
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 0 #fff inset;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(10,108,214,.06) 31px 32px);transform-origin:50% 40%;transition:transform .6s var(--ease),box-shadow .6s;overflow:hidden}
+.paper:hover{transform:rotateX(3deg) rotateY(-2deg);box-shadow:0 40px 70px -24px rgba(0,0,0,.6)}
+.paper .fold{position:absolute;top:0;right:0;width:var(--fold);height:var(--fold);background:linear-gradient(225deg,var(--bg2) 50%,#e6e1d4 50%,#d6cfbf);border-bottom-left-radius:8px;box-shadow:-3px 3px 8px rgba(0,0,0,.18);transition:width .45s var(--ease),height .45s var(--ease)}
+.paper:hover .fold,.paper:focus-within .fold{width:calc(var(--fold) * 2.2);height:calc(var(--fold) * 2.2)}
+.pf-title{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.paper label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#4a4f58}
+.paper input,.paper textarea{font:500 16px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);padding:8px 2px;border-radius:0;outline:none;resize:vertical;transition:border-color .3s,transform .3s var(--ease)}
+.paper input:hover,.paper textarea:hover{transform:translateY(-1px) skewX(-.6deg)}
+.paper input:focus,.paper textarea:focus{border-color:var(--accent)}
+.pf-send{justify-self:start;background:var(--ink);color:#fff;margin-top:6px}
+.pf-send[aria-busy=true]{opacity:.7;pointer-events:none}
+.pf-send[aria-busy=true] span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.pf-err{color:#b42318;font-size:14px}
+.creases{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 30%,rgba(0,0,0,.09) 31%,transparent 33%),linear-gradient(62deg,transparent 45%,rgba(0,0,0,.08) 46%,transparent 48%),linear-gradient(160deg,transparent 58%,rgba(0,0,0,.07) 59%,transparent 61%),linear-gradient(20deg,transparent 20%,rgba(255,255,255,.6) 21%,transparent 23%),linear-gradient(95deg,transparent 70%,rgba(0,0,0,.07) 71%,transparent 73%);mix-blend-mode:multiply}
+.ball{position:absolute;left:50%;top:40%;width:96px;height:96px;margin:-48px;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 30% 28%,#fff 0 10%,transparent 30%),conic-gradient(from 20deg,#f4f1ea,#d9d3c4,#fbf9f4,#cfc8b6,#f1ede4,#d6cfbf,#f4f1ea);box-shadow:inset -10px -12px 20px rgba(0,0,0,.18),0 20px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:auto;cursor:pointer}
+.ball::after{content:"";position:absolute;inset:14%;border-radius:50%;background:linear-gradient(130deg,transparent 40%,rgba(0,0,0,.12) 42%,transparent 45%),linear-gradient(40deg,transparent 55%,rgba(0,0,0,.1) 57%,transparent 60%)}
+.receipt{position:absolute;left:50%;top:0;width:min(400px,100%);transform:translateX(-50%);background:var(--receipt);color:var(--ink);border-radius:14px 14px 0 0;padding:30px 28px 46px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);text-align:center;outline:none;-webkit-mask:radial-gradient(10px at 50% 100%,transparent 98%,#000) 50% 100%/20px 100% repeat-x;mask:radial-gradient(10px at 50% 100%,transparent 98%,#000) 50% 100%/20px 100% repeat-x}
+.receipt .creases{opacity:.55}
+.receipt small{letter-spacing:.25em;font-size:11px;color:var(--accent);font-weight:800}
+.receipt h4{font-size:32px;letter-spacing:-.03em;margin:10px 0 8px}
+.receipt p{color:#4a4f58;font-size:15px}
+.receipt dl{margin:22px 0;border-top:2px dashed #d8dde5;border-bottom:2px dashed #d8dde5;padding:12px 0;display:grid;gap:8px;font-size:14px;text-align:left}
+.receipt dl div{display:flex;justify-content:space-between;gap:12px}.receipt dt{color:#7a808a}.receipt dd{margin:0;font-weight:700}
+.pf-again{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.pf-wa{display:inline-block;margin-bottom:14px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+@media(max-width:900px){.pform{grid-template-columns:1fr}.pf-stage{min-height:600px}}
+@media(max-width:520px){.receipt{padding:24px 18px 40px}.receipt h4{font-size:26px}}
+.soc{display:flex;gap:10px}.soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--g2);border:1px solid var(--line);transition:color .3s,border-color .3s,transform .3s}.soc a:hover{color:#fff;border-color:var(--sky);transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -411,7 +444,6 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="trail strl" aria-hidden="true"></div>
 </article>
 </div>
-<p class="note">Pantallas ilustrativas con datos de ejemplo. Algunas imágenes son referencias de estilo de plantillas públicas.</p>
 </div>
 </section>
 
@@ -447,15 +479,40 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <ul class="crow">
 <li class="rv"><a href="https://wa.me/34614234064"><b>WhatsApp</b><span>+34 614 234 064</span><span class="ar">↗</span></a></li>
 <li class="rv"><a href="tel:+34614234064"><b>Teléfono</b><span>614 234 064</span><span class="ar">↗</span></a></li>
-<li class="rv"><a href="mailto:contactomagiaia@gmail.com"><b>Email</b><span>contactomagiaia@gmail.com</span><span class="ar">↗</span></a></li>
-<li class="rv"><div><b style="color:var(--g3)">Instagram</b><span>Próximamente</span></div></li>
+<li class="rv"><a href="mailto:magiaforbusiness@gmail.com"><b>Email</b><span>magiaforbusiness@gmail.com</span><span class="ar">↗</span></a></li>
+<li class="rv"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener"><b>Instagram</b><span>@magiaforbusiness</span><span class="ar">↗</span></a></li>
+<li class="rv"><a href="https://www.tiktok.com/@magiaforbusiness" target="_blank" rel="noopener"><b>TikTok</b><span>@magiaforbusiness</span><span class="ar">↗</span></a></li>
 </ul>
-<p class="note">Correo de ejemplo, pendiente de crear.</p>
+<div class="pform rv" id="pform">
+<div class="pf-head"><h3>Cuéntanos tu idea</h3><p>Te respondemos en menos de 24 horas.</p></div>
+<div class="pf-stage" id="pfStage">
+<form class="paper" id="paper" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<input type="hidden" name="form-name" value="contacto"><p hidden><label>No rellenar <input name="bot-field"></label></p>
+<span class="fold" aria-hidden="true"></span><span class="creases" aria-hidden="true"></span>
+<b class="pf-title">Nuevo mensaje</b>
+<label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+<label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+<label>Mensaje<textarea name="mensaje" rows="4" required placeholder="Quiero una web para mi negocio…"></textarea></label>
+<button type="submit" class="pill pf-send"><span>Enviar mensaje</span></button>
+<p class="pf-err" id="pfErr" role="alert" hidden></p>
+</form>
+<div class="ball" id="ball" aria-hidden="true"></div>
+<div class="receipt" id="receipt" role="status" aria-live="polite" hidden tabindex="-1">
+<span class="creases" aria-hidden="true"></span>
+<small>RECIBO · MAGIA</small>
+<h4 id="rcT">¡Gracias!</h4>
+<p id="rcM">Hemos recibido tu mensaje. Te respondemos en menos de 24 horas.</p>
+<dl><div><dt>Fecha</dt><dd id="rcD"></dd></div><div><dt>Asunto</dt><dd>Consulta desde la web</dd></div><div><dt>Estado</dt><dd id="rcS">Recibido ✓</dd></div><div><dt>Nº</dt><dd id="rcN"></dd></div></dl>
+<a class="pf-wa" id="rcWa" href="#" target="_blank" rel="noopener" hidden>Enviar por WhatsApp ↗</a>
+<button type="button" class="pf-again" id="rcAgain">Escribir otro mensaje</button>
+</div>
+</div>
+</div>
 </div>
 </section>
 </main>
 
-<footer><span>© 2026 MagIA. Todos los derechos reservados.</span><span>Demos vida a tus ideas ✦</span></footer>
+<footer><span>© 2026 MagIA. Todos los derechos reservados.</span><span class="soc"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener" aria-label="Instagram de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@magiaforbusiness" target="_blank" rel="noopener" aria-label="TikTok de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 3c.4 2.2 1.9 3.8 4.2 4v3.1c-1.5 0-2.9-.4-4.2-1.2v6.4a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3h3Z"/></svg></a><a href="mailto:magiaforbusiness@gmail.com" aria-label="Email de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></span><span>Demos vida a tus ideas ✦</span></footer>
 
 <nav class="dock" aria-label="Secciones">
 <a href="#inicio" data-s="inicio">Inicio</a>
@@ -599,7 +656,7 @@ const runPulse=t=>{if(innerWidth>700){pulses.forEach(q=>{const p=segEls[q.seg];i
 requestAnimationFrame(runPulse);
 
 
-{const POOLS=[["es/tienda", "nayade", "est/e01", "es/inmo", "filo", "est/e02", "es/clinica", "maffia", "est/e03", "es/restaurante", "enfoque", "est/e04", "es/gym", "mariasanchez", "est/e05", "es/abogados", "escuela", "est/e06", "es/hotel", "cvenfoque", "est/e07", "es/saas", "calculadora", "est/e08", "est/e09", "est/e10", "est/e11", "est/e12", "est/e13", "est/e14", "est/e15", "est/e16", "est/e17", "est/e18", "est/e19", "est/e20", "est/e21", "est/e22", "est/e23", "est/e24", "est/e25", "est/e26", "est/e27", "est/e28", "est/e29", "est/e30", "est/e31", "est/e32", "est/e33", "est/e34", "est/e35", "est/e36", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44", "est/e45", "est/e46", "est/e47", "est/e48"], ["es/crm-panel", "kasafy", "est/e49", "es/crm-embudo", "okrenta", "est/e50", "es/automatizacion", "calculadorapro", "est/e51", "es/whatsapp", "broker", "est/e52", "es/app-reservas", "est/e53", "es/crm-clientes", "est/e54", "est/e55", "est/e56", "est/e57", "est/e58", "est/e59", "est/e60", "est/e61", "est/e62", "est/e63", "est/e64", "est/e65", "est/e66", "est/e67", "est/e68", "est/e69", "est/e70", "est/e71", "est/e72", "est/e73", "est/e74", "est/e75", "est/e76", "est/e77", "est/e78", "est/e79", "est/e80", "est/e81", "est/e82", "est/e83", "est/e84", "est/e85", "est/e86", "est/e87", "est/e88", "est/e89", "est/e90", "est/e91", "est/e92", "est/e93", "est/e94", "est/e95", "est/e96", "est/e97", "est/e98"], ["es/mk-anuncios", "es/mk-instagram", "es/mk-google", "es/mk-calendario", "es/mk-email", "est/e01", "est/e02", "est/e03", "est/e04", "est/e05", "est/e06", "est/e07", "est/e08", "est/e09", "est/e10", "enfoque", "mariasanchez"], ["es/vd-editor", "es/vd-reels", "es/vd-antes-despues", "es/vd-youtube", "es/vd-resultados", "es/whatsapp", "es/gym", "es/restaurante", "es/hotel", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44"]],SCR=[["es/tienda", "nayade", "es/inmo", "filo", "es/clinica", "maffia", "es/restaurante", "enfoque", "es/gym", "mariasanchez", "es/abogados", "escuela", "es/hotel", "cvenfoque", "es/saas", "calculadora"], ["es/crm-panel", "es/crm-embudo", "es/crm-clientes", "es/automatizacion", "kasafy", "es/whatsapp", "okrenta", "es/app-reservas"], ["es/mk-anuncios", "es/mk-instagram", "es/mk-google", "es/mk-calendario", "es/mk-email"], ["es/vd-editor", "es/vd-reels", "es/vd-antes-despues", "es/vd-youtube", "es/vd-resultados"]];
+{const POOLS=[["es/tienda", "nayade", "est/e01", "es/inmo", "filo", "est/e02", "es/clinica", "maffia", "est/e03", "es/restaurante", "enfoque", "est/e04", "es/gym", "mariasanchez", "est/e05", "es/abogados", "escuela", "est/e06", "es/hotel", "cvenfoque", "est/e07", "es/saas", "calculadora", "est/e08", "est/e09", "est/e10", "est/e11", "est/e12", "est/e13", "est/e14", "est/e15", "est/e16", "est/e17", "est/e18", "est/e19", "est/e20", "est/e21", "est/e22", "est/e23", "est/e24", "est/e25", "est/e26", "est/e27", "est/e28", "est/e29", "est/e30", "est/e31", "est/e32", "est/e33", "est/e34", "est/e35", "est/e36", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44", "est/e45", "est/e46", "est/e47", "est/e48"], ["es/crm-panel", "kasafy", "est/e49", "es/crm-embudo", "okrenta", "est/e50", "es/automatizacion", "calculadorapro", "est/e51", "es/whatsapp", "broker", "est/e52", "es/app-reservas", "est/e53", "es/crm-clientes", "est/e54", "est/e55", "est/e56", "est/e57", "est/e58", "est/e59", "est/e60", "est/e61", "est/e62", "est/e63", "est/e64", "est/e65", "est/e66", "est/e67", "est/e68", "est/e69", "est/e70", "est/e71", "est/e72", "est/e73", "est/e74", "est/e75", "est/e76", "est/e77", "est/e78", "est/e79", "est/e80", "est/e81", "est/e82", "est/e83", "est/e84", "est/e85", "est/e86", "est/e87", "est/e88", "est/e89", "est/e90", "est/e91", "est/e92", "est/e93", "est/e94", "est/e95", "est/e96", "est/e97", "est/e98"], ["es/mk-posts", "es/mk-meta", "es/mk-historias", "es/mk-estrategia", "es/mk-anuncios", "es/mk-instagram", "es/mk-google", "es/mk-calendario", "es/mk-email"], ["es/vd-reels-reales", "es/vd-antes-despues-real", "es/vd-editor-real", "es/vd-subtitulos", "es/vd-reels", "es/vd-youtube", "es/vd-editor", "es/vd-resultados", "es/vd-antes-despues"]],SCR=[["es/tienda", "nayade", "es/inmo", "filo", "es/clinica", "maffia", "es/restaurante", "enfoque", "es/gym", "mariasanchez", "es/abogados", "escuela", "es/hotel", "cvenfoque", "es/saas", "calculadora"], ["es/crm-panel", "es/crm-embudo", "es/crm-clientes", "es/automatizacion", "kasafy", "es/whatsapp", "okrenta", "es/app-reservas"], ["es/mk-meta", "es/mk-posts", "es/mk-historias", "es/mk-estrategia", "es/mk-anuncios", "es/mk-instagram"], ["es/vd-editor-real", "es/vd-reels-reales", "es/vd-antes-despues-real", "es/vd-subtitulos", "es/vd-youtube"]];
 document.querySelectorAll('.sols .tag').forEach(t=>{let n=0;t.innerHTML=t.innerHTML.split('<br>').map(line=>[...line].map(c=>c===' '?' ':`<i style="--d:${(n++)*.06}s">${c.replace('&','&amp;')}</i>`).join('')).join('<br>')});
 document.querySelectorAll('.sols .sol').forEach((sol,k)=>{const mbp=sol.querySelector('.mbp');if(!mbp)return;const pool=POOLS[k],scr=SCR[k],tr=sol.querySelector('.strl'),tiles=[...sol.querySelectorAll('.ft')];
 const edge=document.createElement('span');edge.className='edge';edge.setAttribute('aria-hidden','true');sol.appendChild(edge);
@@ -617,6 +674,7 @@ sol.addEventListener('pointerenter',()=>{to=1;if(!reduce)lqt=34;kick()});
 sol.addEventListener('pointerleave',()=>{to=0;kick()});
 sol.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){const r=sol.getBoundingClientRect();tx=gx=(e.clientX-r.left)/r.width;ty=gy=(e.clientY-r.top)/r.height;to=1;if(!reduce)lqt=36;kick();setTimeout(()=>{to=0;kick()},1600)}});
 let si=0,front=sol.querySelector('.sa'),back=sol.querySelector('.sb'),pi=8,ti=0,lx=-999,ly=-999,tid=0,sw=null;
+if(front.getAttribute('src')!==`img/${scr[0]}.jpg`){front.src=`img/${scr[0]}.jpg`;back.src=`img/${scr[1]}.jpg`}tiles.forEach((t,i)=>{const u=`img/${pool[(i+1)%pool.length]}.jpg`;if(t.getAttribute('src')!==u)t.src=u});
 setInterval(()=>{if(reduce)return;si=(si+1)%scr.length;back.src=`img/${scr[si]}.jpg`;back.classList.remove('off');front.classList.add('off');[front,back]=[back,front]},3200);
 const swap=()=>{const t=tiles[ti++%tiles.length];t.classList.add('sw');setTimeout(()=>{t.src=`img/${pool[pi++%pool.length]}.jpg`;t.onload=()=>t.classList.remove('sw')},280)};
 sol.addEventListener('pointerenter',()=>{sol.classList.add('live');if(!reduce&&!sw)sw=setInterval(swap,900)});
@@ -725,6 +783,46 @@ build('all');addEventListener('resize',()=>build(document.querySelector('#ef [ar
 const strip=document.getElementById('estr'),half=Math.ceil(EST.length/2);
 [EST.slice(0,half),EST.slice(half)].forEach((arr,r)=>{const row=document.createElement('div');row.className='row'+(r?' r2':'');row.style.setProperty('--t',(arr.length*3.2)+'s');
  [...arr,...arr].forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ver estilo '+it.n);if(i>=arr.length){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}b.innerHTML=`<img src="img/est/${it.f}" alt="" loading="lazy" decoding="async">`;b.onclick=()=>openE(it);row.appendChild(b)});strip.appendChild(row)});
+}
+
+{/* Formulario de papel */
+const CFG={crumple:900,fly:1100,unfold:800,returnFlight:true,thanksTitle:n=>`¡Gracias, ${n}!`,thanksMsg:'Hemos recibido tu mensaje. Te respondemos en menos de 24 horas.'};
+const paper=document.getElementById('paper'),ball=document.getElementById('ball'),rc=document.getElementById('receipt'),btn=paper.querySelector('.pf-send'),err=document.getElementById('pfErr'),stage=document.getElementById('pfStage');
+const onNetlify=/netlify\.app$/.test(location.hostname)||document.documentElement.dataset.forms==='on';
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let flying=null,caught=false;
+const play=async(name,viaWa,msg)=>{
+ document.getElementById('rcT').textContent=CFG.thanksTitle(name.split(' ')[0]||'');
+ document.getElementById('rcM').textContent=viaWa?'Tu mensaje está listo. Pulsa el botón para enviarlo por WhatsApp y te respondemos enseguida.':CFG.thanksMsg;
+ document.getElementById('rcS').textContent=viaWa?'Listo para enviar':'Recibido ✓';
+ document.getElementById('rcD').textContent=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'});
+ document.getElementById('rcN').textContent='MG-'+String(Date.now()).slice(-6);
+ const wa=document.getElementById('rcWa');wa.hidden=!viaWa;if(viaWa)wa.href='https://wa.me/34614234064?text='+encodeURIComponent(msg);
+ if(reduce){paper.hidden=true;rc.hidden=false;rc.focus();return}
+ const cr=paper.querySelector('.creases');
+ [...paper.children].forEach(c=>{if(!c.classList.contains('creases'))c.animate([{opacity:1},{opacity:0}],{duration:CFG.crumple*.4,fill:'forwards'})});
+ cr.animate([{opacity:0},{opacity:1}],{duration:CFG.crumple*.6,fill:'forwards'});
+ await paper.animate([{transform:'none',borderRadius:'18px'},{transform:'scale(.75,.6) rotate(-6deg) skewX(4deg)',borderRadius:'60px',offset:.35},{transform:'scale(.4,.34) rotate(-40deg)',borderRadius:'45%',offset:.7},{transform:'scale(.16) rotate(-120deg)',borderRadius:'50%'}],{duration:CFG.crumple,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;
+ paper.style.visibility='hidden';ball.style.opacity=1;
+ const out=[{transform:'translate(0,0) rotate(0) scale(1)'},{transform:'translate(30px,-40px) scale(1.1,.9)',offset:.12},{transform:'translate(120px,-240px) rotate(300deg) scale(.8)',offset:.5}];
+ const back=[{transform:'translate(40px,-80px) rotate(560deg) scale(.95)',offset:.8},{transform:'translate(0,10px) rotate(700deg) scale(1.15,.85)',offset:.92},{transform:'translate(0,0) rotate(720deg) scale(1)'}];
+ caught=false;flying=ball.animate(CFG.returnFlight?[...out,...back]:[...out,{transform:'translate(0,-20px) rotate(400deg)'},{transform:'translate(0,0) rotate(420deg)'}],{duration:CFG.fly,easing:'ease-in-out',fill:'forwards'});
+ await flying.finished.catch(()=>{});flying=null;
+ ball.style.opacity=0;ball.getAnimations().forEach(a=>a.cancel());rc.hidden=false;
+ const rcr=rc.querySelector('.creases');rcr.animate([{opacity:1},{opacity:.55}],{duration:CFG.unfold,fill:'forwards'});
+ await rc.animate([{transform:'translateX(-50%) scale(.12) rotate(200deg)',borderRadius:'50%',opacity:.6},{transform:'translateX(-50%) scale(.6,.4) rotate(40deg)',borderRadius:'40px',offset:.5},{transform:'translateX(-50%) scale(1.03) rotate(-2deg)',borderRadius:'14px 14px 0 0',offset:.85},{transform:'translateX(-50%)',opacity:1}],{duration:CFG.unfold,easing:'cubic-bezier(.2,.8,.2,1)'}).finished;
+ rc.focus({preventScroll:true})};
+ball.addEventListener('click',()=>{if(flying&&!caught){caught=true;flying.finish()}});
+paper.addEventListener('submit',async e=>{e.preventDefault();err.hidden=true;
+ if(!paper.checkValidity()){err.textContent='Revisa los campos: nombre, un correo válido y tu mensaje.';err.hidden=false;paper.querySelector(':invalid')?.focus();return}
+ const fd=new FormData(paper),name=(fd.get('nombre')||'').trim(),msg=`Hola MagIA, soy ${name} (${fd.get('email')}). ${fd.get('mensaje')}`;
+ btn.setAttribute('aria-busy','true');btn.querySelector('span').firstChild.nodeValue='Enviando';
+ try{
+  if(onNetlify){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});if(!r.ok)throw new Error(r.status);await play(name,false,msg)}
+  else{await wait(500);await play(name,true,msg)}
+ }catch(x){err.innerHTML='No se ha podido enviar. <a href="https://wa.me/34614234064?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Escríbenos por WhatsApp ↗</a>';err.hidden=false}
+ finally{btn.removeAttribute('aria-busy');btn.querySelector('span').firstChild.nodeValue='Enviar mensaje'}});
+document.getElementById('rcAgain').addEventListener('click',()=>{rc.hidden=true;paper.reset();paper.getAnimations({subtree:true}).forEach(a=>a.cancel());paper.style.visibility='';paper.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:400});paper.querySelector('input[name=nombre]').focus()});
 }
 }
 </script>

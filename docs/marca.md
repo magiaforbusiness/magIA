@@ -26,7 +26,9 @@ Estrella de cuatro puntas (la magia) formada por cinco nodos conectados (la IA y
 
 ## Correo
 
-- **En la web (ejemplo):** `contactomagiaia@gmail.com` (pendiente de crear y confirmar).
+- **Correo oficial:** `magiaforbusiness@gmail.com`
+- **Instagram:** https://www.instagram.com/magiaforbusiness/
+- **TikTok:** https://www.tiktok.com/@magiaforbusiness
 - **Teléfono y WhatsApp:** +34 614 234 064.
 - **Alternativas por orden:** `magia.agencia@gmail.com`, `magiaiacontacto@gmail.com`, `infomagiaia@gmail.com`, `magiaia.digital@gmail.com`, `magiaia.online@gmail.com`.
 - Gmail ignora los puntos y las mayúsculas: `magia.agencia` y `magiaagencia` son la misma cuenta.

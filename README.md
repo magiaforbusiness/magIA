@@ -20,7 +20,7 @@ Este repositorio reúne todo el material para lanzar la agencia.
 
 ## Pendiente antes de publicar
 
-- [ ] Crear el correo definitivo (la web pone `contactomagiaia@gmail.com` como ejemplo).
+- [x] Correo: `magiaforbusiness@gmail.com` · Instagram y TikTok: `@magiaforbusiness`.
 - [x] Teléfono y WhatsApp: +34 614 234 064.
 - [x] El formulario prepara un mensaje de WhatsApp con lo que escribe el cliente.
 - [x] Proyectos: 8 webs reales enlazadas en la sección «Proyectos».
