@@ -586,6 +586,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 @keyframes cxjump{50%{transform:translateY(-26px) rotate(-10deg) scale(1.1)}}
 @media(max-width:560px){.cxm.bot{margin-left:0}.cxchips{padding-left:22px}.cxin{padding-left:16px}.cxbot{left:auto;right:12px;bottom:78px;width:48px}}
 @media(prefers-reduced-motion:reduce){.chatx::before,.cxbot,.mbot *{animation:none!important}}
+.cxbot.is3d{width:84px;aspect-ratio:5/6;left:6px;bottom:8px;filter:drop-shadow(0 10px 18px rgba(56,195,238,.5))}.cxbot.is3d canvas{position:absolute;inset:-14% -14% 0;width:128%;height:114%}
 </style>
 </head>
 <body>
@@ -816,13 +817,14 @@ const halo=new T.Mesh(new T.TorusGeometry(.75,.03,12,64),glow);halo.rotation.x=M
 const halo2=new T.Mesh(new T.RingGeometry(.2,.9,48),new T.MeshBasicMaterial({color:0x38c3ee,transparent:true,opacity:.12,side:T.DoubleSide}));halo2.rotation.x=-Math.PI/2;halo2.position.y=-1.92;R.add(halo2);
 const pg3=new T.BufferGeometry(),pn=60,pp=new Float32Array(pn*3);for(let i=0;i<pn;i++){pp[i*3]=(Math.random()-.5)*3.4;pp[i*3+1]=Math.random()*3.6-2;pp[i*3+2]=(Math.random()-.5)*2}pg3.setAttribute('position',new T.BufferAttribute(pp,3));const motes=new T.Points(pg3,new T.PointsMaterial({color:0x9fe3fa,size:.04,transparent:true,opacity:.8}));sc.add(motes);
 const fit3=()=>{const c=rn.domElement,w=c.clientWidth,h=c.clientHeight;if(!w)return;rn.setSize(w,h,false);cm.aspect=w/h;cm.updateProjectionMatrix()};new ResizeObserver(fit3).observe(b3);fit3();
+const cbx=document.querySelector('.cxbot');let rn2=null,cm2=null,cbVis=false;if(cbx){try{rn2=new T.WebGLRenderer({antialias:true,alpha:true});rn2.setPixelRatio(Math.min(devicePixelRatio,2));rn2.outputEncoding=T.sRGBEncoding;cbx.innerHTML='';cbx.appendChild(rn2.domElement);cbx.classList.add('is3d');cm2=cm.clone();const f2=()=>{const w=cbx.clientWidth,h=cbx.clientHeight;if(!w)return;rn2.setSize(w,h,false);cm2.aspect=w/h;cm2.updateProjectionMatrix()};new ResizeObserver(f2).observe(cbx);f2();new IntersectionObserver(es=>{cbVis=es[0].isIntersecting}).observe(cbx)}catch(e){rn2=null}}
 let px=0,py=0;addEventListener('pointermove',e=>{const r=b3.getBoundingClientRect();px=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/400));py=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height*.35))/400))},{passive:true});
 const ck=new T.Clock();const loop3=()=>{const t=ck.getElapsedTime();R.position.y=reduce?0:Math.sin(t*1.6)*.08;
 head.rotation.y+=(px*.7-head.rotation.y)*.12;head.rotation.x+=(py*.45-head.rotation.x)*.12;body.rotation.y=head.rotation.y*.35;core.rotation.y=body.rotation.y;
 const bl=(t%4.2)>4.05?.15:1;eL.scale.y=eR.scale.y=.17*bl;
 hands[0].position.y=-.9+Math.sin(t*2)*.06;hands[1].position.y=-.9+Math.cos(t*2)*.06+(wave3>0?Math.sin(wave3*9)*.25+.45:0);if(wave3>0)wave3=Math.max(0,wave3-.016);
 halo.rotation.z=t*.8;star.rotation.y=t*1.5;motes.rotation.y=t*.08;
-rn.render(sc,cm);requestAnimationFrame(loop3)};loop3();
+rn.render(sc,cm);if(rn2&&cbVis)rn2.render(sc,cm2);requestAnimationFrame(loop3)};loop3();
 window.__wave3=()=>{wave3=1.2};
 }catch(e){}
 
@@ -978,7 +980,7 @@ const send=async()=>{if(busy)return;busy=true;chips.innerHTML='<span class="send
  try{if(SHEET_URL){await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)})}
   else{const o=Object.fromEntries(fd);o._subject='Nuevo contacto en la web MagIA: '+data.nombre;o._template='table';o._captcha='false';const r=await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status)}
   if(onNetlify){const f2=new FormData(document.querySelector('form[name=contacto][hidden]'));Object.entries(data).forEach(([k,v])=>f2.set(k,v));fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f2)}).catch(()=>{})}
-  box.classList.add('sent');chips.innerHTML='';await say(`¡Enviado! 🚀 Ya tenemos tu mensaje, ${data.nombre.split(' ')[0]}. Te escribimos muy pronto.`);
+  box.classList.add('sent');if(window.__wave3)window.__wave3();chips.innerHTML='';await say(`¡Enviado! 🚀 Ya tenemos tu mensaje, ${data.nombre.split(' ')[0]}. Te escribimos muy pronto.`);
   chips.innerHTML='<button type="button" class="redo">Enviar otro mensaje</button>'}
  catch(x){const msg=`Hola MagIA, soy ${data.nombre} (${data.email}${data.telefono?', '+data.telefono:''}). ${data.mensaje}`;await say('Uy, no he podido enviarlo. Escríbenos por WhatsApp y te atendemos enseguida:');chips.innerHTML=`<a class="go" href="https://wa.me/34614234064?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="redo">Volver a intentarlo</button>`}
  busy=false};
