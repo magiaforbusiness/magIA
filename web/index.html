@@ -543,6 +543,12 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .sky{top:calc(7% - 34px)}
 @media(max-width:700px){.c3d{display:contents}.c3d::before{display:none}}
 @media(prefers-reduced-motion:reduce){.c3d,.c3d::before{animation:none}}
+
+.shero{position:relative;text-align:center;padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,70px);margin-bottom:clamp(30px,4vw,50px);isolation:isolate}
+.shero canvas{position:absolute;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);z-index:-1;pointer-events:none;-webkit-mask:radial-gradient(ellipse at 50% 50%,#000 40%,transparent 75%);mask:radial-gradient(ellipse at 50% 50%,#000 40%,transparent 75%)}
+.stitle{font-weight:900;font-size:clamp(52px,11vw,168px);letter-spacing:-.05em;line-height:.88;margin:0;color:#fff;text-shadow:0 0 40px rgba(56,195,238,.15)}
+.stitle span{background:linear-gradient(90deg,#9fe3fa,#38c3ee 50%,#0a6cd6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(56,195,238,.45))}
+.shero p{color:var(--g2);font-size:clamp(16px,1.6vw,20px);margin-top:20px}
 </style>
 </head>
 <body>
@@ -594,7 +600,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 
 <section class="band sols" id="soluciones">
 <div class="wrap">
-<div class="head2 rv"><h2>Soluciones</h2><p>Cuatro formas de hacer crecer tu negocio. Combínalas o empieza por una.</p></div>
+<div class="shero rv"><canvas id="snet" aria-hidden="true"></canvas><h2 class="stitle">SOLU<span>CIONES</span></h2><p>Cuatro formas de hacer crecer tu negocio. Combínalas o empieza por una.</p></div>
 <div class="stack">
 <article class="sol" id="sol-web">
 <span class="tag">Web a medida<br>+ inteligencia artificial</span>
@@ -1017,6 +1023,16 @@ pp.addEventListener('pointerleave',()=>{tx=ty=0;tg=0;k()});pp.addEventListener('
 
 {const c3=document.getElementById('c3d'),cl=document.getElementById('climb');if(c3&&cl&&!reduce){let tx=0,ty=0,x=0,y=0,run=false;const lp=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;c3.style.setProperty('--ctx',(x*14).toFixed(2)+'deg');c3.style.setProperty('--cty',(-y*10).toFixed(2)+'deg');if(Math.abs(tx-x)+Math.abs(ty-y)>.001)requestAnimationFrame(lp);else run=false};
 cl.addEventListener('pointermove',e=>{const r=cl.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;if(!run){run=true;requestAnimationFrame(lp)}});cl.addEventListener('pointerleave',()=>{tx=ty=0;if(!run){run=true;requestAnimationFrame(lp)}})}}
+
+{const cv=document.getElementById('snet');if(cv){const cx=cv.getContext('2d');let W=0,H=0,pts=[],mx=-999,my=-999,vis=false;
+const fit=()=>{const d=Math.min(devicePixelRatio,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(120,W*H/9000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,b:Math.random()<.5}))};
+const draw=()=>{cx.clearRect(0,0,W,H);for(const p of pts){if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*1.2;p.y+=dy/d*1.2}}}
+ for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){cx.strokeStyle=(a.b&&b.b)?`rgba(56,195,238,${(1-d/110)*.45})`:`rgba(255,255,255,${(1-d/110)*.22})`;cx.lineWidth=.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+ for(const p of pts){cx.fillStyle=p.b?'#38c3ee':'#fff';cx.shadowColor=p.b?'#38c3ee':'#fff';cx.shadowBlur=6;cx.beginPath();if(p.r>1.8){const r=p.r*2;cx.moveTo(p.x,p.y-r);cx.lineTo(p.x+r*.28,p.y-r*.28);cx.lineTo(p.x+r,p.y);cx.lineTo(p.x+r*.28,p.y+r*.28);cx.lineTo(p.x,p.y+r);cx.lineTo(p.x-r*.28,p.y+r*.28);cx.lineTo(p.x-r,p.y);cx.lineTo(p.x-r*.28,p.y-r*.28)}else cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.shadowBlur=0;
+ if(vis&&!reduce)requestAnimationFrame(draw)};
+fit();addEventListener('resize',fit);
+const host=cv.parentElement;host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});host.addEventListener('pointerleave',()=>{mx=my=-999});
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(draw)}vis=v;if(reduce)draw()}).observe(cv)}}
 }
 </script>
 </body>
