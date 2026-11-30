@@ -636,6 +636,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 const projects=[
 {n:'Náyade Inmobiliaria',t:'Web de inmobiliaria boutique',i:'nayade',u:'https://nayadesinmobiliaria.netlify.app/'},
 {n:'Maffia Revolution',t:'Web de barbería con reservas',i:'maffia',u:'https://maffiarevolutionbarber.netlify.app/'},
+{n:'FILO Peluqueros',t:'Web de peluquería y barbería',i:'filo',u:'https://filoexperience.netlify.app/'},
 {n:'El Enfoque Studio',t:'Web de agencia de marketing',i:'enfoque',u:'https://elenfoquestudio.netlify.app/'},
 {n:'María Sánchez Inmobiliaria',t:'Web de asesoría inmobiliaria',i:'mariasanchez',u:'https://mariasanchezinmobiliaria.netlify.app/'},
 {n:'Escuela Inmobiliaria',t:'Web de formación online',i:'escuela',u:'https://escuelainmobiliaria.netlify.app/'},
@@ -729,7 +730,7 @@ if(!reduce)requestAnimationFrame(drawNet)};
 requestAnimationFrame(drawNet);
 if(reduce)hero.addEventListener('pointermove',()=>requestAnimationFrame(drawNet));
 
-const imgs=['nayade','maffia','enfoque','mariasanchez','escuela','cvenfoque','calculadora','broker','kasafy','okrenta','calculadorapro'].map(n=>`img/${n}.jpg`);imgs.forEach(u=>{const im=new Image();im.src=u});
+const imgs=['nayade','filo','maffia','enfoque','mariasanchez','escuela','cvenfoque','calculadora','broker','kasafy','okrenta','calculadorapro'].map(n=>`img/${n}.jpg`);imgs.forEach(u=>{const im=new Image();im.src=u});
 const trail=document.getElementById('trail');let lastX=-999,lastY=-999,idx=0,shown=false;
 if(!reduce&&matchMedia('(hover: hover)').matches){
 hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=hero.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-lastX,y-lastY)<90)return;lastX=x;lastY=y;

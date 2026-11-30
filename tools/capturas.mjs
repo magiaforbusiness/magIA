@@ -10,6 +10,7 @@ const sitios = [
   ['cvenfoque', 'https://cvenfoque.netlify.app/'],
   ['kasafy', 'https://kasafy.base44.app'],
   ['okrenta', 'https://okrenta.base44.app'],
+  ['filo', 'https://filoexperience.netlify.app/'],
   ['calculadorapro', 'https://maria-sanchez-calculadora-39416e22.base44.app'],
 ];
 const browser = await chromium.launch();
