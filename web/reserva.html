@@ -161,12 +161,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <script>
 /* PAGO: pega aquí tu enlace de pago de Stripe (Payment Link). Mientras esté vacío, la reserva se envía por WhatsApp. */
 const PAY_URL='';
+/* Hoja de contactos: pega la misma URL /exec de Google Apps Script que en index.html */
+const SHEET_URL='';
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const onNetlify=/netlify\.app$/.test(location.hostname);
 document.querySelectorAll('form.order').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('.buy'),lab=btn.querySelector('span');err.hidden=true;
  if(!f.checkValidity()){err.textContent='Necesitamos un correo válido y que aceptes el uso de tus datos.';err.hidden=false;f.querySelector(':invalid')?.focus();return}
  const fd=new FormData(f);btn.setAttribute('aria-busy','true');lab.firstChild.nodeValue='Preparando el pago';
+ fd.set('pagina',location.href);fd.set('mensaje','RESERVA WEB 777 € · '+fd.get('tipo'));
+ try{if(SHEET_URL)await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)});else{const o=Object.fromEntries(fd);delete o['form-name'];delete o['bot-field'];o._subject='Nueva reserva de web 777 €: '+o.email;o._template='table';o._captcha='false';await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})}}catch(x){}
  try{if(onNetlify){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});if(!r.ok)throw 0}}catch(x){}
  if(PAY_URL){const u=new URL(PAY_URL);u.searchParams.set('prefilled_email',fd.get('email'));location.href=u.toString();return}
  const msg=`Hola MagIA, quiero reservar mi web por 777 €.\nCorreo: ${fd.get('email')}\nNombre: ${fd.get('nombre')||'-'}\nTeléfono: ${fd.get('telefono')||'-'}\nNecesito: ${fd.get('tipo')}`;

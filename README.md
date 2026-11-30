@@ -30,3 +30,9 @@ Este repositorio reúne todo el material para lanzar la agencia.
 ## Compartir con un compañero
 
 Settings › Collaborators › Add people › escribe su usuario o correo de GitHub.
+
+## Formulario de contacto → correo + hoja de cálculo
+- Hoja en Google Drive: «MagIA · Contactos de la web» (https://docs.google.com/spreadsheets/d/1EkX9xTD4yo-Bts_XUoaa4AcmMKIVRbFcAuOmc7ZUj8c).
+- Código para pegar en la hoja (Extensiones → Apps Script): `tools/contactos-apps-script.gs`. Instrucciones dentro del archivo.
+- Después, pega la URL `/exec` en `const SHEET_URL=''` de `web/index.html` y `web/reserva.html`.
+- Mientras esté vacía, los mensajes llegan al correo `magiaforbusiness@gmail.com` mediante FormSubmit (la primera vez hay que activar el aviso desde el correo que envían).
