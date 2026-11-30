@@ -303,6 +303,19 @@ dialog#pdlg::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .botw{width:170px}
 @media(max-width:900px){.botw{width:140px}}
 @media(prefers-reduced-motion:reduce){.seg{animation:none!important}}
+.cover img{animation:pan 14s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes pan{0%,12%{object-position:top}88%,100%{object-position:bottom}}
+.cover:hover img{animation-play-state:paused}
+.insp2{margin-top:clamp(70px,9vw,120px)}
+.igrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ic{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));transition:border-color .3s,transform .4s var(--ease)}
+.ic:hover{border-color:var(--sky);transform:translateY(-3px)}
+.ic b{font-size:17px}
+.ic span{color:var(--g3);font-size:13px}
+.ic em{font-style:normal;color:var(--sky);font-size:12px;font-weight:700;margin-top:auto;padding-top:8px}
+@media(max-width:1000px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.igrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cover img{animation:none}}
 </style>
 </head>
 <body>
@@ -401,6 +414,12 @@ dialog#pdlg::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 <div class="pf" id="pf" role="group" aria-label="Filtrar modelos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="web" aria-pressed="false">Webs</button><button type="button" data-f="app" aria-pressed="false">Apps y CRM</button></div>
 <div class="grid" id="grid"></div>
 <p class="note">Cada modelo incluye el prompt con el que se creó. Pídelo por WhatsApp y te lo enviamos, o lo adaptamos nosotros a tu negocio.</p>
+<div class="insp2" id="inspiracion">
+<div class="head2 rv"><h2>Inspiración</h2><p>Webs, plantillas y productos digitales seleccionados de Framer, Godly y Awwwards. Es el nivel de diseño en el que nos fijamos para crear los nuestros.</p></div>
+<div class="pf" id="if" role="group" aria-label="Filtrar inspiración"><button type="button" data-f="web" aria-pressed="true">Webs</button><button type="button" data-f="app" aria-pressed="false">Apps y SaaS</button><button type="button" data-f="ia" aria-pressed="false">Plataformas IA</button></div>
+<div class="igrid" id="igrid"></div>
+<p class="note">Enlaces externos a trabajos de terceros, propiedad de sus autores. Se muestran solo como referencia de estilo; no son proyectos de MagIA.</p>
+</div>
 </div>
 </div>
 </section>
@@ -627,9 +646,39 @@ const projects=[
 {n:'OKRENTA',t:'App de solvencia de inquilinos',k:'app',i:'okrenta',u:'https://okrenta.base44.app'},
 {n:'Calculadora Pro',t:'App de rentabilidad con impuestos',k:'app',i:'calculadorapro',u:'https://maria-sanchez-calculadora-39416e22.base44.app'}];
 const wa=n=>'https://wa.me/34614234064?text='+encodeURIComponent(`Hola MagIA, quiero el prompt del modelo «${n}».`);
-const renderGrid=f=>{document.getElementById('grid').innerHTML=projects.filter(p=>f==='all'||(f==='app'?p.k==='app':p.k!=='app')).map(p=>`<article class="card2 rv in"><a class="cover" href="${p.u}" target="_blank" rel="noopener" aria-label="Ver ${p.n} en directo"><img src="img/${p.i}.jpg" alt="Portada de ${p.n}" loading="lazy"><span class="lbl">${p.k==='app'?'App · CRM':'Web'}</span></a><div class="c2h"><b>${p.n}</b><span>${p.t}</span></div><div class="acts"><a href="${p.u}" target="_blank" rel="noopener">Ver demo ↗</a><a class="pr" href="${wa(p.n)}">Quiero este prompt</a></div></article>`).join('')};
+const renderGrid=f=>{document.getElementById('grid').innerHTML=projects.filter(p=>f==='all'||(f==='app'?p.k==='app':p.k!=='app')).map(p=>`<article class="card2 rv in"><a class="cover" style="--dl:-${(projects.indexOf(p)*1.7)%14}s" href="${p.u}" target="_blank" rel="noopener" aria-label="Ver ${p.n} en directo"><img src="img/${p.i}.jpg" alt="Portada de ${p.n}" loading="lazy"><span class="lbl">${p.k==='app'?'App · CRM':'Web'}</span></a><div class="c2h"><b>${p.n}</b><span>${p.t}</span></div><div class="acts"><a href="${p.u}" target="_blank" rel="noopener">Ver demo ↗</a><a class="pr" href="${wa(p.n)}">Quiero este prompt</a></div></article>`).join('')};
 renderGrid('all');
 document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderGrid(b.dataset.f)});
+const insp=[
+['web','Aldena','Plantilla de agencia','Framer','https://www.framer.com/marketplace/templates/aldena/'],
+['web','Gobo','Plantilla de agencia','Framer','https://www.framer.com/marketplace/templates/gobo/'],
+['web','Folioir','Plantilla de portfolio','Framer','https://www.framer.com/marketplace/templates/folioir/'],
+['web','Dock','Plantilla de portfolio','Framer','https://www.framer.com/marketplace/templates/dock/'],
+['web','Skyline Residences','Plantilla inmobiliaria','Framer','https://www.framer.com/marketplace/templates/skyline-residences/'],
+['web','Formtecture','Plantilla de arquitectura','Framer','https://www.framer.com/marketplace/templates/formtecture/'],
+['web','Bakery','Plantilla de restaurante y tienda','Framer','https://www.framer.com/marketplace/templates/bakery/'],
+['web','Dentelle Oral Clinic','Plantilla de clínica','Framer','https://www.framer.com/marketplace/templates/dentelle-oral-clinic/'],
+['app','Platform','Plantilla SaaS','Framer','https://www.framer.com/marketplace/templates/platform/'],
+['app','Agent Kit','Plantilla de producto IA','Framer','https://www.framer.com/marketplace/templates/agent-kit/'],
+['app','Metrivo','Plantilla SaaS de analítica','Framer','https://www.framer.com/marketplace/templates/metrivo-untangle/'],
+['app','Talkee','Plantilla de app de comunicación','Framer','https://www.framer.com/marketplace/templates/talkee/'],
+['app','Taffy','Plantilla de app de redes sociales','Framer','https://www.framer.com/marketplace/templates/social-media-taffy/'],
+['app','Openbrief','Plantilla de app','Framer','https://www.framer.com/marketplace/templates/openbrief/'],
+['app','Round','Producto digital','Godly','https://www.round.ai/'],
+['app','Deck','Producto digital','Godly','https://deck.co/'],
+['ia','Cofounder','Plataforma con IA','Godly','https://cofounder.co/'],
+['ia','Agentwork','Plataforma de agentes','Godly','https://agentwork.com/'],
+['ia','Gumloop','Automatización con IA','Godly','https://www.gumloop.com/'],
+['ia','Auxia','Plataforma con IA','Godly','https://www.auxia.io/'],
+['ia','Serro AI','Plataforma con IA','Godly','https://serro.ai/'],
+['ia','CodeRabbit','Revisión de código con IA','Godly','https://www.coderabbit.ai/'],
+['ia','Clears','Plataforma con IA','Godly','https://www.clears.ai/'],
+['ia','Awwwards','Galería de las webs más premiadas','Awwwards','https://www.awwwards.com/websites/']];
+const igrid=document.getElementById('igrid');
+const renderInsp=f=>{igrid.innerHTML=insp.filter(x=>x[0]===f).map(x=>`<a class="ic" href="${x[4]}" target="_blank" rel="noopener"><b>${x[1]}</b><span>${x[2]}</span><em>${x[3]} ↗</em></a>`).join('')};
+renderInsp('web');
+document.getElementById('if').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#if button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderInsp(b.dataset.f)});
+
 const cyl=document.getElementById('cyl'),wall=document.getElementById('wall');
 const wcols=16,rows=3;let tiles='';
 for(let r=0;r<rows;r++)for(let c=0;c<wcols;c++){const p=projects[(c*rows+r*5)%projects.length];tiles+=`<div class="tile" style="transform:rotateY(${c*360/wcols}deg) translateZ(var(--rz)) translateY(${(r-1)*180}px)"><img src="img/${p.i}.jpg" alt="" loading="lazy"></div>`}
