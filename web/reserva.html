@@ -171,6 +171,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 @keyframes xlang{0%,30%{background:var(--sky);color:#06202c}34%,100%{background:transparent;color:var(--g3)}}
 .xnote{text-align:center;color:var(--g3);font-size:14px;margin-top:26px}
 .price .no a{color:var(--sky)}
+.qnote{margin:-4px 0 0;font-size:12px;line-height:1.45;color:#0a6cd6;background:#eef6fd;border-radius:10px;padding:8px 10px}
 @media(max-width:1180px){.hero .hgrid{grid-template-columns:minmax(0,1fr) 360px!important}.holo,.beam{display:none!important}.lap3d{left:30%!important;right:28%!important;opacity:.6}}
 @media(max-width:900px){.hero .stats{grid-template-columns:repeat(3,1fr)!important}.hero .hgrid{grid-template-columns:1fr!important}.hcard{max-width:520px}.lap3d{left:0!important;right:0!important;opacity:.35}.xhead,.xbase{grid-template-columns:1fr}.xgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.xgrid{grid-template-columns:1fr}}
@@ -212,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="vpage"><div class="vnav"><b>Lúa</b><i></i><i></i><i></i><span>Reservar</span></div><div class="vhero"><small>Colección 2026</small><h5>Tu negocio,<br>siempre abierto</h5><em>Ver tienda →</em></div><div class="vrow"><span style="--c:#7fd3f2"></span><span style="--c:#3b8fe0"></span><span style="--c:#bfe9fb"></span></div><div class="vtxt"><i></i><i></i><i></i></div><div class="vgrid"><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="vcta">Reserva tu cita · 11:30 ✓</div></div>
 </div></div><i class="vglare"></i></div></div></div>
 <div class="wrap hgrid">
-<div><p class="eyb">Web a medida · Precio cerrado</p>
+<div>
 <h1>Tu web<br>a medida,<br>por <em>777 €</em></h1>
 <p class="lead">Diseño, desarrollo y hosting.<br>Publicada en <b>7 días</b> con tu dominio.</p>
 
@@ -222,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <h3 class="ctitle">Tus datos y, después, el pago.</h3>
 <label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
 <div class="two"><label><span>Nombre <small>(opcional)</small></span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
-<label>¿Qué necesitas?<select name="tipo"><option>Web a medida · 777 €</option><option>Web + tienda online (+397 €)</option><option>Web + reservas y citas (+397 €)</option><option>Web + catálogo con panel (+777 €)</option><option>Web + panel completo y editor (+1.177 €)</option><option>Web en varios idiomas (+247 €)</option><option>Web + blog (+317 €)</option><option>Aún no lo sé, asesoradme</option></select></label>
+<label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo (pedir precio)</option><option data-q>Web en varios idiomas (pedir precio)</option><option data-q>CRM o app a medida (pedir presupuesto)</option><option data-q>Automatizaciones (pedir presupuesto)</option><option data-q>Marketing y redes sociales (pedir presupuesto)</option><option data-q>Edición de vídeos (pedir presupuesto)</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
 <label class="chk"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que MagIA use mis datos para gestionar mi pedido.</label>
 <button type="submit" class="buy pay"><span>Reservar y pagar 777 €</span><i aria-hidden="true">→</i></button>
 <p class="fine">Aún no se cobra nada: primero tus datos y después el pago seguro.</p>
@@ -287,7 +288,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
 <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
 <div class="two"><label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
-<label>¿Qué necesitas?<select name="tipo"><option>Web a medida · 777 €</option><option>Web + tienda online (+397 €)</option><option>Web + reservas y citas (+397 €)</option><option>Web + catálogo con panel (+777 €)</option><option>Web + panel completo y editor (+1.177 €)</option><option>Web en varios idiomas (+247 €)</option><option>Web + blog (+317 €)</option><option>Aún no lo sé, asesoradme</option></select></label>
+<label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo (pedir precio)</option><option data-q>Web en varios idiomas (pedir precio)</option><option data-q>CRM o app a medida (pedir presupuesto)</option><option data-q>Automatizaciones (pedir presupuesto)</option><option data-q>Marketing y redes sociales (pedir presupuesto)</option><option data-q>Edición de vídeos (pedir presupuesto)</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
 <label class="chk"><input type="checkbox" name="privacidad" required> Acepto que MagIA use mis datos para gestionar mi reserva y contactarme.</label>
 <button type="submit" class="buy"><span>Reservar mi web por 777 €</span></button>
 <p class="fine">Pago seguro · Garantía de 30 días · Te contactamos en menos de 24 h laborables</p>
@@ -324,17 +325,21 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbxHD3Y4VXG9y_O-wNf--Xyb
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const onNetlify=/netlify\.app$/.test(location.hostname);
+const isQ=f=>!!f.querySelector('select[name=tipo]')?.selectedOptions[0]?.hasAttribute('data-q');
+document.querySelectorAll('form.order').forEach(f=>{const sel=f.querySelector('select[name=tipo]'),lab=f.querySelector('.buy span'),fine=f.querySelector('.fine'),base=lab.firstChild.nodeValue,fbase=fine&&fine.textContent;f.dataset.lab=base;
+ sel&&sel.addEventListener('change',()=>{const q=isQ(f);f.querySelector('.qnote').hidden=!q;lab.firstChild.nodeValue=q?'Pedir presupuesto':base;if(fine)fine.textContent=q?'Sin compromiso: te respondemos por correo con un precio cerrado.':fbase})});
 document.querySelectorAll('form.order').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('.buy'),lab=btn.querySelector('span');err.hidden=true;
- if(!f.checkValidity()){err.textContent='Necesitamos un correo válido y que aceptes el uso de tus datos.';err.hidden=false;f.querySelector(':invalid')?.focus();return}
- const fd=new FormData(f);btn.setAttribute('aria-busy','true');lab.firstChild.nodeValue='Preparando el pago';
- fd.set('pagina',location.href);fd.set('mensaje','RESERVA WEB 777 € · '+fd.get('tipo'));
+ if(!f.checkValidity()){err.textContent='Necesitamos un correo válido, que elijas qué necesitas y que aceptes el uso de tus datos.';err.hidden=false;f.querySelector(':invalid')?.focus();return}
+ const q=isQ(f),fd=new FormData(f);btn.setAttribute('aria-busy','true');lab.firstChild.nodeValue=q?'Enviando':'Preparando el pago';
+ fd.set('pagina',location.href);fd.set('mensaje',(q?'PEDIR PRESUPUESTO · ':'RESERVA WEB 777 € · ')+fd.get('tipo'));
  try{if(SHEET_URL)await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)});else{const o=Object.fromEntries(fd);delete o['form-name'];delete o['bot-field'];o._subject='Nueva reserva de web 777 €: '+o.email;o._template='table';o._captcha='false';await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})}}catch(x){}
  try{if(onNetlify){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});if(!r.ok)throw 0}}catch(x){}
+ if(q){err.innerHTML='¡Recibido! Te enviamos por correo un precio cerrado antes de empezar. Si lo prefieres, escríbenos por <a href="https://wa.me/34614234064" target="_blank" rel="noopener">WhatsApp</a>.';err.style.color='#0a6cd6';err.hidden=false;btn.removeAttribute('aria-busy');lab.firstChild.nodeValue='Pedir presupuesto';return}
  if(PAY_URL){const u=new URL(PAY_URL);u.searchParams.set('prefilled_email',fd.get('email'));location.href=u.toString();return}
  const msg=`Hola MagIA, quiero reservar mi web por 777 €.\nCorreo: ${fd.get('email')}\nNombre: ${fd.get('nombre')||'-'}\nTeléfono: ${fd.get('telefono')||'-'}\nNecesito: ${fd.get('tipo')}`;
  window.open('https://wa.me/34614234064?text='+encodeURIComponent(msg),'_blank','noopener');
  err.innerHTML='Te hemos abierto WhatsApp con tu reserva. Si no se ha abierto, <a href="https://wa.me/34614234064?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">pulsa aquí</a>.';err.style.color='#0a6cd6';err.hidden=false;
- btn.removeAttribute('aria-busy');lab.firstChild.nodeValue='Reservar mi web por 777 €'}));}
+ btn.removeAttribute('aria-busy');lab.firstChild.nodeValue=f.dataset.lab}));}
 
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,rv=document.getElementById('reveal'),hero=rv&&rv.parentElement,cv=rv&&rv.querySelector('canvas'),hint=document.getElementById('rhint');
 if(rv){if(reduce){cv.remove();hint.remove()}else{const cx=cv.getContext('2d'),mk=document.createElement('canvas'),mx=mk.getContext('2d'),blur=new Image();blur.src='img/robot-portatil-blur.jpg';let W=0,H=0,pts=[],last=null,idle=true,t0=performance.now();
