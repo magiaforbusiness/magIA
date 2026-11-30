@@ -622,7 +622,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .hvis::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
 .hhint{display:block;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);margin-top:6px;pointer-events:none}
 @media(hover:none){.hhint{display:none}}
-.hlogo{position:absolute;left:50%;top:70%;width:62%;aspect-ratio:3.2/1;transform:translate(-54%,-50%) translateZ(70px);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(56,195,238,.35))}
+.hlogo{position:absolute;left:50%;top:70%;width:58%;aspect-ratio:3.2/1;transform:translate(-52%,-50%) translateZ(70px);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(56,195,238,.35))}
 @media(max-width:700px){.hlogo{width:74%}}
 </style>
 </head>
@@ -1201,7 +1201,7 @@ if(!gl){cv.remove()}else{
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   const uT=gl.getUniformLocation(pr,'t'),uA=gl.getUniformLocation(pr,'asp'),uR=gl.getUniformLocation(pr,'R');const drops=new Float32Array(96);let di=0;
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const paint=()=>{t2.clearRect(0,0,1024,320);const im=new Image();im.onload=()=>{t2.drawImage(im,20,40,240,240);t2.font='900 210px Inter, system-ui, sans-serif';t2.textBaseline='middle';t2.fillStyle='#fff';t2.fillText('Mag',290,168);const w=t2.measureText('Mag').width;const gr=t2.createLinearGradient(290+w,0,290+w+260,0);gr.addColorStop(0,'#38c3ee');gr.addColorStop(1,'#0a6cd6');t2.fillStyle=gr;t2.fillText('IA',290+w,168);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);kick()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MARK)};
+  const paint=()=>{t2.clearRect(0,0,1024,320);t2.font='900 230px Inter, system-ui, sans-serif';t2.textBaseline='middle';const w1=t2.measureText('Mag').width,w2=t2.measureText('IA').width,x0=(1024-w1-w2)/2;t2.fillStyle='#fff';t2.fillText('Mag',x0,170);const gr=t2.createLinearGradient(x0+w1,0,x0+w1+w2,0);gr.addColorStop(0,'#38c3ee');gr.addColorStop(1,'#0a6cd6');t2.fillStyle=gr;t2.fillText('IA',x0+w1,170);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);kick()};
   (document.fonts?document.fonts.load('900 100px Inter').then(paint,paint):paint());
   const fit=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=Math.max(2,cv.clientWidth*d|0);cv.height=Math.max(2,cv.clientHeight*d|0);gl.viewport(0,0,cv.width,cv.height);kick()};
   addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(cv);
