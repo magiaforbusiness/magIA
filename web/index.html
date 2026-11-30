@@ -317,9 +317,23 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 #edlg .ex{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-size:16px;cursor:pointer}
 @media(max-width:760px){.estr button{width:150px}}
 @media(prefers-reduced-motion:reduce){.estr .row{animation:none}}
-.sol>.strl{z-index:5}.sol>div:not(.strl){position:relative;z-index:2}
+.sol>.strl{z-index:5}.sol>.tag+div{z-index:3!important}.sol>div:not(.strl){position:relative;z-index:2}
 .sol.live .ft.sw{opacity:0;transition-duration:.25s}
 .strl img{width:clamp(140px,14vw,210px);box-shadow:0 24px 50px rgba(0,30,60,.35),0 0 0 1px rgba(255,255,255,.6)}
+
+.sol:nth-child(3){background:linear-gradient(160deg,#e7efff,#b9cff5)}
+.sol:nth-child(4){background:linear-gradient(160deg,#e3f6fb,#9fd6ea)}
+.sol .tag{font-family:"Bungee Inline",Inter,sans-serif;font-size:clamp(18px,2.3vw,32px);line-height:1.05;letter-spacing:.01em;color:#0a6cd6;filter:drop-shadow(0 4px 14px rgba(56,195,238,.4));z-index:3}
+.sol .tag i{font-style:normal;display:inline-block;animation:tagw 3.6s var(--ease) infinite,tagc 3.6s linear infinite;animation-delay:var(--d),var(--d)}
+@keyframes tagw{0%,60%,100%{transform:none}30%{transform:translateY(-6px) rotate(-4deg) scale(1.08)}}
+@keyframes tagc{0%,100%{color:#0a6cd6}30%{color:#38c3ee;text-shadow:0 0 18px rgba(56,195,238,.8)}55%{color:#5fd0f3}}
+.scr2{filter:grayscale(1) contrast(1.05);transition:filter 1.1s var(--ease)}
+.scr2 img{filter:var(--liq,none)}
+.sol.live .scr2{filter:grayscale(0)}
+.sol{--go:0;box-shadow:0 0 calc(70px * var(--go)) calc(-6px + 4px * var(--go)) rgba(56,195,238,calc(.55 * var(--go))),0 30px 60px -30px rgba(0,30,60,.25)}
+.sol .edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;padding:2px;opacity:var(--go);background:radial-gradient(var(--gr,300px) circle at var(--gx,50%) var(--gy,50%),#fff 0%,#9fe3fa 12%,#38c3ee 30%,rgba(10,108,214,.35) 55%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.sol .edge::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(calc(var(--gr,300px) * .9) circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 70%)}
+@media(prefers-reduced-motion:reduce){.sol .tag,.sol .tag i{animation:none}}
 </style>
 </head>
 <body>
@@ -370,7 +384,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 
 <section class="band sols" id="soluciones">
 <div class="wrap">
-<div class="head2 rv"><h2>Soluciones</h2><p>Dos formas de hacer crecer tu negocio. Combínalas o empieza por una.</p></div>
+<div class="head2 rv"><h2>Soluciones</h2><p>Cuatro formas de hacer crecer tu negocio. Combínalas o empieza por una.</p></div>
 <div class="stack">
 <article class="sol">
 <span class="tag">Web a medida<br>+ inteligencia artificial</span>
@@ -382,6 +396,18 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <span class="tag">CRM a medida<br>+ automatización</span>
 <div><h3>Tu negocio, en orden</h3><p>Clientes, ventas y tareas en un solo lugar. Lo repetitivo, lo hace la IA.</p><ul><li>Panel con tus números</li><li>Seguimiento de cada venta</li><li>Respuestas automáticas</li><li>Avisos para no perder clientes</li></ul></div>
 <div class="stagex"><p class="hintx">Mueve el ratón para descubrir CRM, apps y automatizaciones</p><div class="fts"><img class="ft f0" src="img/est/e49.jpg" alt="" loading="lazy"><img class="ft f1" src="img/es/crm-embudo.jpg" alt="" loading="lazy"><img class="ft f2" src="img/okrenta.jpg" alt="" loading="lazy"><img class="ft f3" src="img/est/e50.jpg" alt="" loading="lazy"><img class="ft f4" src="img/es/automatizacion.jpg" alt="" loading="lazy"><img class="ft f5" src="img/calculadorapro.jpg" alt="" loading="lazy"></div><div class="mbp"><div class="lid"><span class="cam"></span><div class="scr2"><img class="sa" src="img/es/crm-panel.jpg" alt="CRM de ejemplo en pantalla"><img class="sb off" src="img/es/crm-embudo.jpg" alt=""><span class="glare"></span></div></div><div class="deck"><span class="notch"></span></div><div class="shadow"></div></div></div>
+<div class="trail strl" aria-hidden="true"></div>
+</article>
+<article class="sol">
+<span class="tag">Marketing digital<br>+ redes sociales</span>
+<div><h3>Que te encuentren</h3><p>Redes, anuncios y Google trabajando cada semana para traerte clientes.</p><ul><li>Gestión de redes sociales</li><li>Anuncios en Instagram, Facebook y Google</li><li>SEO y ficha de Google</li><li>Informe claro cada mes</li></ul></div>
+<div class="stagex"><p class="hintx">Mueve el ratón para descubrir campañas</p><div class="fts"><img class="ft f0" src="img/es/mk-instagram.jpg" alt="" loading="lazy"><img class="ft f1" src="img/es/mk-google.jpg" alt="" loading="lazy"><img class="ft f2" src="img/es/mk-calendario.jpg" alt="" loading="lazy"><img class="ft f3" src="img/es/mk-email.jpg" alt="" loading="lazy"><img class="ft f4" src="img/est/e01.jpg" alt="" loading="lazy"><img class="ft f5" src="img/est/e02.jpg" alt="" loading="lazy"></div><div class="mbp"><div class="lid"><span class="cam"></span><div class="scr2"><img class="sa" src="img/es/mk-anuncios.jpg" alt="Panel de anuncios de ejemplo"><img class="sb off" src="img/es/mk-instagram.jpg" alt=""><span class="glare"></span></div></div><div class="deck"><span class="notch"></span></div><div class="shadow"></div></div></div>
+<div class="trail strl" aria-hidden="true"></div>
+</article>
+<article class="sol">
+<span class="tag">Edición de vídeo<br>+ reels</span>
+<div><h3>Vídeos que paran el scroll</h3><p>Convertimos lo que grabas con el móvil en reels e historias con ritmo.</p><ul><li>Reels, TikTok y Shorts</li><li>Subtítulos automáticos</li><li>Música, color y efectos</li><li>El formato justo para cada red</li></ul></div>
+<div class="stagex"><p class="hintx">Mueve el ratón para descubrir vídeos</p><div class="fts"><img class="ft f0" src="img/es/vd-reels.jpg" alt="" loading="lazy"><img class="ft f1" src="img/es/vd-antes-despues.jpg" alt="" loading="lazy"><img class="ft f2" src="img/es/vd-youtube.jpg" alt="" loading="lazy"><img class="ft f3" src="img/es/vd-resultados.jpg" alt="" loading="lazy"><img class="ft f4" src="img/es/whatsapp.jpg" alt="" loading="lazy"><img class="ft f5" src="img/es/gym.jpg" alt="" loading="lazy"></div><div class="mbp"><div class="lid"><span class="cam"></span><div class="scr2"><img class="sa" src="img/es/vd-editor.jpg" alt="Editor de vídeo de ejemplo"><img class="sb off" src="img/es/vd-reels.jpg" alt=""><span class="glare"></span></div></div><div class="deck"><span class="notch"></span></div><div class="shadow"></div></div></div>
 <div class="trail strl" aria-hidden="true"></div>
 </article>
 </div>
@@ -573,8 +599,23 @@ const runPulse=t=>{if(innerWidth>700){pulses.forEach(q=>{const p=segEls[q.seg];i
 requestAnimationFrame(runPulse);
 
 
-{const POOLS=[["es/tienda", "nayade", "est/e01", "es/inmo", "filo", "est/e02", "es/clinica", "maffia", "est/e03", "es/restaurante", "enfoque", "est/e04", "es/gym", "mariasanchez", "est/e05", "es/abogados", "escuela", "est/e06", "es/hotel", "cvenfoque", "est/e07", "es/saas", "calculadora", "est/e08", "est/e09", "est/e10", "est/e11", "est/e12", "est/e13", "est/e14", "est/e15", "est/e16", "est/e17", "est/e18", "est/e19", "est/e20", "est/e21", "est/e22", "est/e23", "est/e24", "est/e25", "est/e26", "est/e27", "est/e28", "est/e29", "est/e30", "est/e31", "est/e32", "est/e33", "est/e34", "est/e35", "est/e36", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44", "est/e45", "est/e46", "est/e47", "est/e48"],["es/crm-panel", "kasafy", "est/e49", "es/crm-embudo", "okrenta", "est/e50", "es/automatizacion", "calculadorapro", "est/e51", "es/whatsapp", "broker", "est/e52", "es/app-reservas", "est/e53", "es/crm-clientes", "est/e54", "est/e55", "est/e56", "est/e57", "est/e58", "est/e59", "est/e60", "est/e61", "est/e62", "est/e63", "est/e64", "est/e65", "est/e66", "est/e67", "est/e68", "est/e69", "est/e70", "est/e71", "est/e72", "est/e73", "est/e74", "est/e75", "est/e76", "est/e77", "est/e78", "est/e79", "est/e80", "est/e81", "est/e82", "est/e83", "est/e84", "est/e85", "est/e86", "est/e87", "est/e88", "est/e89", "est/e90", "est/e91", "est/e92", "est/e93", "est/e94", "est/e95", "est/e96", "est/e97", "est/e98"]],SCR=[["es/tienda", "nayade", "es/inmo", "filo", "es/clinica", "maffia", "es/restaurante", "enfoque", "es/gym", "mariasanchez", "es/abogados", "escuela", "es/hotel", "cvenfoque", "es/saas", "calculadora"],["es/crm-panel", "es/crm-embudo", "es/crm-clientes", "es/automatizacion", "kasafy", "es/whatsapp", "okrenta", "es/app-reservas"]];
+{const POOLS=[["es/tienda", "nayade", "est/e01", "es/inmo", "filo", "est/e02", "es/clinica", "maffia", "est/e03", "es/restaurante", "enfoque", "est/e04", "es/gym", "mariasanchez", "est/e05", "es/abogados", "escuela", "est/e06", "es/hotel", "cvenfoque", "est/e07", "es/saas", "calculadora", "est/e08", "est/e09", "est/e10", "est/e11", "est/e12", "est/e13", "est/e14", "est/e15", "est/e16", "est/e17", "est/e18", "est/e19", "est/e20", "est/e21", "est/e22", "est/e23", "est/e24", "est/e25", "est/e26", "est/e27", "est/e28", "est/e29", "est/e30", "est/e31", "est/e32", "est/e33", "est/e34", "est/e35", "est/e36", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44", "est/e45", "est/e46", "est/e47", "est/e48"], ["es/crm-panel", "kasafy", "est/e49", "es/crm-embudo", "okrenta", "est/e50", "es/automatizacion", "calculadorapro", "est/e51", "es/whatsapp", "broker", "est/e52", "es/app-reservas", "est/e53", "es/crm-clientes", "est/e54", "est/e55", "est/e56", "est/e57", "est/e58", "est/e59", "est/e60", "est/e61", "est/e62", "est/e63", "est/e64", "est/e65", "est/e66", "est/e67", "est/e68", "est/e69", "est/e70", "est/e71", "est/e72", "est/e73", "est/e74", "est/e75", "est/e76", "est/e77", "est/e78", "est/e79", "est/e80", "est/e81", "est/e82", "est/e83", "est/e84", "est/e85", "est/e86", "est/e87", "est/e88", "est/e89", "est/e90", "est/e91", "est/e92", "est/e93", "est/e94", "est/e95", "est/e96", "est/e97", "est/e98"], ["es/mk-anuncios", "es/mk-instagram", "es/mk-google", "es/mk-calendario", "es/mk-email", "est/e01", "est/e02", "est/e03", "est/e04", "est/e05", "est/e06", "est/e07", "est/e08", "est/e09", "est/e10", "enfoque", "mariasanchez"], ["es/vd-editor", "es/vd-reels", "es/vd-antes-despues", "es/vd-youtube", "es/vd-resultados", "es/whatsapp", "es/gym", "es/restaurante", "es/hotel", "est/e37", "est/e38", "est/e39", "est/e40", "est/e41", "est/e42", "est/e43", "est/e44"]],SCR=[["es/tienda", "nayade", "es/inmo", "filo", "es/clinica", "maffia", "es/restaurante", "enfoque", "es/gym", "mariasanchez", "es/abogados", "escuela", "es/hotel", "cvenfoque", "es/saas", "calculadora"], ["es/crm-panel", "es/crm-embudo", "es/crm-clientes", "es/automatizacion", "kasafy", "es/whatsapp", "okrenta", "es/app-reservas"], ["es/mk-anuncios", "es/mk-instagram", "es/mk-google", "es/mk-calendario", "es/mk-email"], ["es/vd-editor", "es/vd-reels", "es/vd-antes-despues", "es/vd-youtube", "es/vd-resultados"]];
+document.querySelectorAll('.sols .tag').forEach(t=>{let n=0;t.innerHTML=t.innerHTML.split('<br>').map(line=>[...line].map(c=>c===' '?' ':`<i style="--d:${(n++)*.06}s">${c.replace('&','&amp;')}</i>`).join('')).join('<br>')});
 document.querySelectorAll('.sols .sol').forEach((sol,k)=>{const mbp=sol.querySelector('.mbp');if(!mbp)return;const pool=POOLS[k],scr=SCR[k],tr=sol.querySelector('.strl'),tiles=[...sol.querySelectorAll('.ft')];
+const edge=document.createElement('span');edge.className='edge';edge.setAttribute('aria-hidden','true');sol.appendChild(edge);
+const NS='http://www.w3.org/2000/svg',fs=document.createElementNS(NS,'svg');fs.setAttribute('width','0');fs.setAttribute('height','0');fs.style.position='absolute';
+fs.innerHTML=`<filter id="liq${k}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.022" numOctaves="2" seed="${k+3}"/><feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>`;sol.appendChild(fs);
+const dmap=fs.querySelector('feDisplacementMap'),turb=fs.querySelector('feTurbulence');sol.querySelector('.scr2').style.setProperty('--liq',`url(#liq${k})`);
+let gx=.5,gy=.5,tx=.5,ty=.5,go=0,to=0,liq=0,lqt=0,lastM=0,gl=false;
+const glow=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;go+=(to-go)*.08;liq+=(lqt-liq)*.15;lqt*=.9;
+ const r=sol.getBoundingClientRect();sol.style.setProperty('--gx',(gx*r.width)+'px');sol.style.setProperty('--gy',(gy*r.height)+'px');sol.style.setProperty('--go',go.toFixed(3));sol.style.setProperty('--gr',Math.round(Math.max(r.width,r.height)*.32)+'px');
+ dmap.setAttribute('scale',liq.toFixed(1));turb.setAttribute('baseFrequency',`${(.009+liq*.0002).toFixed(4)} ${(.022+liq*.0003).toFixed(4)}`);
+ if(go>.003||to>0||liq>.2)requestAnimationFrame(glow);else gl=false};
+const kick=()=>{if(!gl){gl=true;requestAnimationFrame(glow)}};
+sol.addEventListener('pointermove',e=>{const r=sol.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;to=1;if(!reduce){const now=performance.now(),sp=Math.min(Math.hypot(e.movementX||0,e.movementY||0),40);lqt=Math.min(lqt+sp*.5,36);lastM=now}kick()});
+sol.addEventListener('pointerenter',()=>{to=1;if(!reduce)lqt=34;kick()});
+sol.addEventListener('pointerleave',()=>{to=0;kick()});
+sol.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){const r=sol.getBoundingClientRect();tx=gx=(e.clientX-r.left)/r.width;ty=gy=(e.clientY-r.top)/r.height;to=1;if(!reduce)lqt=36;kick();setTimeout(()=>{to=0;kick()},1600)}});
 let si=0,front=sol.querySelector('.sa'),back=sol.querySelector('.sb'),pi=8,ti=0,lx=-999,ly=-999,tid=0,sw=null;
 setInterval(()=>{if(reduce)return;si=(si+1)%scr.length;back.src=`img/${scr[si]}.jpg`;back.classList.remove('off');front.classList.add('off');[front,back]=[back,front]},3200);
 const swap=()=>{const t=tiles[ti++%tiles.length];t.classList.add('sw');setTimeout(()=>{t.src=`img/${pool[pi++%pool.length]}.jpg`;t.onload=()=>t.classList.remove('sw')},280)};
