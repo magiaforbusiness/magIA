@@ -599,12 +599,14 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hwoman{position:relative;width:min(640px,86vw);margin-bottom:-10px}
 .hwoman::before{content:"";position:absolute;inset:8% 6% 0;border-radius:50%;background:radial-gradient(circle,rgba(56,195,238,.5),rgba(10,108,214,.28) 40%,transparent 70%);filter:blur(34px)}
-.hwoman img{position:relative;width:100%;display:block;-webkit-mask:linear-gradient(#000 68%,transparent 97%);mask:linear-gradient(#000 68%,transparent 97%);transform:translate(var(--hx,0),var(--hy,0));transition:transform .5s var(--ease);animation:hwf 7s ease-in-out infinite}
+.hwin{position:relative;border-radius:var(--hr,28px);overflow:hidden;-webkit-mask:linear-gradient(#000 68%,transparent 97%);mask:linear-gradient(#000 68%,transparent 97%);transform:translate(var(--hx,0),var(--hy,0));transition:transform .5s var(--ease);animation:hwf 7s ease-in-out infinite}
+.hwin img{position:relative;width:100%;display:block}
+.hblur{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 @keyframes hwf{50%{translate:0 -12px}}
 .solweb{cursor:pointer}
 .solcta{display:inline-flex;margin:0 0 16px;font-size:14px;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,var(--sky),var(--deep));box-shadow:0 12px 30px -12px rgba(56,195,238,.8)}
 @media(max-width:700px){.hwoman{width:92vw}}
-@media(prefers-reduced-motion:reduce){.hwoman img{animation:none}}
+@media(prefers-reduced-motion:reduce){.hwin{animation:none}}
 </style>
 </head>
 <body>
@@ -621,7 +623,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="glow" aria-hidden="true"></div>
 <div class="in">
 <h1 class="vh">MagIA · Webs con inteligencia</h1>
-<div class="hwoman" id="hwoman" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"></div>
+<div class="hwoman" id="hwoman" aria-hidden="true"><div class="hwin"><img src="img/vr-persona-cut.webp" alt="" width="686" height="556"><canvas class="hblur"></canvas></div></div>
 <p class="sub">Soluciones digitales para negocios: web, IA, CRM, marketing y vídeo.</p>
 <hr>
 <a class="pill pdis resv" href="proyecto.html">Cuéntanos tu proyecto</a>
@@ -1111,5 +1113,24 @@ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis){vis=true;
 </script>
 <script>{const hw=document.getElementById('hwoman');if(hw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const h=hw.closest('section');h.addEventListener('pointermove',e=>{hw.style.setProperty('--hx',((e.clientX/innerWidth)-.5)*-24+'px');hw.style.setProperty('--hy',((e.clientY/innerHeight)-.5)*-14+'px')})}
 document.querySelectorAll('[data-href]').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a,button'))return;location.href=c.dataset.href}))}</script>
+<script>{/* Cursor Trail Reveal: la mujer empieza borrosa y el rastro del cursor la revela nítida */
+const TRAIL=70,BLUR=24,HEAL=.03;
+const box=document.getElementById('hwoman');if(box){const win=box.querySelector('.hwin'),img=win.querySelector('img'),cv=win.querySelector('.hblur'),cx=cv.getContext('2d'),mk=document.createElement('canvas'),mx=mk.getContext('2d'),red=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=box.closest('section');
+let W=0,H=0,d=1,last=null,idle=true,t0=performance.now(),vis=true,pts=[];
+const fit=()=>{d=Math.min(devicePixelRatio||1,2);W=win.clientWidth;H=win.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);mk.width=Math.ceil(W/2);mk.height=Math.ceil(H/2);mx.setTransform(.5,0,0,.5,0,0)};
+const hole=(x,y,r)=>{const g=mx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.55,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(x,y,r,0,6.29);mx.fill()};
+const add=(x,y)=>{if(last){const dd=Math.hypot(x-last[0],y-last[1]),n=Math.ceil(dd/12);for(let i=1;i<=n;i++)pts.push([last[0]+(x-last[0])*i/n,last[1]+(y-last[1])*i/n])}else pts.push([x,y]);last=[x,y]};
+if(red){cv.remove()}else{fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(win);
+ hero.addEventListener('pointermove',e=>{const r=win.getBoundingClientRect();idle=false;add((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)});
+ hero.addEventListener('pointerleave',()=>{last=null;idle=true;t0=performance.now()});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+ const loop=t=>{requestAnimationFrame(loop);if(!vis||!W||!img.complete)return;
+  mx.globalCompositeOperation='destination-out';mx.fillStyle=`rgba(0,0,0,${HEAL})`;mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-over';
+  if(idle){const k=(t-t0)/1000;add(W*(.5+.28*Math.sin(k*.8)),H*(.38+.2*Math.sin(k*1.3)))}
+  const R=Math.max(40,Math.min(W,H)*TRAIL/520*1.3);while(pts.length){const p=pts.shift();hole(p[0],p[1],R)}
+  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.filter=`blur(${BLUR}px) brightness(.7) saturate(.75)`;cx.drawImage(img,-BLUR,-BLUR,W+BLUR*2,H+BLUR*2);cx.filter='none';
+  cx.globalCompositeOperation='destination-out';cx.drawImage(mk,0,0,W,H);cx.globalCompositeOperation='source-over'};
+ requestAnimationFrame(loop)}}}
+</script>
 </body>
 </html>
