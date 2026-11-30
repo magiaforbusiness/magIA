@@ -334,7 +334,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 /* qué incluye: lista vertical */
 .isec{padding-bottom:clamp(40px,6vw,80px)}
 .igrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.ihead{position:sticky;top:110px}.ihead h2{font-size:clamp(72px,10vw,170px);line-height:.86;letter-spacing:-.055em;margin:0}
+.ihead{position:sticky;top:110px}.ihead h2{font-size:clamp(52px,7vw,118px);line-height:.92;letter-spacing:-.045em;margin:0;padding:.06em .04em .1em 0}
 .ilist{list-style:none;margin:0;padding:0;counter-reset:i}
 .ilist li{counter-increment:i;display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:22px 0;border-top:1px solid var(--line);transition:padding .35s var(--ease),background .35s}
 .ilist li:last-child{border-bottom:1px solid var(--line)}
@@ -369,6 +369,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 @media(max-width:900px){.fgrid2{grid-template-columns:1fr}.order.dark{grid-row:auto;grid-column:auto;margin-top:20px}.fwoman{grid-row:auto;max-width:420px;margin:10px auto 0}.trust{grid-template-columns:1fr}.ohead{flex-direction:column}.oprice{text-align:left}}
 @media(prefers-reduced-motion:reduce){.mtrack,.mtrack span,.fwoman img{animation:none}}
 .qbig{font-size:clamp(56px,8vw,136px);line-height:.9;letter-spacing:-.05em;margin:0}
+.paidok{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:10000;max-width:min(560px,92vw);background:#fff;color:#12161d;border-radius:14px;padding:16px 44px 16px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 2px #38c3ee;font-size:15px;line-height:1.5}.paidok b{color:#0a6cd6}.paidok button{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;cursor:pointer;color:#6b727d}
 </style>
 </head>
 <body>
@@ -443,9 +444,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 </div></div></section>
 
 <section id="precio" class="fin">
-<div class="marq" aria-hidden="true"><div class="mtrack"><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span><span>Tu web por 777 € · Empieza hoy · </span></div></div>
+<div class="marq" aria-hidden="true"><div class="mtrack"><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span><span>Tu web por 777 € · </span></div></div>
 <div class="wrap fgrid2">
-<div class="fhd rv"><h2>Empieza hoy.</h2><p>Tu correo y, después, el pago. Tras pagar, te contactamos en menos de 24 horas laborables.</p></div>
+<div class="fhd rv"><h2>Empezamos</h2><p>Tu correo y, después, el pago. Tras pagar, te contactamos en menos de 24 horas laborables.</p></div>
 <div class="fwoman" id="fwoman" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" loading="lazy"></div>
 <form class="order dark" id="f2" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
@@ -669,5 +670,6 @@ const ps=document.getElementById('proceso');if(ps)new MutationObserver(()=>list.
 }
 </script>
 <script>{const fw=document.getElementById('fwoman');if(fw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const sec=fw.closest('section');sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();fw.style.setProperty('--fx',((e.clientX-r.left)/r.width-.5)*-18+'px');fw.style.setProperty('--fy',((e.clientY-r.top)/r.height-.5)*-12+'px')});sec.addEventListener('pointerleave',()=>{fw.style.setProperty('--fx','0px');fw.style.setProperty('--fy','0px')})}}</script>
+<script>{const q=new URLSearchParams(location.search);if(q.get('pago')==='ok'){const d=document.createElement('div');d.className='paidok';d.setAttribute('role','status');d.innerHTML='<b>¡Pago recibido!</b> Gracias por reservar tu web. Te contactamos en menos de 24 horas laborables para la reunión de definición.<button type="button" aria-label="Cerrar">×</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove()}}</script>
 </body>
 </html>
