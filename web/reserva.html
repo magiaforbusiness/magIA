@@ -327,6 +327,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 .pv.on .wire.real .lab{animation:lin .5s var(--ease) forwards}.pv.on .wire.real .lab:nth-of-type(2){animation-delay:.4s}.pv.on .wire.real .lab:nth-of-type(3){animation-delay:.8s}.pv.on .wire.real .lab:nth-of-type(4){animation-delay:1.2s}
 .glass{transform:translateZ(70px)!important;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 60%)!important}
 @media(prefers-reduced-motion:reduce){.ptx h3{animation:none}}
+/* títulos con degradado fluido de 4 colores que sigue al cursor */
+.fl{position:relative;cursor:crosshair}
+.fl.flon,.fl.flon *{color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;animation:none!important;text-shadow:none!important}
+.flc{position:absolute;pointer-events:none;display:block}
 </style>
 </head>
 <body>
@@ -372,7 +376,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 </div></section>
 
 <section id="proceso" class="psec"><div class="psticky"><div class="wrap pgrid">
-<div class="pleft"><p class="eyb">Proceso</p><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-i="0">Hoy</button><button type="button" class="ptab" data-i="1">Días 1 y 2</button><button type="button" class="ptab" data-i="2">Día 3</button><button type="button" class="ptab" data-i="3">Días 4 a 6</button><button type="button" class="ptab" data-i="4">Día 7</button><span class="pbar"><i id="pbar"></i></span></div><div class="ptxs"><article class="ptx on"><h3>Hoy</h3><h4>Reservas y pagas.</h4><p>Rellenas tus datos y pagas 777 € en la pasarela segura. Desde ese momento, tu web tiene fecha de entrega.</p><small><b>Tu parte:</b> 5 minutos.</small></article><article class="ptx"><h3>Días 1 y 2</h3><h4>Reunión de definición.</h4><p>Hablamos de tus clientes, tus servicios y tus objetivos. Si tienes logo, fotos o textos, nos los pasas; si no, los creamos y te damos presupuesto.</p><small><b>Tu parte:</b> media hora de videollamada.</small></article><article class="ptx"><h3>Día 3</h3><h4>Estructura y textos.</h4><p>Definimos todas las secciones de tu web y qué va en cada una. La apruebas antes de empezar a diseñar.</p><small><b>Tu parte:</b> revisarla y aprobarla, o pedir cambios.</small></article><article class="ptx"><h3>Días 4 a 6</h3><h4>Diseño y desarrollo.</h4><p>Diseñamos tu web pensando primero en el móvil y la programamos a medida, con formularios y estadísticas conectados.</p><small><b>Tu parte:</b> nada, salvo ver cómo avanza.</small></article><article class="ptx"><h3>Día 7</h3><h4>Revisión y publicación.</h4><p>Revisamos juntos los últimos ajustes y la publicamos en tu dominio. Te entregamos el código y los accesos.</p><small><b>Tu parte:</b> darnos el visto bueno.</small></article></div></div>
+<div class="pleft"><p class="eyb">Proceso</p><div class="ptabs" role="tablist"><button type="button" class="ptab on" data-i="0">Hoy</button><button type="button" class="ptab" data-i="1">Días 1 y 2</button><button type="button" class="ptab" data-i="2">Día 3</button><button type="button" class="ptab" data-i="3">Días 4 a 6</button><button type="button" class="ptab" data-i="4">Día 7</button><span class="pbar"><i id="pbar"></i></span></div><div class="ptxs"><article class="ptx on"><h3 class="fl">Hoy</h3><h4>Reservas y pagas.</h4><p>Rellenas tus datos y pagas 777 € en la pasarela segura. Desde ese momento, tu web tiene fecha de entrega.</p><small><b>Tu parte:</b> 5 minutos.</small></article><article class="ptx"><h3 class="fl">Días 1 y 2</h3><h4>Reunión de definición.</h4><p>Hablamos de tus clientes, tus servicios y tus objetivos. Si tienes logo, fotos o textos, nos los pasas; si no, los creamos y te damos presupuesto.</p><small><b>Tu parte:</b> media hora de videollamada.</small></article><article class="ptx"><h3 class="fl">Día 3</h3><h4>Estructura y textos.</h4><p>Definimos todas las secciones de tu web y qué va en cada una. La apruebas antes de empezar a diseñar.</p><small><b>Tu parte:</b> revisarla y aprobarla, o pedir cambios.</small></article><article class="ptx"><h3 class="fl">Días 4 a 6</h3><h4>Diseño y desarrollo.</h4><p>Diseñamos tu web pensando primero en el móvil y la programamos a medida, con formularios y estadísticas conectados.</p><small><b>Tu parte:</b> nada, salvo ver cómo avanza.</small></article><article class="ptx"><h3 class="fl">Día 7</h3><h4>Revisión y publicación.</h4><p>Revisamos juntos los últimos ajustes y la publicamos en tu dominio. Te entregamos el código y los accesos.</p><small><b>Tu parte:</b> darnos el visto bueno.</small></article></div></div>
 <div class="pstage" aria-hidden="true"><div class="pv on" data-i="0"><div class="rcpt"><div class="rlogo"><span>Mag<b>IA</b></span><span class="rbot"><img src="img/magia-bot.png" alt="" width="340" height="392"></span></div><div class="rok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L38 19"/></svg></div><p class="rt">Pedido confirmado</p><p class="rs">Web a medida · pago único</p><div class="rp">777,00 €</div><span class="rpill">Entrega prevista: día 7</span><div class="rl"><i></i><i></i></div></div></div>
 <div class="pv" data-i="1"><div class="call"><div class="cbar"><i></i><i></i><i></i><span>Reunión de definición · MagIA</span></div><div class="cgrid"><div class="ctile you"><span class="cav">Tú</span><em>Tú</em></div><div class="ctile bot"><span class="cbot"><img src="img/magia-bot.png" alt="" width="340" height="392"></span><em>MagIA</em></div></div><div class="cfoot"><i></i><i class="red"></i><i></i></div></div><div class="notes"><p>Notas de la reunión</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Tus clientes</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Servicios</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Objetivos</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Logo, fotos y textos</li></ul><span>Si no los tienes, los creamos · presupuesto aparte</span></div></div>
 <div class="pv" data-i="2"><div class="sheets"><div class="wire real"><img src="img/web-pizza.jpg" alt="" loading="lazy"><span class="lab" style="--y:7%">Menú</span><span class="lab" style="--y:44%">Portada</span><span class="lab" style="--y:86%">Pedir ahora</span></div><div class="glass"></div></div></div>
@@ -381,7 +385,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 </div></div></section>
 
 <section id="incluye"><div class="wrap">
-<div class="rv"><p class="eyb">Qué incluye</p><h2>Todo lo necesario para <em>vender.</em></h2></div>
+<div class="rv"><p class="eyb">Qué incluye</p><h2 class="fl">Todo lo necesario para <em>vender.</em></h2></div>
 <div class="inc">
 <div class="rv"><em>🧭</em><b>Estructura que vende</b><span>Pensada para convertir visitas en contactos.</span></div>
 <div class="rv"><em>✍️</em><b>Textos para tu negocio</b><span>Escritos por nosotros, con tu forma de hablar.</span></div>
@@ -605,6 +609,51 @@ const set=i=>{if(i===cur)return;cur=i;[tabs,tx,pv].forEach(g=>g.forEach((e,k)=>e
 const upd=()=>{const r=sec.getBoundingClientRect(),span=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/span));bar.style.width=(p*100)+'%';set(Math.min(N-1,Math.floor(p*N*0.999)))};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 tabs.forEach((b,i)=>b.addEventListener('click',()=>{const top=sec.getBoundingClientRect().top+scrollY,span=sec.offsetHeight-innerHeight;scrollTo({top:top+span*(i+.5)/N,behavior:'smooth'})}))}}
+</script>
+<script>{/* Degradado fluido en títulos: 4 colores, rastro del cursor, explosión al clic. Se pausa cuando todo se estabiliza. */
+const CFG={colors:['#38c3ee','#0a6cd6','#9fe3fa','#ffffff'],radius:.42,intensity:.9,hue:18,cycle:.06,speed:1,trail:.94,smooth:.18,pad:24,fade:800,dpr:2};
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const C=CFG.colors.map(hex);
+function rgba(c,a,shift){const k=Math.sin(shift)*CFG.hue;return`rgba(${Math.min(255,c[0]+k)|0},${Math.min(255,c[1]+k*.5)|0},${Math.min(255,c[2])|0},${a})`}
+function setup(el){const cv=document.createElement('canvas');cv.className='flc';cv.setAttribute('aria-hidden','true');el.appendChild(cv);const cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
+ let W=0,H=0,d=1,words=[],P={x:.5,y:.5,tx:.5,ty:.5,in:false},trail=[],bursts=[],raf=0,born=0,t0=performance.now(),last=0;
+ const layout=()=>{d=Math.min(devicePixelRatio||1,CFG.dpr);const r=el.getBoundingClientRect(),pad=CFG.pad;W=r.width+pad*2;H=r.height+pad*2;cv.style.left=-pad+'px';cv.style.top=-pad+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;off.width=Math.max(8,W/6|0);off.height=Math.max(8,H/6|0);
+  words=[];const ox0=r.left-pad,oy0=r.top-pad,tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){const cs=getComputedStyle(n.parentElement),font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,ls=parseFloat(cs.letterSpacing)||0,txt=n.textContent,re=/\S+/g;let m;
+   while(m=re.exec(txt)){const rg=document.createRange();rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const rc=rg.getClientRects()[0];if(rc)words.push({w:m[0],x:rc.left-ox0,y:rc.top-oy0,h:rc.height,wd:rc.width,font,ls})}}
+  draw(performance.now())};
+ const mask=()=>{cx.globalCompositeOperation='source-over';cx.fillStyle='#fff';for(const w of words){cx.font=w.font;const mt=cx.measureText('Hg');const asc=mt.fontBoundingBoxAscent||parseFloat(w.font.split(' ')[2])*.8,desc=mt.fontBoundingBoxDescent||0;const by=w.y+(w.h-(asc+desc))/2+asc;if('letterSpacing' in cx)cx.letterSpacing=w.ls+'px';const mw=cx.measureText(w.w).width||1,sx=w.wd/mw;cx.save();cx.translate(w.x,by);cx.scale(sx,1);cx.fillText(w.w,0,0);cx.restore()}if('letterSpacing' in cx)cx.letterSpacing='0px'};
+ const field=(t)=>{const w=off.width,h=off.height,k=t/1000*CFG.speed,cyc=k*CFG.cycle*6.28;
+  // base: 4 esquinas mezcladas
+  const g=ox.createLinearGradient(0,0,w,h);g.addColorStop(0,rgba(C[(0+(cyc|0))%4],1,cyc));g.addColorStop(.35,rgba(C[1],1,cyc+1));g.addColorStop(.7,rgba(C[2],1,cyc+2));g.addColorStop(1,rgba(C[0],1,cyc+3));ox.globalCompositeOperation='source-over';ox.fillStyle=g;ox.fillRect(0,0,w,h);
+  const R=Math.max(w,h)*CFG.radius;
+  for(let i=0;i<4;i++){const a=k*.5+i*1.57+cyc*.3,bx=w*(.5+.38*Math.cos(a+i)),by=h*(.5+.42*Math.sin(a*1.3+i*2));const rg=ox.createRadialGradient(bx,by,0,bx,by,R);rg.addColorStop(0,rgba(C[i],CFG.intensity*.85,cyc+i));rg.addColorStop(1,rgba(C[i],0,cyc+i));ox.fillStyle=rg;ox.beginPath();ox.arc(bx,by,R,0,6.29);ox.fill()}
+  // rastro del cursor
+  ox.globalCompositeOperation='lighter';
+  for(const p of trail){const rr=R*.7*(.4+p.l*.6),x=p.x*w,y=p.y*h,c=C[p.c],rg=ox.createRadialGradient(x,y,0,x,y,rr);rg.addColorStop(0,rgba(c,.55*p.l,cyc+p.c));rg.addColorStop(1,rgba(c,0,cyc));ox.fillStyle=rg;ox.beginPath();ox.arc(x,y,rr,0,6.29);ox.fill()}
+  for(const b of bursts){const x=b.x*w,y=b.y*h,rr=b.r*Math.max(w,h),lw=Math.max(1.5,w*.04)*(1-b.r);ox.strokeStyle=`rgba(255,255,255,${(1-b.r/1.2)*.9})`;ox.lineWidth=lw;ox.beginPath();ox.arc(x,y,rr,0,6.29);ox.stroke();const rg=ox.createRadialGradient(x,y,0,x,y,rr);rg.addColorStop(0,`rgba(159,227,250,${(1-b.r)*.6})`);rg.addColorStop(1,'rgba(56,195,238,0)');ox.fillStyle=rg;ox.beginPath();ox.arc(x,y,rr,0,6.29);ox.fill()}
+  ox.globalCompositeOperation='source-over'};
+ const draw=t=>{if(!W)return;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);mask();field(t);cx.globalCompositeOperation='source-in';cx.imageSmoothingEnabled=true;cx.filter='blur(2px)';cx.drawImage(off,-6,-6,W+12,H+12);cx.filter='none';
+  const fa=Math.min(1,(t-born)/CFG.fade);cx.globalAlpha=1;cv.style.opacity=fa;cx.globalCompositeOperation='source-over'};
+ const busy=()=>P.in||trail.length||bursts.length||performance.now()-born<CFG.fade;
+ const loop=t=>{const dt=Math.min(3,(t-last)/16.67||1);last=t;
+  P.x+=(P.tx-P.x)*CFG.smooth*dt;P.y+=(P.ty-P.y)*CFG.smooth*dt;
+  if(P.in&&!red){trail.push({x:P.x,y:P.y,l:1,c:(t/250|0)%4});if(trail.length>40)trail.shift()}
+  for(let i=trail.length-1;i>=0;i--){trail[i].l*=Math.pow(CFG.trail,dt);if(trail[i].l<.03)trail.splice(i,1)}
+  for(let i=bursts.length-1;i>=0;i--){bursts[i].r+=.018*dt;if(bursts[i].r>1.2)bursts.splice(i,1)}
+  draw(t);raf=busy()?requestAnimationFrame(loop):0};
+ const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+ if(!red){el.addEventListener('pointerenter',e=>{P.in=true;[P.tx,P.ty]=pos(e);P.x=P.tx;P.y=P.ty;kick()});el.addEventListener('pointermove',e=>{[P.tx,P.ty]=pos(e);kick()});el.addEventListener('pointerleave',()=>{P.in=false})}
+ el.addEventListener('click',e=>{const[x,y]=pos(e);bursts.push({x,y,r:0});kick()});
+ el.classList.add('flon');born=performance.now();layout();kick();
+ addEventListener('resize',layout);if(window.ResizeObserver)new ResizeObserver(layout).observe(el);document.fonts&&document.fonts.ready.then(layout);
+ return{layout,kick}}
+const list=[...document.querySelectorAll('.fl')].map(el=>({el,api:null}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const it=list.find(i=>i.el===e.target);if(e.isIntersecting&&!it.api)it.api=setup(it.el)}),{rootMargin:'200px'});list.forEach(i=>io.observe(i.el));
+// la cabecera del proceso cambia de paso: redibujar al activarse
+const ps=document.getElementById('proceso');if(ps)new MutationObserver(()=>list.forEach(i=>i.api&&i.el.closest('.ptx.on')&&i.api.kick())).observe(ps,{subtree:true,attributes:true,attributeFilter:['class']});
+}
 </script>
 </body>
 </html>
