@@ -114,30 +114,30 @@ function e_(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, m => ({ '&
 /** Texto de WhatsApp listo para enviar al cliente (botón en el correo interno). */
 function textoWa_(d, p) {
   const n = nombre_(p), t = tipo_(d), emp = p.empresa ? ' de ' + p.empresa : '';
-  const hola = '¡Hola' + (n ? ' ' + n : '') + '! Soy María, de MagIA ✨ ';
-  if (t === 'reserva') return hola + 'Gracias por reservar tu web' + emp + ' por 777 €. Te escribo para agendar la reunión de definición (media hora por videollamada). ¿Qué día y hora te viene mejor esta semana?';
+  const hola = '¡Hola' + (n ? ' ' + n : '') + '! Somos el equipo de MagIA. ';
+  if (t === 'reserva') return hola + 'Gracias por reservar tu web' + emp + ' por 777 €. Te escribimos para agendar la reunión de definición (media hora por videollamada). ¿Qué día y hora te viene mejor esta semana?';
   if (t === 'presupuesto') return hola + 'Nos ha llegado tu solicitud de presupuesto' + (d.necesita ? ' (' + d.necesita + ')' : '') + '. ¿Cuándo te viene bien una llamada de 15 minutos para conocer tu proyecto y prepararte un presupuesto cerrado?';
-  return hola + 'Gracias por contarnos tu idea' + emp + '. Me encantaría conocerla mejor: ¿cuándo te viene bien una llamada corta para ver cómo podemos ayudarte?';
+  return hola + 'Gracias por contarnos tu idea' + emp + '. Nos encantaría conocerla mejor: ¿cuándo te viene bien una llamada corta para ver cómo podemos ayudarte?';
 }
 
 function correoCliente_(d, p) {
   const n = nombre_(p), t = tipo_(d), emp = p.empresa ? e_(p.empresa) : '';
   let asunto, titulo, intro, pasos, boton, botonUrl, extra = '';
   if (t === 'reserva') {
-    asunto = (n ? n + ', tu' : 'Tu') + ' web ya está reservada · MagIA';
+    asunto = (n ? n + ', tu' : 'Tu') + ' web ya está reservada';
     titulo = 'Tu web ya tiene fecha';
     intro = 'Gracias por confiar en MagIA' + (emp ? ' para la web de <b>' + emp + '</b>' : '') + '. Hemos recibido tu reserva de <b>web a medida por 777 €</b>' + (d.necesita && d.necesita !== 'Web a medida' ? ' (' + e_(d.necesita) + ')' : '') + '. En cuanto se confirme el pago te escribimos para <b>agendar la reunión de definición</b> y empezamos a contar los 7 días.';
     pasos = [['Días 1 y 2', 'Reunión de definición: tus clientes, servicios y objetivos.'], ['Día 3', 'Estructura y textos para que los apruebes.'], ['Días 4 a 6', 'Diseño y desarrollo a medida, primero para móvil.'], ['Día 7', 'Revisión final y publicación en tu dominio.']];
     boton = 'Escríbenos por WhatsApp'; botonUrl = WA_MAGIA;
     extra = '<p style="margin:18px 0 0;font-size:13px;color:#8d97a8">¿No llegaste a completar el pago? Puedes terminar tu reserva <a href="' + PAGO + '?prefilled_email=' + encodeURIComponent(p.email) + '" style="color:#38c3ee">aquí</a>.</p>';
   } else if (t === 'presupuesto') {
-    asunto = (n ? n + ', hemos' : 'Hemos') + ' recibido tu solicitud de presupuesto · MagIA';
+    asunto = (n ? n + ', hemos' : 'Hemos') + ' recibido tu solicitud de presupuesto';
     titulo = 'Solicitud recibida';
     intro = 'Nos ha llegado tu solicitud de presupuesto' + (d.necesita ? ' <b>(' + e_(d.necesita) + ')</b>' : '') + (emp ? ' para <b>' + emp + '</b>' : '') + '. Nos pondremos en contacto contigo muy pronto para <b>agendar una llamada</b>, conocer tu proyecto y prepararte un <b>presupuesto cerrado</b>, sin compromiso.';
     pasos = [['1', 'Revisamos lo que necesitas.'], ['2', 'Te llamamos para agendar una llamada corta.'], ['3', 'Te enviamos un presupuesto cerrado, sin sorpresas.']];
     boton = 'Escríbenos por WhatsApp'; botonUrl = WA_MAGIA;
   } else {
-    asunto = (n ? n + ', nos' : 'Nos') + ' encanta tu idea · MagIA';
+    asunto = (n ? n + ', nos' : 'Nos') + ' encanta tu idea';
     titulo = 'Hemos recibido tu idea';
     intro = 'Gracias por contarnos tu proyecto' + (emp ? ' para <b>' + emp + '</b>' : '') + '. Ya lo tenemos y lo estamos revisando. Te contactamos en <b>menos de 24 horas laborables</b> para agendar una llamada y proponerte la mejor solución: web, IA, CRM, marketing o vídeo.';
     pasos = [['1', 'Estudiamos tu idea y tu negocio.'], ['2', 'Te llamamos para conocerte y resolver dudas.'], ['3', 'Te proponemos un plan claro, con plazos y precio.']];
@@ -157,7 +157,7 @@ function correoCliente_(d, p) {
     '<p style="margin:26px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8d97a8">Qué pasa ahora</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0">' + lista + '</table>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px"><tr><td style="border-radius:999px;background:#0a6cd6;background-image:linear-gradient(135deg,#38c3ee,#0a6cd6)"><a href="' + botonUrl + '" style="display:inline-block;padding:15px 28px;color:#fff;font-weight:700;font-size:15px;text-decoration:none">' + boton + ' →</a></td></tr></table>' +
-    '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#d9e0ea">Un abrazo,<br><b style="color:#fff">María · Equipo MagIA</b></p>' +
+    '<p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:#d9e0ea">Un abrazo,<br><b style="color:#fff">Equipo MagIA</b></p>' +
     '</td></tr>' +
     '<tr><td style="padding:26px 34px 30px;border-top:1px solid #262c38;font-size:12px;line-height:1.7;color:#8d97a8">' +
     '<b style="color:#fff">Mag<span style="color:#38c3ee">IA</span></b> · Webs, IA, CRM, marketing y vídeo para negocios<br>' +
@@ -165,8 +165,8 @@ function correoCliente_(d, p) {
     '<a href="' + WEB + '" style="color:#8d97a8">magiaforbusiness.com</a> · Recibes este correo porque has rellenado un formulario en nuestra web.' +
     '</td></tr></table></div>';
   const texto = titulo + (n ? ', ' + n : '') + '\n\n' + intro.replace(/<[^>]+>/g, '') + '\n\nQué pasa ahora:\n' + pasos.map(x => '· ' + x[0] + ': ' + x[1]).join('\n') +
-    '\n\nWhatsApp: 614 234 064 · ' + CORREO + '\n' + WEB + '\n\nUn abrazo,\nMaría · Equipo MagIA';
-  MailApp.sendEmail({ to: p.email, replyTo: CORREO, name: 'MagIA', subject: asunto, body: texto, htmlBody: html });
+    '\n\nWhatsApp: 614 234 064 · ' + CORREO + '\n' + WEB + '\n\nUn abrazo,\nEquipo MagIA';
+  MailApp.sendEmail({ to: p.email, replyTo: CORREO, name: 'Equipo MagIA', subject: asunto, body: texto, htmlBody: html });
 }
 
 /** Prueba desde el editor: envía los 3 correos de ejemplo a CORREO. */
