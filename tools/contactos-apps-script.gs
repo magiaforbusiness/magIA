@@ -126,7 +126,7 @@ function correoCliente_(d, p) {
   if (t === 'reserva') {
     asunto = (n ? n + ', tu' : 'Tu') + ' web ya está reservada · MagIA';
     titulo = 'Tu web ya tiene fecha';
-    intro = 'Gracias por confiar en MagIA' + (emp ? ' para la web de <b>' + emp + '</b>' : '') + '. Hemos recibido tu reserva de <b>web a medida por 777 €</b>' + (d.necesita ? ' (' + e_(d.necesita) + ')' : '') + '. En cuanto se confirme el pago te escribimos para <b>agendar la reunión de definición</b> y empezamos a contar los 7 días.';
+    intro = 'Gracias por confiar en MagIA' + (emp ? ' para la web de <b>' + emp + '</b>' : '') + '. Hemos recibido tu reserva de <b>web a medida por 777 €</b>' + (d.necesita && d.necesita !== 'Web a medida' ? ' (' + e_(d.necesita) + ')' : '') + '. En cuanto se confirme el pago te escribimos para <b>agendar la reunión de definición</b> y empezamos a contar los 7 días.';
     pasos = [['Días 1 y 2', 'Reunión de definición: tus clientes, servicios y objetivos.'], ['Día 3', 'Estructura y textos para que los apruebes.'], ['Días 4 a 6', 'Diseño y desarrollo a medida, primero para móvil.'], ['Día 7', 'Revisión final y publicación en tu dominio.']];
     boton = 'Escríbenos por WhatsApp'; botonUrl = WA_MAGIA;
     extra = '<p style="margin:18px 0 0;font-size:13px;color:#8d97a8">¿No llegaste a completar el pago? Puedes terminar tu reserva <a href="' + PAGO + '?prefilled_email=' + encodeURIComponent(p.email) + '" style="color:#38c3ee">aquí</a>.</p>';
