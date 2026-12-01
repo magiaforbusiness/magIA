@@ -157,7 +157,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .dock a.cta{background:#000;color:#fff;border:1px solid rgba(255,255,255,.14)}
 .dock a.cta:hover{background:var(--deep)}
 .wa{position:fixed;right:18px;bottom:18px;z-index:61}
-.wa>button{width:56px;height:56px;border-radius:50%;border:0;background:#3bc45d;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(59,196,93,.4)}
+.wa>.wabtn{width:56px;height:56px;border-radius:50%;border:0;background:#3bc45d;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(59,196,93,.4)}
 .wabox{position:absolute;right:0;bottom:70px;width:min(300px,calc(100vw - 36px));background:#111214;border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);display:none}
 .wabox.open{display:block;animation:pop .35s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
@@ -811,11 +811,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 </nav>
 
 <div class="wa">
-<div class="wabox" id="wabox" role="dialog" aria-label="Chat de WhatsApp">
-<div class="wah"><div class="av">M</div><div><b>María · MagIA</b><small>En línea</small></div></div>
-<div class="wab"><div class="bub">Hola, ¿en qué te puedo ayudar? :)<small>ahora</small></div><a href="https://wa.me/34614234064?text=Hola%20MagIA%2C%20quiero%20informaci%C3%B3n" class="fxb">Abrir WhatsApp</a></div>
-</div>
-<button type="button" id="wabtn" aria-label="Abrir chat de WhatsApp" aria-expanded="false"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 8 19.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.5-2-1-1 .8c-1-.5-2-1.5-2.4-2.5l.8-1-1-2z" fill="currentColor"/></svg></button>
+<a id="wabtn" class="wabtn" href="https://wa.me/34614234064?text=Hola%20MagIA%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 8 19.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.5-2-1-1 .8c-1-.5-2-1.5-2.4-2.5l.8-1-1-2z" fill="currentColor"/></svg></a>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="pb" aria-hidden="true"></canvas>
@@ -1003,8 +999,6 @@ const r=man.getBoundingClientRect();const p=Math.min(Math.max((vh*.85-r.top)/(r.
 if(innerWidth>900&&!reduce){sols.forEach((s,i)=>{const nx=sols[i+1];if(!nx)return;const d=nx.getBoundingClientRect().top-s.getBoundingClientRect().top;const k=Math.min(Math.max(1-d/vh,0),1);s.style.transform=`scale(${1-k*.06})`;s.style.filter=`brightness(${1-k*.25})`})}};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
-const wb=document.getElementById('wabtn'),box=document.getElementById('wabox');
-wb.addEventListener('click',()=>{const o=box.classList.toggle('open');wb.setAttribute('aria-expanded',String(o))});
 
 const net=document.getElementById('net'),nc=net.getContext('2d');let NW=0,NH=0,nodes=[],mx=-999,my=-999;
 const star=(cx,cy,R)=>{const ri=R*.26,t=[];for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,rr=i%2?ri:R;t.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}return t};
