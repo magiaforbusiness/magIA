@@ -409,13 +409,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <p class="lead">Diseño, desarrollo y hosting.<br>Publicada en <b>7 días</b> con tu dominio.</p>
 
 <div class="stats"><div><b>777 €</b><span>Precio cerrado</span></div><div><b>7 días</b><span>Hasta publicarla</span></div><div><b>0 €/mes</b><span>Sin cuotas</span></div></div></div>
-<div class="hcard" id="reservar"><form class="order" id="f1" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<div class="hcard" id="reservar"><form class="order" id="f1" name="reserva" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
 <h3 class="ctitle">Tus datos y, después, el pago.</h3>
 <label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-<div class="two"><label><span>Nombre <small>(opcional)</small></span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
+<div class="two"><label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,}" placeholder="600 000 000"></label></div>
+<label>Empresa<input name="empresa" autocomplete="organization" required placeholder="Nombre de tu negocio"></label>
 <label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo</option><option data-q>Web en varios idiomas</option><option data-q>CRM o app a medida</option><option data-q>Automatizaciones</option><option data-q>Marketing y redes sociales</option><option data-q>Edición de vídeos</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
-<label class="chk"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que MagIA use mis datos para gestionar mi pedido.</label>
+<label class="chk"><input type="checkbox" name="privacidad" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que MagIA use mis datos para gestionar mi pedido.</label>
 <button type="submit" class="buy pay"><span>Reservar y pagar 777 €</span><i aria-hidden="true">→</i></button>
 <p class="fine">Aún no se cobra nada: primero tus datos y después el pago seguro.</p>
 <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg><span><b>30 días de garantía.</b> Si algo no funciona tras publicarla, lo corregimos sin coste.</span></p>
@@ -470,15 +471,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="wrap fgrid2">
 <div class="fhd rv"><h2>Empezamos</h2><p>Tu correo y, después, el pago. Tras pagar, te contactamos en menos de 24 horas laborables.</p></div>
 <div class="fwoman" id="fwoman" aria-hidden="true"><img src="img/vr-persona-cut.webp" alt="" loading="lazy"></div>
-<form class="order dark" id="f2" name="reserva" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<form class="order dark" id="f2" name="reserva" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <input type="hidden" name="form-name" value="reserva"><p hidden><label>No rellenar <input name="bot-field"></label></p>
 <div class="ohead"><div><small>Tu pedido</small><b>Web a medida, precio cerrado</b><span>Web informativa: diseño, textos, desarrollo y hosting. Hasta 5 secciones, publicada en 7 días.</span></div><div class="oprice">777 €<small>pago único</small></div></div>
 <div class="osteps"><b>Tus datos</b><i></i><span>Pago</span><i></i><span>Te contactamos en 24 h</span></div>
 <h3 class="osub">Tus datos</h3>
 <label>Correo electrónico<input type="email" name="email" autocomplete="email" required placeholder="tu@correo.com"></label>
-<div class="two"><label><span>Nombre <small>(opcional)</small></span><input name="nombre" autocomplete="name" placeholder="Tu nombre"></label><label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000"></label></div>
+<div class="two"><label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label><label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,}" placeholder="600 000 000"></label></div>
+<label>Empresa<input name="empresa" autocomplete="organization" required placeholder="Nombre de tu negocio"></label>
 <label>¿Qué necesitas?<select name="tipo" required><option value="" disabled selected>Elige una opción</option><option>Web a medida</option><option>Rehacer mi web actual</option><option data-q>Tienda online o catálogo</option><option data-q>Web en varios idiomas</option><option data-q>CRM o app a medida</option><option data-q>Automatizaciones</option><option data-q>Marketing y redes sociales</option><option data-q>Edición de vídeos</option></select></label><p class="qnote" hidden>Esto no entra en el precio base de 777 €. Te enviamos por correo un precio cerrado antes de empezar.</p>
-<label class="chk"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que MagIA use mis datos para gestionar mi pedido.</label>
+<label class="chk"><input type="checkbox" name="privacidad" required> He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que MagIA use mis datos para gestionar mi pedido.</label>
 <button type="submit" class="buy pay light"><span>Reservar y pagar 777 €</span><i aria-hidden="true">→</i></button>
 <p class="fine">Aún no se cobra nada: primero tus datos y después el pago seguro.</p>
 <p class="err" role="alert" hidden></p>
@@ -487,7 +489,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--g3);font
 <div class="wrap trust"><div><b>Pago seguro</b><span>Pagas con tarjeta en una pasarela cifrada. No guardamos los datos de tu tarjeta.</span></div><div><b>Justificante al momento</b><span>Te llega por correo en cuanto pagas.</span></div><div><b>¿Dudas antes de pagar?</b><span>Escríbenos a <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a> o por <a href="https://wa.me/34614234064" target="_blank" rel="noopener">WhatsApp</a>.</span></div></div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 MagIA · <a href="index.html">Volver a la web</a></span><span><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 MagIA · <a href="index.html">Volver a la web</a> · <a href="privacidad.html">Política de privacidad</a></span><span><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:magiaforbusiness@gmail.com">magiaforbusiness@gmail.com</a></span></div></footer>
 <script>
 /* PAGO: pega aquí tu enlace de pago de Stripe (Payment Link). Mientras esté vacío, la reserva se envía por WhatsApp. */
 const PAY_URL='https://buy.stripe.com/8x200l8cb5bFegE3ZeaZi01';
@@ -500,7 +502,7 @@ const isQ=f=>!!f.querySelector('select[name=tipo]')?.selectedOptions[0]?.hasAttr
 document.querySelectorAll('form.order').forEach(f=>{const sel=f.querySelector('select[name=tipo]'),lab=f.querySelector('.buy span'),fine=f.querySelector('.fine'),base=lab.firstChild.nodeValue,fbase=fine&&fine.textContent;f.dataset.lab=base;
  sel&&sel.addEventListener('change',()=>{const q=isQ(f);f.querySelector('.qnote').hidden=!q;lab.firstChild.nodeValue=q?'Pedir presupuesto':base;if(fine)fine.textContent=q?'Sin compromiso: te respondemos por correo con un precio cerrado.':fbase})});
 document.querySelectorAll('form.order').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('.buy'),lab=btn.querySelector('span');err.hidden=true;
- if(!f.checkValidity()){err.textContent='Necesitamos un correo válido, que elijas qué necesitas y que aceptes el uso de tus datos.';err.hidden=false;f.querySelector(':invalid')?.focus();return}
+ if(!f.checkValidity()){err.textContent='Rellena tu nombre, teléfono, correo y empresa, elige qué necesitas y acepta la política de privacidad.';err.hidden=false;f.querySelector(':invalid')?.focus();return}
  const q=isQ(f),fd=new FormData(f);btn.setAttribute('aria-busy','true');lab.firstChild.nodeValue=q?'Enviando':'Preparando el pago';
  fd.set('pagina',location.href);fd.set('mensaje',(q?'PEDIR PRESUPUESTO · ':'RESERVA WEB 777 € · ')+fd.get('tipo'));fd.set('origen',q?'Pedir presupuesto':'Reserva web 777 €');fd.set('necesita',fd.get('tipo'));fd.set('comentario',q?'Pide presupuesto desde la página de reserva':'Va al pago de Stripe');
  try{if(SHEET_URL)await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(fd)});else{const o=Object.fromEntries(fd);delete o['form-name'];delete o['bot-field'];o._subject='Nueva reserva de web 777 €: '+o.email;o._template='table';o._captcha='false';await fetch('https://formsubmit.co/ajax/magiaforbusiness@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})}}catch(x){}

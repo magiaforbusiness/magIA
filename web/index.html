@@ -770,7 +770,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <dialog id="edlg" aria-labelledby="edt"><button type="button" class="ex" id="edx" aria-label="Cerrar">✕</button><img id="edi" alt=""><div class="eb"><b id="edt"></b><a class="pill pdis" href="#contacto" id="edc">Quiero algo así</a></div></dialog>
 </main>
 
-<footer><span>© 2026 MagIA. Todos los derechos reservados.</span><span class="soc"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener" aria-label="Instagram de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="mailto:magiaforbusiness@gmail.com" aria-label="Email de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></span><span>Demos vida a tus ideas ✦</span></footer>
+<footer><span>© 2026 MagIA. Todos los derechos reservados. · <a href="privacidad.html">Política de privacidad</a></span><span class="soc"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener" aria-label="Instagram de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="mailto:magiaforbusiness@gmail.com" aria-label="Email de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></span><span>Demos vida a tus ideas ✦</span></footer>
 
 <nav class="dock" aria-label="Secciones">
 <a href="#inicio" data-s="inicio">Inicio</a>
@@ -1032,10 +1032,11 @@ const SHEET_URL='https://script.google.com/macros/s/AKfycbxHD3Y4VXG9y_O-wNf--Xyb
 const onNetlify=/netlify\.app$/.test(location.hostname);
 const log=document.getElementById('cxlog'),inp=document.getElementById('cxinput'),frm=document.getElementById('cxin'),chips=document.getElementById('cxchips'),box=document.getElementById('chatx');
 if(log){
-const data={nombre:'',email:'',telefono:'',mensaje:'',web:'',web_url:'',negocio:'',negocio_otro:'',equipo:'',cuando:'',presupuesto:''};
+const data={nombre:'',empresa:'',email:'',telefono:'',mensaje:'',web:'',web_url:'',negocio:'',negocio_otro:'',equipo:'',cuando:'',presupuesto:''};
 const Q=[
  {k:'nombre',q:()=>'¡Hola! Soy MagIA ✨ ¿Cómo te llamas?',ph:'Tu nombre',type:'text',ac:'name',ok:v=>v.length>1,err:'¿Me dices tu nombre?'},
- {k:'mensaje',q:()=>`Encantado, ${data.nombre.split(' ')[0]}. ¿Qué necesitas para tu negocio?`,ph:'Cuéntame tu idea…',type:'text',ac:'off',chips:['Una página web','Tienda online','CRM a medida','Automatizar con IA','Marketing y redes','Edición de vídeo'],ok:v=>v.length>2,err:'Cuéntame un poco más 😊'},
+ {k:'empresa',q:()=>`Encantado, ${data.nombre.split(' ')[0]}. ¿Cómo se llama tu empresa o negocio?`,ph:'Nombre de tu negocio',type:'text',ac:'organization',ok:v=>v.length>1,err:'Dime el nombre de tu negocio, por favor.'},
+ {k:'mensaje',q:()=>`¿Qué necesitas para tu negocio?`,ph:'Cuéntame tu idea…',type:'text',ac:'off',chips:['Una página web','Tienda online','CRM a medida','Automatizar con IA','Marketing y redes','Edición de vídeo'],ok:v=>v.length>2,err:'Cuéntame un poco más 😊'},
  {k:'web',q:()=>'¿Tienes web ahora?',ph:'Elige una opción',type:'text',ac:'off',chips:['No tengo','Sí, pero quiero renovarla','Sí, y funciona bien'],ok:v=>v.length>1,err:'Elige una opción o escríbemelo 😊'},
  {k:'web_url',when:()=>data.web.startsWith('Sí'),q:()=>'¿Cuál es tu web?',ph:'tunegocio.com',type:'text',ac:'url',ok:v=>v.length>3,err:'Escríbeme la dirección de tu web.'},
  {k:'negocio',q:()=>'¿A qué se dedica tu negocio?',ph:'Tu sector',type:'text',ac:'off',chips:['Restauración','Salud y bienestar','Inmobiliaria','Comercio o tienda','Servicios profesionales','Otro'],ok:v=>v.length>1,err:'Cuéntame a qué te dedicas.'},
@@ -1044,7 +1045,7 @@ const Q=[
  {k:'cuando',q:()=>'¿Para cuándo lo necesitas?',ph:'Elige una opción',type:'text',ac:'off',chips:['Cuanto antes','Este mes','En 1 a 3 meses','Solo estoy mirando'],ok:v=>v.length>1,err:'Elige una opción.'},
  {k:'presupuesto',q:()=>'¿Te encaja una inversión desde 777 €?',ph:'Elige una opción',type:'text',ac:'off',chips:['Sí','Necesito verlo','Ahora no'],ok:v=>v.length>0,err:'Elige una opción.'},
  {k:'email',q:()=>'¡Genial! ¿A qué correo te escribimos?',ph:'tu@correo.com',type:'email',ac:'email',ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),err:'Ese correo no parece correcto, ¿lo revisas?'},
- {k:'telefono',q:()=>'Y por último, ¿un teléfono? (si prefieres no darlo, pulsa «Saltar»)',ph:'600 000 000',type:'tel',ac:'tel',chips:['Saltar'],ok:v=>v===''||/[0-9]{6,}/.test(v.replace(/\s/g,'')),err:'Revisa el número, por favor.'}];
+ {k:'telefono',q:()=>'Y por último, ¿tu teléfono? Así podemos llamarte para agendar la llamada.',ph:'600 000 000',type:'tel',ac:'tel',ok:v=>/[0-9]{9,}/.test(v.replace(/[\s+]/g,'')),err:'Necesito un teléfono válido para llamarte.'}];
 let step=0,busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const add=(who,html)=>{const m=document.createElement('div');m.className='cxm '+who;m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
@@ -1054,11 +1055,11 @@ const skip=()=>{while(step<Q.length&&Q[step].when&&!Q[step].when())step++};
 const ask=async()=>{skip();const q=Q[step];chips.innerHTML='';inp.value='';inp.type=q.type;inp.placeholder=q.ph;inp.autocomplete=q.ac;await say(q.q());
  if(q.chips)chips.innerHTML=q.chips.map(c=>`<button type="button">${c}</button>`).join('');inp.disabled=false;inp.focus({preventScroll:true})};
 const answer=async v=>{if(busy)return;const q=Q[step];v=v.trim();if(q.k==='telefono'&&v==='Saltar')v='';
- add('me',esc(v||'— Prefiero no darlo —'));if(!q.ok(v)){await say(q.err);return}
+ add('me',esc(v));if(!q.ok(v)){await say(q.err);return}
  data[q.k]=v;step++;skip();inp.disabled=true;chips.innerHTML='';
  if(step<Q.length){await ask();return}
  await say(`Perfecto, ${data.nombre.split(' ')[0]}. Esto es lo que voy a enviar:`);
- add('bot sum',`<dl><div><dt>Nombre</dt><dd>${esc(data.nombre)}</dd></div><div><dt>Necesita</dt><dd>${esc(data.mensaje)}</dd></div><div><dt>Web</dt><dd>${esc(data.web+(data.web_url?' · '+data.web_url:''))}</dd></div><div><dt>Negocio</dt><dd>${esc(data.negocio==='Otro'?data.negocio_otro:data.negocio)}</dd></div><div><dt>Equipo</dt><dd>${esc(data.equipo)}</dd></div><div><dt>Para cuándo</dt><dd>${esc(data.cuando)}</dd></div><div><dt>Desde 777 €</dt><dd>${esc(data.presupuesto)}</dd></div><div><dt>Correo</dt><dd>${esc(data.email)}</dd></div><div><dt>Teléfono</dt><dd>${esc(data.telefono||'—')}</dd></div></dl>`);
+ add('bot sum',`<dl><div><dt>Nombre</dt><dd>${esc(data.nombre)}</dd></div><div><dt>Empresa</dt><dd>${esc(data.empresa)}</dd></div><div><dt>Necesita</dt><dd>${esc(data.mensaje)}</dd></div><div><dt>Web</dt><dd>${esc(data.web+(data.web_url?' · '+data.web_url:''))}</dd></div><div><dt>Negocio</dt><dd>${esc(data.negocio==='Otro'?data.negocio_otro:data.negocio)}</dd></div><div><dt>Equipo</dt><dd>${esc(data.equipo)}</dd></div><div><dt>Para cuándo</dt><dd>${esc(data.cuando)}</dd></div><div><dt>Desde 777 €</dt><dd>${esc(data.presupuesto)}</dd></div><div><dt>Correo</dt><dd>${esc(data.email)}</dd></div><div><dt>Teléfono</dt><dd>${esc(data.telefono||'—')}</dd></div></dl>`);
  chips.innerHTML='<button type="button" class="go">Enviar mensaje ✦</button><button type="button" class="redo">Empezar de nuevo</button>'};
 const send=async()=>{if(busy)return;busy=true;chips.innerHTML='<span class="sending">Enviando…</span>';
  const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.set(k,v));fd.set('pagina',location.href+' (chat MagIA)');const P=(data.presupuesto==='Ahora no'||data.cuando==='Solo estoy mirando')?'Baja':(data.presupuesto==='Sí'&&(data.cuando==='Cuanto antes'||data.cuando==='Este mes'))?'Alta':'Media';fd.set('form','proyecto');fd.set('origen','Chat portada');fd.set('prioridad',P);fd.set('necesita',data.mensaje);fd.set('negocio',data.negocio==='Otro'?'Otro: '+data.negocio_otro:data.negocio);fd.set('web_url',data.web.startsWith('Sí')?data.web_url:'');fd.set('comentario','Desde el chat de la portada');
