@@ -11,6 +11,12 @@ p{color:#c2c2c2;max-width:480px;margin:0 auto 28px}
 .b{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}.b a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid rgba(255,255,255,.2);color:#fff}.b a.p{background:linear-gradient(135deg,#38c3ee,#0a6cd6);border:0}
 </style></head><body><main>
 <a class="logo" href="index.html">Mag<b>IA</b></a>
-<h1>¡Recibido, <em>gracias!</em></h1><p>Ya tenemos tus datos. Te contactamos en menos de 24 horas laborables.</p>
+<h1 id="gt">¡Recibido, <em>gracias!</em></h1><p id="gp">Ya tenemos tus datos. Te contactamos en menos de 24 horas laborables.</p>
 <div class="b"><a class="p" href="index.html">Volver a la web</a><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener">Instagram</a></div>
-</main></body></html>
+</main><script>
+(()=>{const q=new URLSearchParams(location.search);if(q.get('tipo')!=='presupuesto')return;const n=(q.get('n')||'').replace(/[<>&"]/g,'').slice(0,30);
+document.title='Solicitud de presupuesto recibida · MagIA';
+document.getElementById('gt').innerHTML='Solicitud <em>recibida'+(n?', '+n:'')+'</em>';
+document.getElementById('gp').innerHTML='Nos ha llegado tu solicitud de presupuesto. <b style="color:#fff">Nos pondremos en contacto contigo para agendar una llamada</b> y prepararte un presupuesto cerrado. Te hemos enviado una copia a tu correo.';
+const b=document.querySelector('.b a:last-child');b.href='https://wa.me/34614234064';b.textContent='Escríbenos por WhatsApp'})();
+</script></body></html>
