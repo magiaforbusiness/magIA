@@ -1,0 +1,22 @@
+# Generado por tools/csp.py — no editar a mano
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-pzuxcCAm63HoTgX+MFRREW3JYVTDRMRDRhGAo00iecw=' 'sha256-bHu0+9D/yUeeo02NXByALV5iRauueidLlsShDbCzXHU=' 'sha256-bzyO/35a80CXA5M4j4HFQZ5Je9ua4XOEDoBIktBsbQU=' 'sha256-uwxqmBFsmkf2xVDOttJveXV0vc1y69gttxYY5qKBlNo=' 'sha256-HYEcCUq8AYO3JPmi/qKTLIGKCq2dmJWY4LPV3zCqch0=' 'sha256-xI3j9FtNytRarVjKWgc8uIF98ONrjW6emwurZ4tfzuQ=' 'sha256-6wdT0QTaOhZp5SGaWIA9ZNOnxa/xPexeqeg1l54RGMo=' 'sha256-/VVxBO9Ti7CY74SzFiUtteh1LafvUJLpU5kn+7hOmr0=' 'sha256-liLGYE13E/5XhvB8MSOBtK+l4mqlqh2ghJZ2Dv2/NzI=' 'sha256-eFpIRHjxvLekSzQj4IYJyQWaQ480xQB2GbsxV8MrtBU=' 'sha256-+4b4L5bHEzH9UGS7dH4DQXPqoTQkAEa4qB5uhxF0dA0=' 'sha256-Wy/fCxX9V7O+JrbER4Yn2FmoHBjEQJRdtvEFEMHu2uk=' 'sha256-TQEeF14hY3qxNmPU4LXFqAKf7ZjNAkcei+OKcOkEtqU=' 'sha256-7DvTW9A5Wl4xCdQEwi1ii9BReT7j8Z2NPBCYifYXExk=' 'sha256-m1Bq+/IVpxE5LPsOCoLvyCL4AqNxNDHjYxrgXSvtjiw=' 'sha256-ZSTJsJTshz9rwhu9FmHCSaE1ZrtVnmyROsy24/CLOvU=' 'sha256-m7WhcqwJYkEZUdP1kah9Cs+RGz47JEMiYW8aviFYobI=' 'sha256-fXvfMGmSOnQNjOXoHjzpIKYK20nAVnRFinoEc6rqKpg=' 'sha256-fLevVFkuku67y5XLdStw+gdos9DzwZnL8aLHfRg1TLI=' 'sha256-m8XdCr/jMMZAduUB3EKJZkonXGmwudT+GhMkmCEttwk=' 'sha256-IJ4RqZG3caqpn//J+2D0jwBaJk3/AueHe5e7NIbGEj8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formsubmit.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/mail-hero.jpg
+  Cross-Origin-Resource-Policy: cross-origin

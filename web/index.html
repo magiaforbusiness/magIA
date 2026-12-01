@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MagIA · Webs e IA</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/favicon-180.png">
 <meta name="description" content="MagIA: páginas web, automatizaciones con IA, CRM a medida y edición de vídeos. Diseño y desarrollo bajo un mismo techo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bungee+Inline&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion: a premium agency in dark mode, confident, short lines, lots of capitals
    IDEA a night sky where one blue constellation (the MagIA star made of connected nodes) lights the way
@@ -783,7 +781,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <dialog id="edlg" aria-labelledby="edt"><button type="button" class="ex" id="edx" aria-label="Cerrar">✕</button><img id="edi" alt=""><div class="eb"><b id="edt"></b><a class="pill pdis" href="#contacto" id="edc">Quiero algo así</a></div></dialog>
 </main>
 
-<footer><span>© 2026 MagIA. Todos los derechos reservados. · <a href="privacidad.html">Política de privacidad</a></span><span class="soc"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener" aria-label="Instagram de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="mailto:magiaforbusiness@gmail.com" aria-label="Email de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></span><span>Demos vida a tus ideas ✦</span></footer>
+<footer><span>© 2026 MagIA. Todos los derechos reservados. · <a href="privacidad.html">Política de privacidad</a> · <a href="privacidad.html#cookies">Cookies</a></span><span class="soc"><a href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener" aria-label="Instagram de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="mailto:magiaforbusiness@gmail.com" aria-label="Email de MagIA"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></span><span>Demos vida a tus ideas ✦</span></footer>
 
 <nav class="dock" aria-label="Secciones">
 <a href="#inicio" data-s="inicio">Inicio</a>
@@ -795,7 +793,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="pb" aria-hidden="true"></canvas>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/three.min.js"></script>
 <script>
 {
 document.documentElement.classList.add('js');
