@@ -629,7 +629,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 .lgt{position:relative;display:inline-block}
 .lgt.wgl{color:transparent}.lgt.wgl b{color:transparent}
 .hlogo{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:3.2/1;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 0 10px rgba(56,195,238,.35))}
-.htype{margin:6px 0 0;font:600 clamp(15px,2vw,24px)/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#9fe3fa;text-shadow:0 0 14px rgba(56,195,238,.6);max-width:min(860px,92vw);min-height:2.8em}
+.htype{margin:6px 0 0;font:700 clamp(19px,3vw,38px)/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#9fe3fa;text-shadow:0 0 14px rgba(56,195,238,.6);max-width:min(860px,92vw);min-height:2.8em}
 .htype .pr{color:#38c3ee}
 .hcar2{display:inline-block;width:.55em;height:1.05em;vertical-align:-.15em;margin-left:3px;background:#9fe3fa;box-shadow:0 0 10px #38c3ee;animation:hcb 1s steps(1) infinite}
 .scrollhint{display:inline-flex;pointer-events:auto;flex-direction:column;align-items:center;gap:6px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g3);text-decoration:none;animation:shfade 2.4s ease-in-out infinite}
@@ -639,6 +639,20 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 @media(prefers-reduced-motion:reduce){.scrollhint,.scrollhint i{animation:none}}
 .hero{padding-top:84px!important;padding-bottom:60px!important}
 .dock{transition:opacity .4s,transform .4s}.dock.hid{opacity:0;pointer-events:none;transform:translate(-50%,20px)}.hero .in{gap:14px!important}
+.pfbig{font-size:clamp(40px,4.8vw,74px)!important;word-break:normal;line-height:.9;letter-spacing:-.05em!important;font-weight:900!important}
+.pfbig span{background:linear-gradient(100deg,#38c3ee,#9fe3fa 45%,#0a6cd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shwrap{text-align:center;margin-top:30px}
+.rcta{display:flex;justify-content:center;margin:clamp(40px,6vw,70px) 0 10px}
+.rbig{display:inline-flex;align-items:center;gap:12px;padding:20px 36px;border-radius:999px;font-weight:800;font-size:clamp(17px,1.8vw,22px);color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--sky),var(--deep));box-shadow:0 20px 44px -14px rgba(56,195,238,.9);animation:ctaPulse 2.4s ease-in-out infinite;transition:transform .25s var(--ease)}
+.rbig:hover{transform:translateY(-3px) scale(1.03)}.rbig span{transition:transform .25s}.rbig:hover span{transform:translateX(4px)}
+@keyframes ctaPulse{50%{box-shadow:0 20px 44px -14px rgba(56,195,238,.9),0 0 0 12px rgba(56,195,238,0)}}
+#nosotros{position:relative}
+.sndbtn{position:sticky;top:84px;margin:0 0 0 auto;display:flex;align-items:center;gap:10px;z-index:5;float:right;margin-right:max(4vw,14px);padding:10px 16px;border-radius:999px;border:1px solid rgba(56,195,238,.5);background:rgba(10,20,34,.7);backdrop-filter:blur(10px);color:#dff6ff;font:700 13px Inter,sans-serif;cursor:pointer;transition:background .3s,border-color .3s}
+.sndbtn:hover{border-color:#38c3ee}.sndbtn[aria-pressed=true]{background:linear-gradient(135deg,rgba(56,195,238,.35),rgba(10,108,214,.45))}
+.sndbtn i{display:flex;align-items:flex-end;gap:2px;height:14px}.sndbtn i b{width:3px;height:4px;border-radius:2px;background:#38c3ee}
+.sndbtn[aria-pressed=true] i b{animation:eq .8s ease-in-out infinite alternate}.sndbtn i b:nth-child(2){animation-delay:.2s}.sndbtn i b:nth-child(3){animation-delay:.4s}.sndbtn i b:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:3px}to{height:14px}}
+@media(prefers-reduced-motion:reduce){.rbig,.sndbtn i b{animation:none}}
 </style>
 </head>
 <body>
@@ -666,6 +680,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <div class="marq" id="marq" aria-hidden="true"><canvas id="mqc"></canvas><div id="mq"></div></div>
 
 <section class="band man" id="nosotros">
+<button type="button" class="sndbtn" id="sndbtn" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Activar música</span></button>
 <div class="wrap">
 <p id="manifesto">QUÉ HACEMOS. Diseño y desarrollo con IA, con código y sin techo. Optimizamos procesos y elevamos negocios: desde el marketing hasta el desarrollo más avanzado.</p>
 <div class="climb rv" id="climb">
@@ -687,6 +702,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <span class="sky" aria-hidden="true">Sin techo ↑</span>
 </div>
 </div>
+<div class="shwrap"><a class="scrollhint" href="#soluciones"><span>Sigue deslizando</span><i aria-hidden="true"></i></a></div>
 </section>
 
 <section class="band sols" id="soluciones">
@@ -719,6 +735,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <p class="rnote">Algunos vídeos son referencias de tendencias de otros creadores.</p>
 </article>
 </div>
+<div class="rcta rv"><a class="rbig" href="web.html">Reserva tu web por 777 € <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
@@ -727,9 +744,9 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 <section class="band" id="contacto">
 <div class="wrap">
 <div class="shero rv"><canvas aria-hidden="true"></canvas><h2 class="stitle">CONTA<span>CTO</span></h2></div>
-<div class="cbtns rv"><a class="cbtn pdis c-ig" href="https://www.instagram.com/magiaforbusiness/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="ct"><b>Instagram</b></span></a></div>
+
 <div class="pform rv" id="pform">
-<div class="pf-head"><h3>Cuéntanos tu idea</h3><p>MagIA te hace unas preguntas rápidas y nos llega tu mensaje al momento.</p><div class="typer" aria-hidden="true"><svg viewBox="0 0 400 330">
+<div class="pf-head"><h3 class="pfbig">CUÉNTANOS <span>TU IDEA</span></h3><p>MagIA te hace unas preguntas rápidas y nos llega tu mensaje al momento.</p><div class="typer" aria-hidden="true"><svg viewBox="0 0 400 330">
 <defs>
 <radialGradient id="tyHead" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8eef4"/><stop offset="1" stop-color="#aebccb"/></radialGradient>
 <linearGradient id="tyVis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2233"/><stop offset="1" stop-color="#05080e"/></linearGradient>
@@ -777,6 +794,7 @@ a,button,.rows a,.crow a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www
 </div>
 <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="contacto"><input name="bot-field"><input name="nombre"><input name="email"><input name="telefono"><textarea name="mensaje"></textarea></form>
 </div>
+<div class="rcta rv"><a class="rbig" href="web.html">Reserva tu web por 777 € <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 <dialog id="edlg" aria-labelledby="edt"><button type="button" class="ex" id="edx" aria-label="Cerrar">✕</button><img id="edi" alt=""><div class="eb"><b id="edt"></b><a class="pill pdis" href="#contacto" id="edc">Quiero algo así</a></div></dialog>
@@ -1250,5 +1268,24 @@ const el=document.getElementById('htype');if(el){const T='Soluciones digitales p
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=T}else{let n=0,back=false,hold=0;const tick=()=>{if(hold>0){hold--;return setTimeout(tick,50)}if(!back){n++;el.textContent=T.slice(0,n);if(n>=T.length){back=true;hold=80}setTimeout(tick,T[n-1]===' '?45:38+Math.random()*50)}else{n-=3;if(n<=0){n=0;back=false;hold=10}el.textContent=T.slice(0,Math.max(0,n));setTimeout(tick,16)}};setTimeout(tick,600)}}}
 </script>
 <script>{const d=document.querySelector('.dock');if(d){const u=()=>d.classList.toggle('hid',scrollY<140);u();addEventListener('scroll',u,{passive:true})}}</script>
+<script>{/* Música interactiva en «Qué hacemos»: ambiente suave + notas al mover el cursor (Web Audio, sin archivos) */
+const btn=document.getElementById('sndbtn'),sec=document.getElementById('nosotros');
+if(btn&&sec&&(window.AudioContext||window.webkitAudioContext)){let ac=null,master=null,on=false,inView=false,timer=0,lastNote=0;
+ const SC=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];/* pentatónica de Do */
+ const CH=[[130.81,196,246.94,329.63],[110,164.81,246.94,261.63],[87.31,130.81,220,329.63],[98,146.83,246.94,293.66]];
+ const lbl=btn.querySelector('span');
+ const init=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+  const dl=ac.createDelay(1);dl.delayTime.value=.32;const fb=ac.createGain();fb.gain.value=.35;dl.connect(fb);fb.connect(dl);dl.connect(master);ac._echo=dl};
+ const pad=(freqs,dur)=>{const t=ac.currentTime;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1100,t+dur/2);lp.frequency.linearRampToValueAtTime(500,t+dur);lp.connect(master);
+  freqs.forEach((f,i)=>{['triangle','sine'].forEach((ty,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f*(j?2:1);o.detune.value=(i%2?6:-6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(j?.018:.035,t+1.6);g.gain.setValueAtTime(j?.018:.035,t+dur-1.4);g.gain.linearRampToValueAtTime(0,t+dur+.4);o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+.5)})})};
+ const note=(f,vol=.12)=>{const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+1.8);o.connect(g);o2.connect(g);g.connect(master);g.connect(ac._echo);o.start(t);o2.start(t);o.stop(t+2);o2.stop(t+2)};
+ let ci=0;const loop=()=>{if(!on)return;pad(CH[ci++%CH.length],4.2);timer=setTimeout(loop,4000)};
+ const level=()=>{if(!ac)return;master.gain.cancelScheduledValues(ac.currentTime);master.gain.linearRampToValueAtTime(on&&inView?.9:0,ac.currentTime+.8)};
+ btn.addEventListener('click',async()=>{if(!ac)init();if(ac.state==='suspended')await ac.resume();on=!on;btn.setAttribute('aria-pressed',on);lbl.textContent=on?'Música activada':'Activar música';clearTimeout(timer);if(on){loop();note(SC[5],.15)}level()});
+ new IntersectionObserver(es=>{inView=es[0].isIntersecting;level()},{threshold:.15}).observe(sec);
+ sec.addEventListener('pointermove',e=>{if(!on||!inView)return;const n=performance.now();if(n-lastNote<220)return;lastNote=n;const r=sec.getBoundingClientRect();const x=(e.clientX-r.left)/r.width;note(SC[Math.min(SC.length-1,Math.floor(x*SC.length))],.07)});
+ sec.addEventListener('pointerdown',e=>{if(!on||e.target===btn||btn.contains(e.target))return;[0,2,4].forEach((k,i)=>setTimeout(()=>note(SC[(k+Math.floor(Math.random()*4))%SC.length],.11),i*90))});
+}}
+</script>
 </body>
 </html>
